@@ -207,7 +207,9 @@ class Rig {
     this.u = { az: 0, pol: 0, zoom: 1, x: 0, z: 0 };
   }
   // f: { center:[x,y,z], box:[rộng,cao,sâu], az, pol, tall: {…ghi đè khi vùng nhìn hẹp hơn cao} } — camera lùi vừa đủ để cả hộp nằm trong khung
+  // phone: ghi đè khi màn hẹp, nhìn từ cao hơn để các khối và nhãn giãn ra
   fit(f0, instant, keepUser) {
+    if (f0.phone && this.s.w < 600) f0 = { ...f0, ...f0.phone };
     const cam = this.s.camera, ib = this.s.inset[1], it = this.s.inset[0] + 24, /* 24px cho hàng nhãn trên cùng */ H = this.s.h || 1, uh = Math.max(80, H - it - ib);
     const th = Math.tan(cam.fov * Math.PI / 360), vh = Math.atan(th * uh / H), hh = Math.atan(th * cam.aspect);
     const far = f => {

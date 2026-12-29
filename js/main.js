@@ -15,8 +15,8 @@ const NAV = [['trang-chu', 'Bản đồ', 'map'], ['hanh-trinh', 'Hành trình',
 const route = () => { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { /* hash hỏng */ } return h || 'trang-chu'; };
 
 function App() {
-  const s = useStore(), [r, setR] = useState(route()), [fromJ, setFromJ] = useState(false), [menu, setMenu] = useState(false), [wipe, setWipe] = useState(false);
-  useEffect(() => { let was = route(); const f = () => { const n = route(); setFromJ(j => n.startsWith('kn-') && (was === 'hanh-trinh' || j)); was = n; setR(n); setMenu(false); scrollTo(0, 0); requestAnimationFrame(() => { const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus({ preventScroll: true }); } }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  const s = useStore(), [r, setR] = useState(route()), [fromJ, setFromJ] = useState(() => !!history.state?.j && route().startsWith('kn-')), [menu, setMenu] = useState(false), [wipe, setWipe] = useState(false);
+  useEffect(() => { let was = route(), j = !!history.state?.j; const f = () => { const n = route(); j = n.startsWith('kn-') && (was === 'hanh-trinh' || j); if (j) history.replaceState({ j }, ''); setFromJ(j); was = n; setR(n); setMenu(false); scrollTo(0, 0); requestAnimationFrame(() => { const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus({ preventScroll: true }); } }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const lv = level(s.xp), days = streak(s.days), due = Object.values(s.srs).filter(c => c.due <= Date.now()).length;
   const [kn, start] = r.slice(3).split('/'), cid = r.startsWith('kn-') && Object.hasOwn(byId, kn) ? kn : null, tab = cid ? 'so-tay' : NAV.some(n => n[0] === r) ? r : 'trang-chu';
   useEffect(() => { document.title = (cid ? byId[cid].vi : NAV.find(n => n[0] === tab)[1]) + ' · Xưởng hệ thống'; }, [cid, tab]);

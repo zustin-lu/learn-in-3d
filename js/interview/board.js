@@ -161,12 +161,12 @@ export class Board {
     if (g?.t === 'node' && g.far >= 7) { const n = this.n.get(g.id); n.x = g.nx + (g.p[0] - g.x) / v.s; n.y = g.ny + (g.p[1] - g.y) / v.s; this.dirty.add(n.id); }
     if (g?.t === 'pen' && g.draw) { g.s.el.setAttribute('d', strokePath(g.s.d)); g.draw = false; }
     const k = `translate(${v.x}px,${v.y}px) scale(${v.s})`; if (k !== this.vk) { this.vk = k; this.world.style.transform = k; const b = this.host.style; b.backgroundPosition = `${v.x}px ${v.y}px`; b.backgroundSize = `${32 * v.s}px ${32 * v.s}px`; }
-    if (this.dirty.size) { for (const id of this.dirty) { const n = this.n.get(id); if (n) n.el.style.transform = `translate(${n.x}px,${n.y}px)`; } for (const e of this.e) if (this.dirty.has(e.a) || this.dirty.has(e.b)) { const d = this.edgePath(e); e.ln.setAttribute('d', d); e.hit.setAttribute('d', d); } this.dirty.clear(); }
+    if (this.dirty.size) { for (const id of this.dirty) { const n = this.n.get(id); if (n) n.el.style.transform = `translate(${n.x}px,${n.y}px)`; } for (const e of this.e) { const d = this.edgePath(e); if (d !== e.d) { e.d = d; e.ln.setAttribute('d', d); e.hit.setAttribute('d', d); } } this.dirty.clear(); }
     const src = g?.t === 'link' && g.far >= 7 ? g.id : this.from, tip = g?.t === 'link' ? g.p : this.hover;
     if (src && tip && this.n.has(src)) { const n = this.n.get(src), to = this.at(tip, 18), q = to && to.id !== src ? { x: to.x, y: to.y } : { x: (tip[0] - v.x) / v.s - W / 2, y: (tip[1] - v.y) / v.s - H / 2, dot: true }; this.mark(to && to.id !== src ? to.id : null); this.temp.setAttribute('d', line(n, q)); } else { this.temp.setAttribute('d', ''); this.mark(null); if (!this.from) this.hover = null; }
     if (this.bar) this.placeBar();
   }
-  edgePath(e) { const a = this.n.get(e.a), b = this.n.get(e.b); return line(a, b, this.e.some(o => o.a === e.b && o.b === e.a) ? 9 : 0); }
+  edgePath(e) { const a = this.n.get(e.a), b = this.n.get(e.b); return line(a, b, this.e.some(o => o.a === e.b && o.b === e.a) ? 9 : 0, [...this.n.values()]); }
   placeBar() {
     const s = this.sel, hide = !s || this.from || (this.g && this.g.t !== 'pinch' && this.g.far >= 7) || this.commitName; this.bar.hidden = !!hide; if (hide) return; if (this.small) { this.bar.style.transform = ''; return; } // màn nhỏ: ghim ở đáy, khỏi che khối bên cạnh
     let x, y, h = 0; const v = this.v;
@@ -207,12 +207,15 @@ export class Board {
   }
 }
 
-// Đoạn thẳng giữa hai khối, cắt ở mép khối. off: lệch ngang khi có hai mũi tên ngược chiều.
-function line(a, b, off = 0) {
-  const ax = a.x + W / 2, ay = a.y + H / 2, bx = b.x + W / 2, by = b.y + H / 2, dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, ox = -dy / L * off, oy = dx / L * off;
-  const cut = pad => Math.min((W / 2 + pad) / Math.abs(dx || 1e-6), (H / 2 + pad) / Math.abs(dy || 1e-6));
-  const s = Math.min(cut(1), .5), t = b.dot ? 0 : Math.min(cut(5), .5);
-  return `M${(ax + dx * s + ox).toFixed(1)} ${(ay + dy * s + oy).toFixed(1)}L${(bx - dx * t + ox).toFixed(1)} ${(by - dy * t + oy).toFixed(1)}`;
+// Mũi tên giữa hai khối, cắt ở mép khối. off: lệch ngang khi có hai mũi tên ngược chiều.
+// Đường thẳng đè lên khối khác (all) thì uốn cong vừa đủ để vòng qua.
+export function line(a, b, off = 0, all = []) {
+  const ax = a.x + W / 2, ay = a.y + H / 2, bx = b.x + W / 2, by = b.y + H / 2, L = Math.hypot(bx - ax, by - ay) || 1, nx = (ay - by) / L, ny = (bx - ax) / L;
+  const cut = (x, y, tx, ty, pad) => { const dx = tx - x, dy = ty - y, k = Math.min((W / 2 + pad) / Math.abs(dx || 1e-6), (H / 2 + pad) / Math.abs(dy || 1e-6), 1); return [x + dx * k, y + dy * k]; };
+  const curve = h => { const cx = (ax + bx) / 2 + nx * h * 2, cy = (ay + by) / 2 + ny * h * 2; const o = h ? 0 : off, s = p => [p[0] + nx * o, p[1] + ny * o]; return [s(cut(ax, ay, cx, cy, 1)), [cx + nx * off, cy + ny * off], s(b.dot ? [bx, by] : cut(bx, by, cx, cy, 5))]; };
+  const hits = ([p, c, q]) => all.some(n => { if (n === a || n === b) return false; for (let i = 1; i < 24; i++) { const t = i / 24, u = 1 - t, x = u * u * p[0] + 2 * u * t * c[0] + t * t * q[0], y = u * u * p[1] + 2 * u * t * c[1] + t * t * q[1]; if (x > n.x - 6 && x < n.x + W + 6 && y > n.y - 6 && y < n.y + H + 6) return true; } return false; });
+  let h = 0, g = curve(0); if (hits(g)) for (let d = 20; d <= 220 && !h; d += 20) for (const k of [d, -d]) { const c = curve(k); if (!hits(c)) { h = k; g = c; break; } }
+  const f = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1); return h ? `M${f(g[0])}Q${f(g[1])} ${f(g[2])}` : `M${f(g[0])}L${f(g[2])}`;
 }
 // Nét tay làm mềm bằng đường cong qua trung điểm.
 function strokePath(d) {

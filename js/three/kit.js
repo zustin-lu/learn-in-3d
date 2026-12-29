@@ -297,6 +297,10 @@ export class Kit {
       l.oy = y;
       // Hết chỗ: giấu nhãn bị đẩy xuống dưới bảng, bấm vào khối vẫn hiện tên. Nhãn báo đỏ thì luôn giữ.
       const hide = y > st.h - st.inset[1] && l.py < st.h && !l.el.classList.contains('hot'); if (hide !== l.hid) { l.hid = hide; l.el.style.visibility = hide ? 'hidden' : ''; }
+      // Bị đẩy xa vật thì kẻ một vạch nối về vật, để biết nhãn nào của khối nào. Số âm: nhãn nằm dưới vật
+      const up = l.py - y, dn = y - l.h - l.py, gap = up > 7 ? Math.round(up) : dn > 7 ? -Math.round(dn) : 0, z = on.length - i;
+      if (gap !== l.gap) { l.gap = gap; l.el.style.setProperty('--g', Math.abs(gap) + 'px'); l.el.style.setProperty('--t', gap < 0 ? gap + 'px' : '100%'); }
+      if (z !== l.z1) { l.z1 = z; l.el.style.zIndex = z; }
       const tr = `translate(${l.px}px,${y}px) translate(-50%,-100%)`; if (tr !== l.tr) { l.tr = tr; l.el.style.transform = tr; }
     });
   }

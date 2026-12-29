@@ -86,7 +86,7 @@ There is no build step. Any static file server works:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. An internet connection is needed the first time for three.js (jsDelivr) and the font (Google Fonts).
+Then open http://localhost:8000. Everything the app needs is in this folder; only the font comes from Google Fonts, and a system font takes over without it.
 
 Run the checks with Node 22 or later:
 
@@ -109,7 +109,7 @@ js/teach/         teach-back steps, root facts, hard-word finder
 js/lab/           load simulator and missions
 js/interview/     problems, whiteboard and grading
 js/review/        spaced repetition and incident cases
-vendor/           Preact and htm
+vendor/           three.js, Preact and htm
 ```
 
-To stay smooth, the app uses one shared renderer, draws repeated objects in batches and lowers the resolution when a device cannot keep up. In headless Chrome on a Mac, 99% of frames took 6 ms or less on the heaviest screen and about 2 ms elsewhere, with the CPU slowed down four times for the phone-sized run. A 120 fps screen allows 8.3 ms.
+To stay smooth, the app uses one shared renderer, draws repeated objects in batches and lowers the resolution when a device cannot keep up. In headless Chrome on a Mac, once the resolution has settled (the first three seconds), 99% of frames took 6 ms or less on the heaviest screen and about 2 ms elsewhere, with the CPU slowed down four times for the phone-sized run. A 120 fps screen allows 8.3 ms.

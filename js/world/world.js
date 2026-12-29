@@ -88,7 +88,7 @@ export class World {
     if (x0 > x1) { x0 = -3; x1 = 3; z0 = -2; z1 = 2; }
     const w = Math.max(5.5, x1 - x0), d = Math.max(3.5, z1 - z0), c = [(x0 + x1) / 2, .9, (z0 + z1) / 2];
     // Màn dọc: xoay bản đồ để luồng chạy từ dưới lên trên
-    Object.assign(this.k.fit, { center: c, box: [w, 2.4, d], az: -.32, pol: .98, tall: { az: -1.02, pol: .8, box: [w, 2.6, d] } });
+    Object.assign(this.k.fit, { center: c, box: [w, 2.4, d], az: -.32, pol: .98, phone: { pol: .66 }, tall: { az: -1.02, pol: .8, box: [w, 2.6, d] } });
     if (this.k.stage.view === this.k) { this.k.stage.rig.fit(this.k.fit, instant); this.k.stage.light(this.k.fit); }
   }
   tick(dt, t) {

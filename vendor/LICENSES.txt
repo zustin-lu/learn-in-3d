@@ -226,7 +226,7 @@ SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-=== https://github.com/mrdoob/three.js (BufferGeometryUtils.js, RoomEnvironment.js, RoundedBoxGeometry.js)
+=== https://github.com/mrdoob/three.js (three.module.js and three.core.js, version 0.187.0 minified; BufferGeometryUtils.js, RoomEnvironment.js, RoundedBoxGeometry.js)
 
 The MIT License
 
