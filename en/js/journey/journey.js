@@ -41,10 +41,10 @@ export function Journey() {
   const paint = act.current.paint = instant => {
     timers.current.forEach(clearTimeout); timers.current = []; setBan(null);
     const W = w.current; if (!W) return;
-    if (step.boss) { W.set(patch(topo.base, scene.current), { instant }); meter(topo.m); alarm('Ca trực của bạn bắt đầu'); later(3500, () => setBan(null)); return; }
+    if (step.boss) { W.set(patch(topo.base, scene.current), { instant }); meter(topo.m); alarm('Your shift begins'); later(3500, () => setBan(null)); return; }
     if (b === 0) {
       if (instant) { W.set(topo.top, { instant }); meter(step.m); if (step.alarm) alarm(step.alarm); } else {
-        const newCh = s > 0 && STEPS[s - 1].ch !== step.ch; if (newCh) alarm(`Chương ${step.ch}: ${CHAPTERS[step.ch - 1].name}. ${course.chapter(CHAPTERS[step.ch - 1])}`, 'chap');
+        const newCh = s > 0 && STEPS[s - 1].ch !== step.ch; if (newCh) alarm(`Chapter ${step.ch}: ${CHAPTERS[step.ch - 1].name}. ${course.chapter(CHAPTERS[step.ch - 1])}`, 'chap');
         const d = newCh ? 1900 : 250; W.set(topo.base); later(d, () => { W.set(topo.top); meter(step.m); }); if (step.alarm) later(d + 700, () => alarm(step.alarm));
       }
       if (!step.pick) later(instant ? 0 : 900, () => W.set(ghost(s)));
@@ -65,37 +65,37 @@ export function Journey() {
   const next = () => { if (!st.j.done[s]) { award(10); update(x => { x.j.done[s] = 1; }); } if (s < last) jump(s + 1, 0); };
   const toRecall = () => (STEPS[s + 1]?.c === step.c ? next() : (tryI >= 0 && w.current?.set(topo.aft), setB(3)));
 
-  const tip = s < 4 ? 'Bấm vào khối bất kỳ để xem nó làm gì. Kéo để xoay.' : b === 0 && step.tip;
+  const tip = s < 4 ? 'Tap any block to see what it does. Drag to rotate.' : b === 0 && step.tip;
   const play = useMemo(() => v => { scene.current = v; w.current?.set(patch(topo.base, v)); }, [s]);
   const chSteps = STEPS.filter(x => x.ch === step.ch), pos = chSteps.indexOf(step);
-  const bottom = ins ? html`<div class="ins" role="status"><div><b>${ins.name}</b><p>${ins.what}</p></div>${ins.c && html`<button class="btn soft" onClick=${() => go('c-' + ins.c)}>Xem mô hình</button>`}<button class="iconbtn" aria-label="Đóng" onClick=${() => setIns(null)}><${Icon} n="x" /></button></div>` : tip && html`<p class="note">${tip}</p>`;
+  const bottom = ins ? html`<div class="ins" role="status"><div><b>${ins.name}</b><p>${ins.what}</p></div>${ins.c && html`<button class="btn soft" onClick=${() => go('c-' + ins.c)}>See the model</button>`}<button class="iconbtn" aria-label="Close" onClick=${() => setIns(null)}><${Icon} n="x" /></button></div>` : tip && html`<p class="note">${tip}</p>`;
   return html`<${Frame} top=${html`${!step.boss && stats}${ban && html`<div class=${cx('ban', ban.tone)} key=${ban.n} role="alert"><${Icon} n=${ban.tone === 'chap' ? 'map' : 'alert'} />${ban.text}</div>`}`} bottom=${bottom} cls="jr">
-    <div class="phead"><button class="iconbtn" disabled=${!s && !b} aria-label="Lùi lại" onClick=${() => { sfx('tap'); step.boss || b === 0 ? s && jump(s - 1, STEPS[s - 1].boss ? 0 : 2) : jump(s, 0); }}><${Icon} n="back" /></button><span class="chn">Chương ${step.ch}: ${CHAPTERS[step.ch - 1].name}</span>
-      <span class="prog" role="img" aria-label=${`Bước ${pos + 1} trên ${chSteps.length}`}>${chSteps.map((x, i) => html`<i key=${x.id} class=${cx(i < pos && 'on', i === pos && 'now')}></i>`)}</span></div>
+    <div class="phead"><button class="iconbtn" disabled=${!s && !b} aria-label="Go back" onClick=${() => { sfx('tap'); step.boss || b === 0 ? s && jump(s - 1, STEPS[s - 1].boss ? 0 : 2) : jump(s, 0); }}><${Icon} n="back" /></button><span class="chn">Chapter ${step.ch}: ${CHAPTERS[step.ch - 1].name}</span>
+      <span class="prog" role="img" aria-label=${`Step ${pos + 1} of ${chSteps.length}`}>${chSteps.map((x, i) => html`<i key=${x.id} class=${cx(i < pos && 'on', i === pos && 'now')}></i>`)}</span></div>
     ${step.boss ? html`<${Boss} key=${step.id} step=${step} done=${next} lastOne=${s === last} play=${play} />` : html`
     <div class="pbody" key=${s + ':' + b} ref=${box} tabindex="-1"><div class="tab">
       ${b < 2 && html`<h1 class="ctitle">${step.t}</h1><p class="gist">${step.say}</p>`}
       ${b === 0 && step.pick && html`<h2 class="askq">${step.ask}</h2><div class="opts">${order(step.id + step.ask, step.pick.length).map(i => [step.pick[i], i]).map(([p, i]) => html`<div key=${i}><button class=${cx('opt', wrong.includes(i) && 'no')} onClick=${() => pick(i)}><span>${p.t}</span>${wrong.includes(i) && html`<${Icon} n="x" />`}</button>${wrong.at(-1) === i && html`<div class="why bad" role="status">${p.r}</div>`}</div>`)}</div>`}
-      ${b === 1 && html`<div class="why good"><b>${step.pick.find(p => p.ok).t}.</b> ${step.pick.find(p => p.ok).r}</div><p class="hint">Bấm khối đang nhấp nháy trong mô hình, hoặc nút bên dưới.</p>`}
+      ${b === 1 && html`<div class="why good"><b>${step.pick.find(p => p.ok).t}.</b> ${step.pick.find(p => p.ok).r}</div><p class="hint">Tap the blinking block in the model, or the button below.</p>`}
       ${b === 2 && html`<${Learn} step=${step} tryI=${tryI} tryIt=${tryIt} />`}
       ${b === 3 && html`<${Recall} step=${step} next=${next} />`}
     </div></div>
     ${(b === 1 || (b === 0 && !step.pick)) && html`<div class="pfoot"><button class="btn main pulse wide" onClick=${build}><${Icon} n="plus" />${step.cta}</button></div>`}
-    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${18} />Xem lại mô hình</button><button class="btn main" onClick=${toRecall}>Tiếp<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Để sau</button><button class="btn main" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${19} />Xem mô hình đời thực</button>`}</div>`}`}
+    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${18} />Look at the model again</button><button class="btn main" onClick=${toRecall}>Next<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Later</button><button class="btn main" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${19} />See the real-life model</button>`}</div>`}`}
   </${Frame}>`;
 }
 
 const Learn = ({ step, tryI, tryIt }) => { const c = byId[step.c]; return html`<h1 class="ctitle">${c.vi}</h1><p class="en">${c.en}</p><p class="gist">${step.win}</p>
-  <div class="like"><b>Giống như</b><p>${step.like}</p></div><${Why} id=${step.c} />
-  ${step.try && html`<h2>Nghịch thử</h2><div class="opts">${step.try.map((t, i) => html`<div key=${i}><button class=${cx('opt tri', tryI === i && 'on')} aria-pressed=${tryI === i} onClick=${() => tryIt(i)}><span>${t.t}</span><${Icon} n=${tryI === i ? 'undo' : 'bolt'} s=${18} /></button>${tryI === i && html`<div class=${cx('why', t.bad ? 'bad' : 'good')} role="status">${t.r}</div>`}</div>`)}</div>`}`; };
+  <div class="like"><b>It's like</b><p>${step.like}</p></div><${Why} id=${step.c} />
+  ${step.try && html`<h2>Play with it</h2><div class="opts">${step.try.map((t, i) => html`<div key=${i}><button class=${cx('opt tri', tryI === i && 'on')} aria-pressed=${tryI === i} onClick=${() => tryIt(i)}><span>${t.t}</span><${Icon} n=${tryI === i ? 'undo' : 'bolt'} s=${18} /></button>${tryI === i && html`<div class=${cx('why', t.bad ? 'bad' : 'good')} role="status">${t.r}</div>`}</div>`)}</div>`}`; };
 
 function Recall({ step, next }) {
   const [c, setC] = useState(null), [ok, setOk] = useState(null), qi = useMemo(() => ['kid', 0, 1].find(k => !S.srs[`${step.c}:${k}`]) ?? 2, [step.c]);
   useEffect(() => { let on = true; load(step.c).then(x => on && setC(x), () => on && setC({ quiz: [] })); return () => { on = false; }; }, [step.c]);
-  if (!c) return html`<p class="hint">Đang tải câu hỏi…</p>`;
-  const kid = qi === 'kid' && c.kid, q = kid || c.quiz[qi], done = r => { setOk(r); review(`${step.c}:${qi}`, r); }, foot = html`<button class="btn main wide" onClick=${next}>Bước tiếp theo<${Icon} n="next" s=${18} /></button>`; if (!q) return html`<button class="btn main" onClick=${next}>Bước tiếp theo</button>`;
-  return html`<p class="hint">${kid ? 'Câu nào dễ hiểu nhất với bé Na, 7 tuổi?' : 'Nhớ lại, khỏi nhìn mô hình'}</p>${kid ? html`<${KidQuiz} c=${c} onDone=${done} foot=${foot} />` : html`<${Quiz} q=${q} onDone=${done} foot=${foot} />`}
-    ${ok === null && html`<button class="btn ghost" onClick=${next}>Bỏ qua câu này</button>`}`;
+  if (!c) return html`<p class="hint">Loading questions…</p>`;
+  const kid = qi === 'kid' && c.kid, q = kid || c.quiz[qi], done = r => { setOk(r); review(`${step.c}:${qi}`, r); }, foot = html`<button class="btn main wide" onClick=${next}>Next step<${Icon} n="next" s=${18} /></button>`; if (!q) return html`<button class="btn main" onClick=${next}>Next step</button>`;
+  return html`<p class="hint">${kid ? 'Which one would Na, age 7, understand best?' : 'Recall it without looking at the model'}</p>${kid ? html`<${KidQuiz} c=${c} onDone=${done} foot=${foot} />` : html`<${Quiz} q=${q} onDone=${done} foot=${foot} />`}
+    ${ok === null && html`<button class="btn ghost" onClick=${next}>Skip this question</button>`}`;
 }
 
 /** Ca trực: xem cảnh, chọn thuốc. Hết lượt thì cho làm lại đúng những câu vừa sai. */
@@ -106,11 +106,11 @@ function Boss({ step, done, lastOne, play }) {
   const page = useRef(); useEffect(() => { if (i) page.current?.focus({ preventScroll: true }); }, [i]);
   useEffect(() => () => play(null), []);
   const quiz = useMemo(() => it && { q: it.s, a: it.o.map(id => byId[id].vi + ' (' + byId[id].en + ')'), ok: it.o.indexOf(it.ok), why: it.why, salt: round || '' }, [i, q]);
-  const leave = () => { delete kept[step.id]; done(); if (lastOne) go('interview'); }, on = lastOne ? 'Vào phòng phỏng vấn' : `Sang chương ${step.ch + 1}`;
-  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `Còn ${bad.length} chỗ cần xem lại` : lastOne ? course.finish : 'Ca trực êm ru'}</h1>
-    <p>${bad.length ? 'Làm lại ngay bây giờ là lúc dễ nhớ nhất. Chúng cũng sẽ quay lại trong mục Ôn tập.' : 'Bạn nhận ra bệnh qua triệu chứng, đó là thứ người phỏng vấn tìm.'}</p>
-    ${bad.length > 0 && html`<ul class="rv-weak">${bad.map(x => step.items[x].ok).map(id => html`<li key=${id}><a href=${'#c-' + id}><b>${byId[id].vi}</b><span>Xem mô hình</span></a></li>`)}</ul>`}</div></div>
-    <div class="pfoot">${bad.length > 0 && html`<button class="btn ghost" onClick=${leave}>${lastOne ? 'Để sau' : on}</button>`}<button class="btn main wide" onClick=${bad.length ? () => { sfx('tap'); setQ(bad); setBad([]); setI(0); setRound(round + 1); } : leave}>${bad.length ? `Làm lại ${bad.length} câu sai` : on}<${Icon} n=${bad.length ? 'reset' : 'next'} s=${18} /></button></div>`;
-  return html`<div class="pbody" key=${round + ':' + i} ref=${page} tabindex="-1"><div class="tab"><h1 class="ctitle">${round ? 'Làm lại câu sai' : step.t}</h1><p class="hint">Sự cố ${i + 1} trên ${q.length}. Nhìn mô hình, đọc triệu chứng rồi chọn cách xử.</p>
-    <${Quiz} q=${quiz} onDone=${r => { if (r) { const once = `${step.id}:${q[i]}`; if (!round && !S.j.done[once]) { award(10); update(x => { x.j.done[once] = 1; }); } } else setBad(a => [...a, q[i]]); review(it.ok + ':0', r); }} foot=${html`<button class="btn main wide" onClick=${() => setI(i + 1)}>${i + 1 < q.length ? 'Sự cố tiếp theo' : 'Kết thúc ca trực'}</button>`} /></div></div>`;
+  const leave = () => { delete kept[step.id]; done(); if (lastOne) go('interview'); }, on = lastOne ? 'Enter the interview room' : `On to chapter ${step.ch + 1}`;
+  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `${bad.length} spots to look at again` : lastOne ? course.finish : 'A smooth shift'}</h1>
+    <p>${bad.length ? 'Redoing them right now is when they stick best. They will also come back in Review.' : 'You can tell the illness from its symptoms. That\'s what interviewers look for.'}</p>
+    ${bad.length > 0 && html`<ul class="rv-weak">${bad.map(x => step.items[x].ok).map(id => html`<li key=${id}><a href=${'#c-' + id}><b>${byId[id].vi}</b><span>See the model</span></a></li>`)}</ul>`}</div></div>
+    <div class="pfoot">${bad.length > 0 && html`<button class="btn ghost" onClick=${leave}>${lastOne ? 'Later' : on}</button>`}<button class="btn main wide" onClick=${bad.length ? () => { sfx('tap'); setQ(bad); setBad([]); setI(0); setRound(round + 1); } : leave}>${bad.length ? `Redo ${bad.length} missed questions` : on}<${Icon} n=${bad.length ? 'reset' : 'next'} s=${18} /></button></div>`;
+  return html`<div class="pbody" key=${round + ':' + i} ref=${page} tabindex="-1"><div class="tab"><h1 class="ctitle">${round ? 'Redo the missed question' : step.t}</h1><p class="hint">Incident ${i + 1} of ${q.length}. Look at the model, read the symptoms, then pick a fix.</p>
+    <${Quiz} q=${quiz} onDone=${r => { if (r) { const once = `${step.id}:${q[i]}`; if (!round && !S.j.done[once]) { award(10); update(x => { x.j.done[once] = 1; }); } } else setBad(a => [...a, q[i]]); review(it.ok + ':0', r); }} foot=${html`<button class="btn main wide" onClick=${() => setI(i + 1)}>${i + 1 < q.length ? 'Next incident' : 'End the shift'}</button>`} /></div></div>`;
 }

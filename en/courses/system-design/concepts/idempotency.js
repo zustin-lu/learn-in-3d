@@ -1,30 +1,30 @@
 export default {
-  real: 'Quầy thu ngân',
-  map: [['Khách sốt ruột đưa phiếu lần nữa', 'Client gửi lại (retry)'], ['Mã in trên phiếu', 'Idempotency key'], ['Sổ của thu ngân', 'Bảng lưu key + kết quả'], ['Đưa lại hóa đơn cũ', 'Trả lại response cũ']],
+  real: 'Checkout counter',
+  map: [['Impatient customer hands the slip again', 'Client resends (retry)'], ['Code printed on the slip', 'Idempotency key'], ['The cashier\'s log', 'Table of keys + results'], ['Hand back the old receipt', 'Return the old response']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Bé đưa tiền mua kẹo, chờ lâu quá nên đưa phiếu lần nữa. Cô nhìn số trên phiếu: “Số này cô tính rồi”, rồi đưa lại hóa đơn cũ, không lấy tiền hai lần.',
-  kid: ['Sao cô biết là phiếu cũ chứ không phải mua thêm ạ?',
-    ['Vì phiếu đưa lại có đúng số cũ. Mua thêm thì phiếu phải có số mới.', '“Nhìn số là biết liền!”'],
-    ['Vì request có cùng idempotency key nên trả lại response đã lưu trước.', '“Ai-đem gì ạ?” Đúng, nhưng dài quá. Chỉ cần nói tới con số in trên phiếu.'],
-    ['Vì cô nhớ mặt từng người khách, ai vừa mua xong là cô nhận ra ngay.', '“Na mua thêm kẹo nữa thì cô không bán ạ?” Đó là lý do không dựa vào mặt. Phải dựa vào số trên phiếu.']],
+  plain: 'You pay for candy, wait too long and hand the slip over again. The cashier checks its number, says “I already rang this up” and hands back the old receipt, without charging twice.',
+  kid: ['How does she know it\'s the old slip and not another purchase?',
+    ['Because it has the same old number. Buying more would need a slip with a new number.', '“One look at the number and she knows!”'],
+    ['Because the request has the same idempotency key, it returns the saved response.', '“What\'s eye-dem-what?” Correct, but too long. Just talk about the number printed on the slip.'],
+    ['Because she remembers every face and spots at once who just bought something.', '“If I buy more candy, she won\'t sell it?” That\'s why you can\'t go by faces. Go by the slip\'s number.']],
   gaps: [
-    ['Phiếu không có số thì sao ạ?', 'Cô tưởng là lần mua mới, thế là lấy tiền hai lần.', 'Chọn “Không có mã”, bấm “Trả tiền” liền mấy lần.'],
-    ['Hai phiếu cùng số tới cùng một lúc thì sao?', 'Phiếu nào ghi được số vào sổ trước thì tính. Sổ không cho ghi trùng số.', 'Chọn “Có mã riêng”, bấm “Trả tiền” thật nhanh.'],
-    ['Số đó ai viết ạ?', 'Máy của bé viết, ngay lúc bấm mua. Gửi lại thì giữ nguyên số đó.'],
+    ['What if the slip has no number?', 'She thinks it\'s a new purchase and takes the money twice.', 'Pick “No code”, then press “Pay” a few times in a row.'],
+    ['What if two slips with the same number arrive at once?', 'Whichever writes its number in the log first counts. The log won\'t take a number twice.', 'Pick “With code”, then press “Pay” really fast.'],
+    ['Who writes that number?', 'Your device writes it the moment you tap buy. A resend keeps the same number.'],
   ],
-  when: ['Thanh toán, đặt hàng, gửi tiền', 'Client có tự động gửi lại khi mạng lỗi', 'Đọc queue: một tin có thể tới hai lần'],
-  cost: ['Phải lưu key và kết quả, thường giữ khoảng 24 giờ', 'Mỗi lần ghi tốn thêm một lần tra key', 'Ví ở cùng database: lưu key và trừ tiền chung transaction'],
-  numbers: [['Thời gian giữ key', '~24 giờ'], ['Cỡ một key (UUID)', '16 byte'], ['Method HTTP cần kèm key', 'POST, PATCH']],
-  say: 'Mạng có thể rớt sau khi đã trừ tiền, nên client gửi kèm một idempotency key. Ví nằm trong database của mình thì tôi lưu key bằng unique index, chung transaction với lệnh trừ tiền. Gặp key cũ thì trả lại kết quả cũ.',
+  when: ['Payments, orders, money transfers', 'Clients that auto retry when the network fails', 'Reading a queue: a message can arrive twice'],
+  cost: ['You must store keys and results, usually for about 24 hours', 'Every write costs one extra key lookup', 'Wallet in the same database: save the key and charge in one transaction'],
+  numbers: [['How long keys are kept', '~24 hours'], ['Size of one key (UUID)', '16 bytes'], ['HTTP methods that need a key', 'POST, PATCH']],
+  say: 'The network can drop after money is taken, so the client sends an idempotency key. If the wallet is in my database, I save the key with a unique index, in the same transaction as the charge. A repeated key gets the old result.',
   deep: [
-    ['Ai sinh ra key?', 'Client sinh một lần cho mỗi thao tác, thường là UUID, và dùng lại đúng key đó khi gửi lại. Server sinh thì không nhận ra lần gửi lặp.'],
-    ['Hai request cùng key tới cùng lúc thì sao?', 'Unique index chỉ cho một cái ghi được. Cái kia chờ rồi đọc kết quả, hoặc nhận 409 để thử lại sau.'],
-    ['Tiền trừ ở cổng thanh toán bên ngoài thì sao?', 'Không gói chung transaction được. Ghi đơn “đang chờ” kèm key, gọi cổng với đúng key đó, rồi cập nhật kết quả. Timeout thì hỏi lại cổng trước khi kết luận.'],
+    ['Who creates the key?', 'The client creates one per action, usually a UUID, and reuses it on retry. A server-made key can\'t spot a repeat send.'],
+    ['What if two requests with the same key arrive at once?', 'A unique index lets only one write. The other waits and reads the result, or gets a 409 to retry later.'],
+    ['What if money is taken at an outside payment gateway?', 'One transaction can\'t cover both. Save a “pending” order with the key, call the gateway with that key, then update. On timeout, ask the gateway before deciding.'],
   ],
   quiz: [
-    { q: 'Lệnh nào gọi 5 lần vẫn cho kết quả như gọi 1 lần?', a: ['Đặt số dư bằng 100', 'Cộng thêm 100 vào số dư', 'Gửi một email báo tin'], ok: 0, why: 'Đặt giá trị cố định là idempotent, giống GET, PUT, DELETE. Cộng dồn và gửi email thì mỗi lần gọi lại thêm một lần tác dụng.' },
-    { q: 'Client chờ quá 10 giây không thấy trả lời lệnh trừ tiền. Nên làm gì?', a: ['Tạo key mới rồi gửi lại', 'Gửi lại với đúng key cũ', 'Coi như lỗi và báo khách'], ok: 1, why: 'Không biết server đã trừ hay chưa. Key cũ giúp server nhận ra và không trừ lần hai.' },
-    { q: 'Lưu key ở Redis, trừ tiền ở Postgres. Rủi ro là gì?', a: ['Redis không lưu được UUID', 'Postgres sẽ từ chối key lạ', 'Một bên xong, một bên hỏng'], ok: 2, why: 'Hai kho không chung transaction. Key lưu rồi mà trừ tiền hỏng thì lần sau bị bỏ qua oan, hoặc ngược lại trừ hai lần.' },
+    { q: 'Which command gives the same result run 5 times as once?', a: ['Set the balance to 100', 'Add 100 to the balance', 'Send a notification email'], ok: 0, why: 'Setting a fixed value is idempotent, like GET, PUT and DELETE. Adding up and sending email take effect again on every call.' },
+    { q: 'A charge request gets no reply after 10 seconds. What should the client do?', a: ['Make a new key and resend', 'Resend with the same key', 'Treat it as failed, tell the user'], ok: 1, why: 'You don\'t know if the server charged. The old key lets the server recognize it and not charge twice.' },
+    { q: 'Keys live in Redis, money is charged in Postgres. What\'s the risk?', a: ['Redis can\'t store a UUID', 'Postgres will reject odd keys', 'One succeeds, one fails'], ok: 2, why: 'The two stores don\'t share a transaction. If the key saves but the charge fails, the retry is wrongly skipped, or the reverse charges twice.' },
   ],
 
   demo(k) {
@@ -33,8 +33,8 @@ export default {
     // Điện thoại khổng lồ của khách
     const ph = k.build([[G.box(1.5, 2.7, .2, .16), C.dark, 0, 1.45, 0], [G.box(1.32, 2.44, .03, .08), C.white, 0, 1.45, .1, { f: 'glow' }], [G.box(1.0, .2, .02, .01), C.pink, 0, 2.35, .125, { f: 'glow' }]]);
     ph.position.set(-3.3, Y, -.5); ph.rotation.y = .3;
-    const scr = k.sign('Trà đào\n50k', 1.15, .8, { bg: 'none', fg: C.navy }); ph.add(scr); scr.position.set(0, 1.72, .13);
-    const btn = k.sign('Trả tiền', 1.08, .42, { bg: C.yellow, fg: C.navy }); ph.add(btn); btn.position.set(0, .72, .14);
+    const scr = k.sign('Peach tea\n$5', 1.15, .8, { bg: 'none', fg: C.navy }); ph.add(scr); scr.position.set(0, 1.72, .13);
+    const btn = k.sign('Pay', 1.08, .42, { bg: C.yellow, fg: C.navy }); ph.add(btn); btn.position.set(0, .72, .14);
     const me = k.person(C.pink, { hair: '#4b2f2a' }); me.position.set(-4.95, Y, .5); me.rotation.y = .9;
     // Quầy thu ngân và cuốn sổ mã
     const desk = k.build([[G.box(2.2, .9, .9, .08), C.white, 0, .45, 0], [G.box(2.4, .1, 1.05, .04), C.wood, 0, .93, 0], [G.box(.62, .34, .46, .05), C.dark, -.62, 1.14, -.05], [G.box(.5, .24, .02, .01), C.mint, -.62, 1.18, .19, { f: 'glow' }], [G.box(1.9, .5, .03, .02), C.blue, 0, .45, .46]]);
@@ -42,58 +42,58 @@ export default {
     const cash = k.person(C.mint, { hat: 'cap', hatColor: C.blue }); cash.position.set(3.15, Y + .55, -.45);
     const board = k.build([[G.box(1.7, 1.35, .1, .05), C.wood, 0, 1.75, 0], [G.cyl(.05, .05, 2, 10), C.woodDark, -.7, 1, -.06], [G.cyl(.05, .05, 2, 10), C.woodDark, .7, 1, -.06]]);
     board.position.set(4.5, Y, -1.1); board.rotation.y = -.15;
-    const page = k.sign('Sổ mã\ntrống', 1.5, 1.14, { bg: '#fff6df', fg: C.navy }); board.add(page); page.position.set(0, 1.75, .07);
+    const page = k.sign('Code log\nempty', 1.5, 1.14, { bg: '#fff6df', fg: C.navy }); board.add(page); page.position.set(0, 1.75, .07);
     // Tiền: 6 đồng của khách, chuyển dần sang quầy
     const N = 6, coins = k.many(G.cyl(.27, .27, .11), N, { color: C.yellow });
     const L = [-1.75, 1.35], R = [1.15, 1.35], home = i => [L[0], Y + .06 + i * .125, L[1]];
     k.build([[G.cyl(.42, .46, .06), C.pink, L[0], Y + .03, L[1]], [G.cyl(.42, .46, .06), C.mint, R[0], Y + .03, R[1]]]);
     // Phiếu bay
-    const req = k.sign('Trả 50k', .95, .5, { bg: C.yellow, fg: C.navy }), res = k.sign('Đã trừ', .8, .38, { bg: C.mint, fg: C.navy }); req.visible = res.visible = false;
-    const out = k.path([[-2.3, 1.9, .2], [1.9, 1.7, .5]], { lift: 1.5 }), cut = k.label([-.2, 2.9, .3], 'Rớt mạng', { tone: 'hot' }).show(false);
+    const req = k.sign('Pay $5', .95, .5, { bg: C.yellow, fg: C.navy }), res = k.sign('Charged', .8, .38, { bg: C.mint, fg: C.navy }); req.visible = res.visible = false;
+    const out = k.path([[-2.3, 1.9, .2], [1.9, 1.7, .5]], { lift: 1.5 }), cut = k.label([-.2, 2.9, .3], 'Network drop', { tone: 'hot' }).show(false);
     const pos = new THREE.Vector3();
     const fly = (o, from, to, ms) => { o.visible = true; return k.tween(ms, t => { out.at(from + (to - from) * t, pos); o.position.copy(pos); }, k.ease.io); };
 
     let mode = 'no', taken = 0, taps = 0;
-    k.explain(ph, 'App của khách', 'mỗi lần bấm là một yêu cầu gửi lên máy chủ.', { y: 2.95 });
-    k.explain(desk, 'Máy chủ', () => mode === 'no' ? 'nhận phiếu nào cũng trừ tiền phiếu đó.' : 'tra mã trong sổ trước, có rồi thì không trừ nữa.', { y: 2.15 });
-    const bl = k.explain(board, 'Sổ mã', () => mode === 'no' ? 'chưa có, nên không nhận ra phiếu trùng.' : 'lưu mã phiếu kèm kết quả lần đầu.', { y: 2.6, x: -.25 });
+    k.explain(ph, 'Customer\'s app', 'each tap sends a request to the server.', { y: 2.95 });
+    k.explain(desk, 'Server', () => mode === 'no' ? 'charges for every slip it receives.' : 'checks the log first, and if the code is there, doesn\'t charge.', { y: 2.15 });
+    const bl = k.explain(board, 'Code log', () => mode === 'no' ? 'none yet, so repeat slips go unnoticed.' : 'saves each slip\'s code with the first result.', { y: 2.6, x: -.25 });
     const stats = () => { k.stat('tap', taps); k.stat('cut', taken * 50 + 'k', taken > 1 ? 'bad' : taken ? 'good' : ''); };
     const stack = () => { for (let i = 0; i < N; i++) if (i < N - taken) coins.set(i, ...home(i)); else coins.set(i, R[0], Y + .06 + (N - 1 - i) * .125, R[1]); };
-    const reset = () => { taken = taps = 0; stack(); req.visible = res.visible = false; cut.show(false); scr.set('Trà đào\n50k'); page.set('Sổ mã\ntrống'); btn.scale.setScalar(1); stats(); };
+    const reset = () => { taken = taps = 0; stack(); req.visible = res.visible = false; cut.show(false); scr.set('Peach tea\n$5'); page.set('Code log\nempty'); btn.scale.setScalar(1); stats(); };
     const charge = async () => { const i = N - 1 - taken, a = home(i), y = Y + .06 + taken * .125; await k.tween(620, t => coins.set(i, a[0] + (R[0] - a[0]) * t, a[1] + (y - a[1]) * t + Math.sin(t * Math.PI) * 1.1, a[2])); taken++; stats(); };
-    const press = async code => { taps++; stats(); k.tween(260, t => btn.scale.setScalar(1 - Math.sin(t * Math.PI) * .18), k.ease.lin); scr.set('Đang trả…'); req.set(mode === 'no' ? 'Trả 50k' : 'Trả 50k\nmã ' + code); await fly(req, 0, 1, 850); req.visible = false; };
+    const press = async code => { taps++; stats(); k.tween(260, t => btn.scale.setScalar(1 - Math.sin(t * Math.PI) * .18), k.ease.lin); scr.set('Paying…'); req.set(mode === 'no' ? 'Pay $5' : 'Pay $5\ncode ' + code); await fly(req, 0, 1, 850); req.visible = false; };
     const pay = () => k.run(async () => {
       reset();
       for (let i = 1; i <= 3; i++) {
-        k.note(i === 1 ? 'Khách bấm “Trả tiền”, yêu cầu bay tới máy chủ.' : `Không thấy trả lời, khách bấm lần ${i}.`);
+        k.note(i === 1 ? 'The customer presses “Pay”, and the request flies to the server.' : `No reply, so the customer presses again, try ${i}.`);
         await press('A1');
-        if (mode === 'no') { k.note(i === 1 ? 'Máy chủ trừ tiền rồi báo lại.' : `Máy chủ tưởng đơn mới, trừ thêm lần ${i}!`, i > 1 ? 'bad' : ''); await charge(); }
-        else if (i === 1) { page.set('Mã A1\nđã trừ 50k'); k.note('Mã A1 chưa có trong sổ: ghi mã và trừ tiền cùng lúc.'); await charge(); }
-        else { k.note('Sổ đã có mã A1: không trừ, chỉ trả lại kết quả cũ.', 'good'); page.set('Mã A1\nđã trừ 50k', C.mint); k.puff([4.5, 2.2, -.8], { color: C.mint, n: 8 }); await k.wait(750); page.set('Mã A1\nđã trừ 50k'); }
+        if (mode === 'no') { k.note(i === 1 ? 'The server charges and reports back.' : `The server thinks it's a new order and charges again, try ${i}!`, i > 1 ? 'bad' : ''); await charge(); }
+        else if (i === 1) { page.set('Code A1\ncharged $5'); k.note('Code A1 isn\'t in the log: save the code and charge together.'); await charge(); }
+        else { k.note('The log has code A1: no charge, just return the old result.', 'good'); page.set('Code A1\ncharged $5', C.mint); k.puff([4.5, 2.2, -.8], { color: C.mint, n: 8 }); await k.wait(750); page.set('Code A1\ncharged $5'); }
         if (i < 3) { await fly(res, 1, .52, 480); res.visible = false; cut.show(true); k.puff(res.position, { color: [C.red, C.white], n: 12 }); await k.wait(620); cut.show(false); }
         else await fly(res, 1, 0, 800);
       }
-      res.visible = false; scr.set('Đã trả\nxong');
-      if (mode === 'no') k.note('Mua một ly, mất tiền ba lần.', 'bad'); else k.note('Bấm ba lần, vẫn chỉ trừ một lần.', 'good');
+      res.visible = false; scr.set('All\npaid');
+      if (mode === 'no') k.note('Bought one cup, paid three times.', 'bad'); else k.note('Pressed three times, charged only once.', 'good');
     });
     const other = () => k.run(async () => {
-      reset(); scr.set('Trà sữa\n50k'); k.note('Đơn thứ hai là đơn khác nên app sinh mã khác.'); await press('B7');
-      if (mode === 'key') page.set('Mã A1\nMã B7'); await charge(); await fly(res, 1, 0, 800); res.visible = false; scr.set('Đã trả\nxong');
-      k.note(mode === 'key' ? 'Mã B7 chưa có trong sổ nên vẫn trừ bình thường.' : 'Mạng tốt thì không sao. Mạng rớt mới lộ lỗi.', mode === 'key' ? 'good' : '');
+      reset(); scr.set('Milk tea\n$5'); k.note('A second order is a different one, so the app makes a new code.'); await press('B7');
+      if (mode === 'key') page.set('Code A1\nCode B7'); await charge(); await fly(res, 1, 0, 800); res.visible = false; scr.set('All\npaid');
+      k.note(mode === 'key' ? 'Code B7 isn\'t in the log, so it\'s charged as normal.' : 'On a good network it\'s fine. A dropped one exposes the bug.', mode === 'key' ? 'good' : '');
     });
-    const setMode = m => { mode = m; const g = m === 'no' ? 'ghost' : null; k.state(board, g); page.visible = m !== 'no'; bl.text(m === 'no' ? 'Chưa có sổ mã' : 'Sổ mã'); k.run(async () => reset()); };
+    const setMode = m => { mode = m; const g = m === 'no' ? 'ghost' : null; k.state(board, g); page.visible = m !== 'no'; bl.text(m === 'no' ? 'No code log yet' : 'Code log'); k.run(async () => reset()); };
     k.tap(btn, pay); setMode('no');
 
     return {
       fit: { center: [0, 1.5, 0], box: [11, 3.4, 4.4], az: .16, pol: 1.15, tall: { box: [11.4, 3.2, 3.4], az: .1, pol: 1.1 } },
-      stats: [['tap', 'Số lần bấm'], ['cut', 'Đã trừ']],
+      stats: [['tap', 'Button presses'], ['cut', 'Charged']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['no', 'Không có mã'], ['key', 'Có mã riêng']], value: 'no' },
-        { type: 'btn', id: 'pay', label: 'Trả tiền', main: true },
-        { type: 'btn', id: 'new', label: 'Mua đơn khác' },
+        { type: 'seg', id: 'mode', options: [['no', 'No code'], ['key', 'With code']], value: 'no' },
+        { type: 'btn', id: 'pay', label: 'Pay', main: true },
+        { type: 'btn', id: 'new', label: 'New order' },
       ],
-      hello: 'Mạng đang chập chờn. Bấm “Trả tiền” xem bị trừ mấy lần.',
-      on(id, v) { if (id === 'mode') { setMode(v); k.note(v === 'key' ? 'Mỗi đơn có một mã riêng. Trả tiền lại xem.' : 'Không có mã. Trả tiền xem bị trừ mấy lần.'); } if (id === 'pay') pay(); if (id === 'new') other(); },
+      hello: 'The network is flaky. Press “Pay” and see how often you\'re charged.',
+      on(id, v) { if (id === 'mode') { setMode(v); k.note(v === 'key' ? 'Each order now has its own code. Pay again.' : 'No code. Pay and see how often you\'re charged.'); } if (id === 'pay') pay(); if (id === 'new') other(); },
       tick(dt, t) { me.children[0].position.y = Math.abs(Math.sin(t * 2.2)) * .03; },
     };
   },

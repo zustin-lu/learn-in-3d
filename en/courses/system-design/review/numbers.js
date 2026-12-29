@@ -1,12 +1,12 @@
 import { html } from 'app/ui/bits.js';
 import { useNums } from 'app/review/numbers.js';
 
-const LAT = [['Đọc RAM', 1e-7, '~100 ns'], ['Đọc SSD', 1e-4, '~0.1 ms'], ['Khứ hồi cùng trung tâm dữ liệu', 5e-4, '~0.5 ms'], ['Hỏi Redis', 1e-3, '~1 ms'], ['Query có index', 5e-3, '~5 ms'], ['Đĩa quay tìm chỗ', 1e-2, '~10 ms'], ['Việt Nam tới Singapore, khứ hồi', 4e-2, '~40 ms'], ['Việt Nam tới Mỹ, khứ hồi', .2, '~200 ms'], ['Người dùng bắt đầu mất mạch', 1, '~1 s']];
-const QPS = [['Một server ứng dụng', 1e3, '~1 nghìn/s'], ['Một Postgres, query đơn giản', 1e4, '~10 nghìn/s'], ['Một Redis', 1e5, '~100 nghìn/s'], ['Một broker Kafka', 5e5, '~vài trăm nghìn/s']];
-const MATH = [['Một ngày có bao nhiêu giây?', '~100 nghìn (86.400)'], ['1 triệu request mỗi ngày', '~12 mỗi giây'], ['Giờ cao điểm so với trung bình', '~2 tới 5 lần'], ['99,9% sống', 'chết ~9 giờ mỗi năm'], ['99,99% sống', 'chết ~53 phút mỗi năm'], ['2¹⁰', '~1 nghìn (KB)'], ['2²⁰', '~1 triệu (MB)'], ['2³⁰', '~1 tỷ (GB)'], ['2⁴⁰', '~1 nghìn tỷ (TB)']];
+const LAT = [['Read from RAM', 1e-7, '~100 ns'], ['Read from SSD', 1e-4, '~0.1 ms'], ['Round trip in one data center', 5e-4, '~0.5 ms'], ['Ask Redis', 1e-3, '~1 ms'], ['Indexed query', 5e-3, '~5 ms'], ['Spinning disk seek', 1e-2, '~10 ms'], ['Vietnam to Singapore, round trip', 4e-2, '~40 ms'], ['Vietnam to the US, round trip', .2, '~200 ms'], ['Users start to lose their flow', 1, '~1 s']];
+const QPS = [['One app server', 1e3, '~1k/s'], ['One Postgres, simple query', 1e4, '~10k/s'], ['One Redis', 1e5, '~100k/s'], ['One Kafka broker', 5e5, '~a few hundred thousand/s']];
+const MATH = [['How many seconds in a day?', '~100k (86,400)'], ['1 million requests a day', '~12 per second'], ['Peak hour vs. average', '~2 to 5 times'], ['99.9% uptime', '~9 hours down a year'], ['99.99% uptime', '~53 minutes down a year'], ['2¹⁰', '~1 thousand (KB)'], ['2²⁰', '~1 million (MB)'], ['2³⁰', '~1 billion (GB)'], ['2⁴⁰', '~1 trillion (TB)']];
 export function Numbers() {
   const { chart, list, head } = useNums();
-  return html`<section class="rv-nums">${head('Con số cần nhớ', 'Che số để đoán')}
-    <p class="hint">Ước lượng để tính nhẩm trên bảng trắng. Cứ dài thêm một ô là gấp 10 lần.</p>
-    <div class="rv-cols"><div><h3>Mất bao lâu</h3>${chart(LAT, 1e-8, 1)}</div><div><h3>Chịu được bao nhiêu</h3>${chart(QPS, 10, 1e6)}<h3>Tính nhẩm</h3>${list(MATH)}</div></div></section>`;
+  return html`<section class="rv-nums">${head('Numbers to remember', 'Hide numbers to guess')}
+    <p class="hint">Rough figures for whiteboard math. Each step along is 10x longer.</p>
+    <div class="rv-cols"><div><h3>How long it takes</h3>${chart(LAT, 1e-8, 1)}</div><div><h3>How much it handles</h3>${chart(QPS, 10, 1e6)}<h3>Quick math</h3>${list(MATH)}</div></div></section>`;
 }

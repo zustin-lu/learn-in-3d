@@ -1,0 +1,10 @@
+{
+ "t": {},
+ "same": [
+  "vec3 CustomToneMapping( vec3 color ) {\n    color = NeutralToneMapping( color );\n    float l = dot( color, vec3( .2126, .7152, .0722 ) );\n    color = mix( vec3( l ), color, .8 );\n    return color * mix( 1., .86, smoothstep( .45, 1., l ) ) * vec3( 1.01, 1., .97 );\n  }",
+  "(prefers-reduced-motion: reduce)",
+  "(pointer: coarse)",
+  "varying vec2 p; void main(){ vec4 w=modelMatrix*vec4(position,1.); p=w.xz; gl_Position=projectionMatrix*viewMatrix*w; }",
+  "varying vec2 p; uniform vec3 a,b; uniform float R; uniform vec2 C;\n        float g(float s,float w){ vec2 q=p/s; vec2 d=fwidth(q); vec2 l=abs(fract(q-.5)-.5)/max(d*w,1e-4); return (1.-min(min(l.x,l.y),1.))*(1.-smoothstep(.15,.6,max(d.x,d.y))); }\n        void main(){ float r=length(p-C)/R; float f=1.-smoothstep(.1,1.6,r); vec3 c=mix(b,a,f*.85);\n          float l=g(1.,1.)*.3+g(5.,1.4)*.4; c=mix(c,vec3(.94,.95,.91),l*(1.-smoothstep(.7,2.1,r))); gl_FragColor=vec4(c,1.);\n          #include <colorspace_fragment>\n        }"
+ ]
+}

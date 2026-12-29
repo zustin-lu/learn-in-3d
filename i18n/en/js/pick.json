@@ -1,0 +1,22 @@
+{
+ "t": {
+  "Xưởng hệ thống": "Systems Workshop",
+  "{0}Mở cài đặt": "{0}Open settings",
+  "Chuỗi {0} ngày. ": "{0}-day streak. ",
+  "Bấm một hòn đảo để xem khóa đó dạy gì.": "Tap an island to see what that course teaches.",
+  "Hôm nay bạn muốn dựng gì?": "What do you want to build today?",
+  "Mỗi khóa là một câu chuyện: có sự cố, bạn chọn cách sửa, rồi thấy ngay hậu quả trên mô hình 3D.": "Every course is a story: something breaks, you pick a fix, and you see what happens on a 3D model.",
+  "Đã xong {0}%{1}": "{0}% done{1}",
+  ", {0} câu cần ôn": ", {0} to review",
+  "{0} khái niệm{1}": "{0} concepts{1}",
+  ", có video {0} phút": ", {0}-minute video",
+  "Xem trước bằng video": "Watch the video first",
+  "Chưa biết bắt đầu từ đâu? Học từ trên xuống: khóa đầu cho bạn bức tranh lớn, hai khóa sau đi sâu.": "Not sure where to start? Go from top to bottom: the first course gives you the big picture, the next two go deep.",
+  "Học tiếp {0}": "Continue {0}",
+  "Bắt đầu {0}": "Start {0}",
+  "Xong {0}%": "{0}% done"
+ },
+ "same": [
+  "Escape"
+ ]
+}

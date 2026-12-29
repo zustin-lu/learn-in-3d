@@ -1,0 +1,15 @@
+{ "t": {
+ " khách": " customers", "Thiết kế hệ thống": "System design", "System design": "From 10 to 100 million customers",
+ "Khách và máy chủ": "Client and server", "Client – server": "Who asks, who answers", "Cơ sở dữ liệu": "Database", "Database": "A notebook that never forgets", "Danh bạ internet": "DNS", "DNS": "The internet's phone book",
+ "Nâng cấp máy": "Vertical scaling", "Vertical scaling": "Get a bigger machine", "Thêm máy": "Horizontal scaling", "Horizontal scaling": "Get more machines", "Bộ chia tải": "Load balancer", "Load balancer": "The one who splits the line",
+ "Máy chủ không nhớ": "Stateless servers", "Stateless": "No server has to remember you", "Tự co giãn": "Autoscaling", "Autoscaling": "Grows and shrinks by itself", "Đánh chỉ mục": "Database index", "Database index": "A table of contents for data",
+ "Bộ nhớ đệm": "Caching", "Caching": "Keep the popular things close", "Xóa cache cũ": "Cache invalidation", "Cache invalidation": "Throw away the old copy", "Bản sao để đọc": "Read replicas", "Read replica": "Copies just for reading",
+ "Chia nhỏ dữ liệu": "Sharding", "Sharding": "Split the data up", "Kho file": "Object storage", "Object storage": "A cheap warehouse for files", "Kho gần nhà khách": "CDN", "CDN": "A shop near every customer", "Hàng đợi": "Message queue", "Message queue": "Take a ticket, get served later",
+ "Bấm 10 lần như 1": "Idempotency", "Idempotency": "Ten taps count as one", "Giới hạn lượt gọi": "Rate limiting", "Rate limiting": "Only so many calls each", "Chờ có hạn": "Timeout", "Timeout": "Don't wait forever", "Thử lại khôn ngoan": "Retry with backoff", "Retry & backoff": "Try again, politely",
+ "Cầu dao tự ngắt": "Circuit breaker", "Circuit breaker": "Cut off what keeps failing", "Được cả hoặc không": "Transactions", "Transaction": "All of it or none of it", "Máy dự phòng": "Failover", "Failover": "A spare machine steps in", "Máy dự phòng và bản lưu": "Failover and backup", "Failover & backup": "A spare machine and a safe copy",
+ "Nhìn thấu hệ thống": "Observability", "Observability": "See inside the system", "Nhiều vùng": "Multi-region", "Multi-region": "Run in many places",
+ "Máy 1": "Server 1", "Máy 2": "Server 2", "Máy 3": "Server 3", "Máy mới": "New server", "Bạn là ai?": "Who are you?", "Kho phiên": "Session store", "25k": "$2.50", "30k": "$3.00", "Bản sao": "Copy", "Bản chính": "Main copy",
+ "Khách 0–3": "Customers 0–3", "Khách 4–6": "Customers 4–6", "Khách 7–9": "Customers 7–9", "Khách ở Mỹ": "US customers", "Gửi thư": "Email", "Máy tự động": "Bots", "Đã ngắt": "Tripped", "Nối lại": "Back on",
+ "Ví khách": "Customer", "Ví tiệm": "Shop", "Ví khách −100k": "Customer −$100", "Ví tiệm +0": "Shop +$0", "Ví tiệm +100k": "Shop +$100", "Dự phòng": "Standby", "Bản cũ": "Old main", "Lên thay": "Takes over", "Bản lưu": "Backup", "Giám sát": "Monitoring", "Chậm ở đây": "Slow here",
+ "Vùng Singapore": "Singapore region", "Vùng Oregon": "Oregon region", "Chỗ nghẽn": "Bottleneck", "Đã sửa": "Fixed"
+} }

@@ -1,30 +1,30 @@
 export default {
-  real: 'Cổng công viên',
-  map: [['Ống thẻ ở cổng', 'Token bucket'], ['Máy rót thẻ đều đều', 'Refill rate (lượt/giây)'], ['Ống chứa được mấy thẻ', 'Burst: số lượt dồn cho phép'], ['Hết thẻ, mời quay lại sau', 'HTTP 429 + Retry-After']],
+  real: 'Park gate',
+  map: [['Token tube at the gate', 'Token bucket'], ['Machine dropping tokens steadily', 'Refill rate (requests/s)'], ['How many tokens the tube holds', 'Burst: the rush allowed'], ['Out of tokens, come back later', 'HTTP 429 + Retry-After']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Vào chơi phải có thẻ. Cái ống cứ mỗi giây rót ra vài thẻ, ai lấy hết thì đứng chờ thẻ mới. Nhờ vậy một bạn không chiếm hết cầu trượt.',
-  kid: ['Bé ngoan mà sao cũng bị đếm thẻ ạ?',
-    ['Vì cổng không biết ai ngoan. Đếm đều thì không ai chiếm hết chỗ của ai.', '“Công bằng! Ai cũng được chơi.”'],
-    ['Vì mỗi client có một quota token riêng, vượt là bị từ chối request ngay.', '“Cô-ta là cô nào ạ?” Đúng, nhưng Na chưa hiểu vì sao phải đếm. Nói về cầu trượt đi.'],
-    ['Vì bé ngoan thì càng phải chờ lâu hơn, để nhường chỗ cho mấy bạn hư.', '“Sao kỳ vậy ạ?” Không phải nhường. Ai cũng được đếm như nhau.']],
+  plain: 'You need a token to play. The tube drops a few every second, and if they\'re all taken you wait for new ones. So one kid can\'t hog the slide.',
+  kid: ['I\'m a good kid, why count my tokens too?',
+    ['The gate can\'t tell who\'s good. Counting evenly means nobody takes everyone\'s spot.', '“Fair! Everyone gets to play.”'],
+    ['Because each client has its own token quota, and going over gets rejected.', '“Who\'s Ms. Quota?” Correct, but Na doesn\'t see why count. Talk about the slide.'],
+    ['Because good kids should wait even longer, to give the naughty ones room.', '“That\'s weird!” It\'s not about giving way. Everyone is counted the same.']],
   gaps: [
-    ['Hết thẻ thì bị đuổi luôn ạ?', 'Không. Cổng chỉ bảo chờ mấy giây rồi quay lại.', 'Chọn “Có thẻ”, bấm “Dồn 20 lượt”.'],
-    ['Sao ống chứa được nhiều thẻ một lúc?', 'Để ai lâu lâu mới tới thì được đi liền vài lượt, khỏi chờ từng thẻ.', 'Kéo “Cỡ ống” rồi bấm “Dồn 20 lượt”.'],
-    ['Có mười cái cổng, mỗi cổng đếm riêng thì sao?', 'Một người đi vòng mười cổng là được gấp mười. Phải đếm chung một sổ.'],
+    ['Out of tokens, do you get thrown out?', 'No. The gate just tells you to wait a few seconds and come back.', 'Pick “With tokens”, then press “Burst of 20”.'],
+    ['Why let the tube hold many tokens at once?', 'So someone who rarely comes can go a few times in a row without waiting.', 'Drag “Tube size”, then press “Burst of 20”.'],
+    ['What if there are ten gates, each counting alone?', 'One person walking all ten gates gets ten times more. Count in one shared book.'],
   ],
-  when: ['API công khai, chặn spam và bot', 'Đăng nhập, gửi OTP: chống dò mật khẩu', 'Chia công bằng, không để một khách chiếm hết'],
-  cost: ['Đặt thấp quá thì chặn nhầm khách thật', 'Nhiều máy phải đếm chung, thường ở Redis', 'Redis chậm hoặc chết thì phải chọn cho qua hay chặn'],
-  numbers: [['Mã trả về khi quá lượt', '429'], ['Ví dụ hạn mức một user', '~10 lượt/giây'], ['Thêm trễ khi đếm ở Redis', '~1 ms']],
-  say: 'Tôi đặt rate limit ở gateway theo user hoặc API key, dùng token bucket trong Redis: cho phép dồn một ít, còn trung bình thì giữ đều. Quá thì trả 429 kèm Retry-After.',
+  when: ['Public APIs, to block spam and bots', 'Login and OTP sending: stop password guessing', 'Sharing fairly, so one client can\'t take it all'],
+  cost: ['Set it too low and real users get blocked', 'Many servers must count together, usually in Redis', 'If Redis is slow or down, you must choose to allow or block'],
+  numbers: [['Status code when over the limit', '429'], ['Example limit for one user', '~10 requests/s'], ['Added delay counting in Redis', '~1 ms']],
+  say: 'I rate limit at the gateway by user or API key with a token bucket in Redis: a small burst is allowed, the average stays steady. Over that, return 429 with Retry-After.',
   deep: [
-    ['Token bucket khác sliding window thế nào?', 'Token bucket cho dồn tới cỡ xô rồi về nhịp đều, chỉ lưu 2 số. Sliding window log đếm chính xác nhưng tốn bộ nhớ, bản counter nhẹ hơn và gần đúng.'],
-    ['Fixed window có lỗ hổng gì?', 'Khách gọi hết lượt cuối phút này rồi gọi tiếp đầu phút sau, thành gấp đôi hạn mức trong vài giây.'],
-    ['20 máy chủ thì đếm sao cho đúng?', 'Đếm ở Redis bằng Lua script để đọc và trừ là một bước. Cần nhanh hơn thì chia hạn mức cho từng máy và chấp nhận lệch chút.'],
+    ['How does token bucket differ from sliding window?', 'A token bucket allows bursts up to bucket size then settles, storing just 2 numbers. A sliding window log counts exactly but uses memory. The counter version is lighter and approximate.'],
+    ['What\'s the hole in a fixed window?', 'A user uses up the limit at the end of one minute, then again at the start of the next, doubling it in seconds.'],
+    ['With 20 servers, how do you count correctly?', 'Count in Redis with a Lua script so read and subtract is one step. For more speed, split the limit per server and accept some drift.'],
   ],
   quiz: [
-    { q: 'Khách được dồn tối đa 10 lượt, mỗi giây hồi 2, đang đủ 10. Gọi 15 lượt cùng lúc thì sao?', a: ['Cho qua 2, chặn 13', 'Cho qua 10, chặn 5', 'Cho qua cả 15 lượt'], ok: 1, why: 'Đang đủ 10 nên 10 lượt qua ngay. 5 lượt còn lại nhận 429 vì chưa kịp hồi thêm.' },
-    { q: 'Mười máy chủ, mỗi máy tự đếm trong RAM với hạn 100 lượt/phút. Vấn đề?', a: ['Một khách có thể gọi tới 1.000 lượt', 'Khách nào cũng chỉ được 10 lượt', 'Các máy sẽ báo lỗi trùng bộ đếm'], ok: 0, why: 'Load balancer rải lượt ra 10 máy, mỗi máy cho 100. Cần bộ đếm chung.' },
-    { q: 'API gửi OTP nên giới hạn theo gì?', a: ['Chỉ tổng lượt của toàn hệ thống', 'Chỉ theo giờ trong ngày', 'Theo số điện thoại và theo IP'], ok: 2, why: 'Theo số để không ai bị dội tin, theo IP để một máy không quét nhiều số.' },
+    { q: 'A user can burst 10, refills 2 per second, and has all 10. They send 15 at once. What happens?', a: ['2 pass, 13 blocked', '10 pass, 5 blocked', 'All 15 pass'], ok: 1, why: 'With 10 in hand, 10 pass at once. The other 5 get 429 since no more has refilled yet.' },
+    { q: 'Ten servers each count in RAM with a limit of 100 per minute. The problem?', a: ['One user can make up to 1,000 calls', 'Every user gets only 10 calls', 'The servers will report duplicate counters'], ok: 0, why: 'The load balancer spreads calls over 10 servers, each allowing 100. You need a shared counter.' },
+    { q: 'What should an OTP-sending API limit by?', a: ['Only the total for the whole system', 'Only by time of day', 'By phone number and by IP'], ok: 2, why: 'By number so nobody gets flooded, by IP so one machine can\'t sweep many numbers.' },
   ],
 
   demo(k) {
@@ -46,32 +46,32 @@ export default {
     let mode = 'off', rate = 2, size = 5, tok = 5, ok = 0, no = 0, burst = 0, next = .4, load = 0, hot = false, flash = 0, free = 0, dirty = true, showT = -1;
     const N = 34, ppl = k.crowd(N), P = Array.from({ length: N }, () => ({ st: 0, x: 0, z: 0 })), colors = [C.yellow, C.pink, C.sky, C.orange, C.white];
     const no429 = k.label([GX, 3.35, .4], '429', { tone: 'hot' }).show(false);
-    const tl = k.explain(rim, 'Ống thẻ', () => mode === 'off' ? 'chưa dùng, ai vào cũng được.' : `chứa tối đa ${size} thẻ, mỗi giây rót thêm ${rate} thẻ.`, { y: .5 });
-    k.explain(srv, 'Máy chủ', 'chịu được khoảng 5 lượt mỗi giây.', { y: 2.2 });
-    k.tap(gate, () => k.note('Cổng: mỗi lượt vào phải lấy một thẻ. Hết thẻ thì trả 429.'));
+    const tl = k.explain(rim, 'Token tube', () => mode === 'off' ? 'not used, anyone gets in.' : `holds up to ${size} tokens, adds ${rate} per second.`, { y: .5 });
+    k.explain(srv, 'Server', 'can handle about 5 requests a second.', { y: 2.2 });
+    k.tap(gate, () => k.note('Gate: each entry takes one token. No token means a 429.'));
     const drawTok = () => { const n = mode === 'on' ? Math.floor(tok) : 0; if (n === showT) return; showT = n; for (let i = 0; i < MAX; i++) tokens.set(i, TX, TY + .08 + i * DY, TZ, i < n ? 1 : 0); k.stat('tok', mode === 'on' ? n : '∞', mode === 'on' && n < 1 ? 'bad' : ''); k.stage.shadowFrames = 1; };
     const layout = () => { const h = size * DY + .1; tube.scale.y = h; tube.position.y = TY + h / 2; rim.position.set(TX, TY + h, TZ); tok = Math.min(tok, size); showT = -1; drawTok(); };
     const stats = () => { k.stat('ok', ok, 'good'); k.stat('no', no, no ? 'bad' : ''); };
     const spawn = () => { const i = P.findIndex(p => !p.st); if (i < 0) return; const p = P[i]; p.st = 1; p.x = -6; p.z = .05 + (Math.random() - .5) * .3; ppl.color(i, colors[(ok + no + i) % 5]); };
     const reset = () => { ok = no = burst = 0; tok = size; load = 0; hot = false; P.forEach((p, i) => { p.st = 0; ppl.hide(i); }); k.state(srv, null); no429.show(false); drop.visible = false; stats(); drawTok(); };
-    const setMode = m => { mode = m; tube.visible = m === 'on'; k.state(rim, m === 'on' ? null : 'ghost'); tl.text(m === 'on' ? 'Ống thẻ' : 'Chưa phát thẻ'); showT = -1; k.run(async () => reset()); };
+    const setMode = m => { mode = m; tube.visible = m === 'on'; k.state(rim, m === 'on' ? null : 'ghost'); tl.text(m === 'on' ? 'Token tube' : 'No tokens yet'); showT = -1; k.run(async () => reset()); };
     layout(); setMode('off');
 
     return {
       fit: { center: [-.2, 1.5, 0], box: [11.6, 3.7, 4.2], az: .2, pol: 1.08, tall: { box: [11, 3.6, 3.4], az: .12, pol: 1.02 } },
-      stats: [['tok', 'Thẻ còn'], ['ok', 'Cho vào'], ['no', 'Chặn (429)']],
+      stats: [['tok', 'Tokens left'], ['ok', 'Let in'], ['no', 'Blocked (429)']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['off', 'Thả cửa'], ['on', 'Có thẻ']], value: 'off' },
-        { type: 'btn', id: 'burst', label: 'Dồn 20 lượt', main: true },
-        { type: 'range', id: 'rate', label: 'Rót mỗi giây', min: 1, max: 6, value: 2 },
-        { type: 'range', id: 'size', label: 'Cỡ ống', min: 2, max: MAX, value: 5 },
+        { type: 'seg', id: 'mode', options: [['off', 'No limit'], ['on', 'With tokens']], value: 'off' },
+        { type: 'btn', id: 'burst', label: 'Burst of 20', main: true },
+        { type: 'range', id: 'rate', label: 'Refill per second', min: 1, max: 6, value: 2 },
+        { type: 'range', id: 'size', label: 'Tube size', min: 2, max: MAX, value: 5 },
       ],
-      hello: 'Bấm “Dồn 20 lượt” khi chưa có giới hạn.',
+      hello: 'Press “Burst of 20” with no limit yet.',
       on(id, v) {
-        if (id === 'mode') { setMode(v); k.note(v === 'on' ? 'Giờ mỗi lượt tốn một thẻ. Dồn 20 lượt lần nữa xem.' : 'Không ai cản nữa. Dồn 20 lượt thử xem.'); }
-        if (id === 'burst') { burst = Math.min(20, burst + 20); next = 0; k.note(mode === 'off' ? '20 lượt ùa vào cùng lúc, không ai cản.' : '20 lượt ùa tới. Có thẻ thì vào, hết thẻ thì quay về.'); }
-        if (id === 'rate') { rate = v; k.note(`Trung bình lâu dài: tối đa ${v} lượt mỗi giây.`); }
-        if (id === 'size') { size = v; layout(); k.note(`Lúc vắng để dành được ${v} thẻ, nên cho dồn tối đa ${v} lượt.`); }
+        if (id === 'mode') { setMode(v); k.note(v === 'on' ? 'Now each request costs one token. Burst 20 again.' : 'Nothing stops anyone now. Try a burst of 20.'); }
+        if (id === 'burst') { burst = Math.min(20, burst + 20); next = 0; k.note(mode === 'off' ? '20 requests rush in at once, and nothing stops them.' : '20 requests rush in. With a token they get in, without one they turn back.'); }
+        if (id === 'rate') { rate = v; k.note(`Long-run average: at most ${v} requests a second.`); }
+        if (id === 'size') { size = v; layout(); k.note(`Quiet times save up ${v} tokens, so bursts of up to ${v} pass.`); }
       },
       tick(dt, t) {
         if (mode === 'on') { tok = Math.min(size, tok + dt * rate); drawTok(); }
@@ -94,9 +94,9 @@ export default {
         }
         if (free > 0) { free -= dt; spin.rotation.y += dt * 9; }
         if (flash > 0) { flash -= dt; const q = 1 - flash / .35; drop.position.set(TX + (GX - TX) * q, TY + .2 + Math.sin(q * 3.14) * .8 + q * .4, TZ + (-.4 - TZ) * q); drop.rotation.x = q * 6; if (flash <= 0) drop.visible = false; }
-        const h = load > 7; if (h !== hot) { hot = h; k.state(srv, h ? 'hot' : null); if (h) k.note('Máy chủ ngộp: mọi khách đều chậm, kể cả khách tử tế.', 'bad'); }
+        const h = load > 7; if (h !== hot) { hot = h; k.state(srv, h ? 'hot' : null); if (h) k.note('The server is swamped: everyone is slow, even polite users.', 'bad'); }
         if (hot) { srv.position.x = 4.7 + Math.sin(t * 60) * .035; if (Math.random() < dt * 8) k.puff([4.7, 2.3, -.5], { n: 1, color: C.steel, g: -.6, up: .6, spread: .3, size: .18, life: 1.2, grow: true }); }
-        if (dirty && burst === 0 && !P.some(p => p.st === 1 && p.x > -5)) { dirty = false; if (mode === 'on') k.note(`Vào ${ok}, chặn ${no}. Máy chủ vẫn thong thả.`, 'good'); }
+        if (dirty && burst === 0 && !P.some(p => p.st === 1 && p.x > -5)) { dirty = false; if (mode === 'on') k.note(`In: ${ok}, blocked: ${no}. The server stays relaxed.`, 'good'); }
       },
     };
   },

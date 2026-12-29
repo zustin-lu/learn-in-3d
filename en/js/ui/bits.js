@@ -48,11 +48,11 @@ export function Quiz({ q, onDone, foot, head }) {
   useEffect(() => { if (pick !== null) reveal(end.current); }, [pick]);
   const choose = i => { if (pick !== null) return; setPick(i); const ok = i === q.ok; sfx(ok ? 'good' : 'bad'); onDone?.(ok); };
   return html`<div class="quiz">${head || html`<p class="q">${q.q}</p>`}<div class="opts">${(q.keep ? q.a.map((_, i) => i) : order(q.q + (q.salt || ''), q.a.length)).map(i => html`<button key=${i} class=${cx('opt', pick !== null && i === q.ok && 'ok', pick === i && i !== q.ok && 'no')} aria-disabled=${pick !== null} onClick=${() => choose(i)}><span>${q.a[i]}</span>${pick !== null && i === q.ok ? html`<${Icon} n="check" />` : pick === i ? html`<${Icon} n="x" />` : null}</button>`)}</div>
-    <div ref=${end}>${pick !== null && html`<div class=${cx('why', pick === q.ok ? 'good' : 'bad')} role="status"><b>${q.tag?.[pick] || (pick === q.ok ? 'Đúng rồi.' : 'Chưa đúng.')}</b> ${q.r?.[pick] || q.why}</div>`}${pick !== null && foot}</div></div>`;
+    <div ref=${end}>${pick !== null && html`<div class=${cx('why', pick === q.ok ? 'good' : 'bad')} role="status"><b>${q.tag?.[pick] || (pick === q.ok ? 'That\'s right.' : 'Not quite.')}</b> ${q.r?.[pick] || q.why}</div>`}${pick !== null && foot}</div></div>`;
 }
 
 /** Hộp thoại nhỏ trong trang (thay cho confirm). */
 export function Ask({ text, yes, onYes, onNo }) {
   const r = useRef(); useEffect(() => { r.current?.showModal(); }, []);
-  return html`<dialog ref=${r} class="ask" onClose=${onNo}><p>${text}</p><div class="row"><button class="btn ghost" onClick=${() => r.current.close()}>Thôi</button><button class="btn red" onClick=${() => { onYes(); r.current.close(); }}>${yes}</button></div></dialog>`;
+  return html`<dialog ref=${r} class="ask" onClose=${onNo}><p>${text}</p><div class="row"><button class="btn ghost" onClick=${() => r.current.close()}>Cancel</button><button class="btn red" onClick=${() => { onYes(); r.current.close(); }}>${yes}</button></div></dialog>`;
 }

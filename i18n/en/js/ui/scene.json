@@ -1,0 +1,16 @@
+{
+ "t": {
+  "Đang dựng mô hình 3D…": "Building the 3D model…",
+  "{0} Phần chữ và câu hỏi vẫn dùng được.": "{0} The text and questions still work.",
+  "Trình duyệt này không mở được 3D (WebGL).": "This browser can't open 3D (WebGL).",
+  "Không tải được phần 3D. Kiểm tra mạng rồi mở lại mục này.": "Could not load the 3D part. Check your connection and open this section again.",
+  "Về góc chính": "Reset the view",
+  "Mở bảng nội dung": "Open the content panel",
+  "Thu gọn bảng để xem mô hình lớn hơn": "Shrink the panel for a bigger model",
+  "{0} fps, {1} ms/khung, {2} lượt vẽ, {3}x": "{0} fps, {1} ms/frame, {2} draw calls, {3}x",
+  "Chế độ": "Mode"
+ },
+ "same": [
+  "700 20px \"Be Vietnam Pro\""
+ ]
+}

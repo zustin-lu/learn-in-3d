@@ -1,0 +1,12 @@
+{
+ "t": {
+  "Trang web, server, database: ba khối đầu tiên của mọi hệ thống.": "Website, server, database: the first three blocks of any system.",
+  "Một máy không gánh nổi. Thêm máy, rồi chia khách đều ra.": "One machine can't carry it all. Add machines, then split the customers between them.",
+  "Database chậm trước tiên. Tìm nhanh hơn, hỏi ít hơn, chia nhỏ ra.": "The database slows down first. Find faster, ask less, split it up.",
+  "Ảnh nặng để kho riêng, và để gần nhà khách.": "Heavy pictures go to their own storage, close to the customers.",
+  "Việc nặng cho vào hàng đợi, trả lời khách ngay.": "Slow jobs go into a queue, customers get an answer right away.",
+  "Một phần hỏng thì phần còn lại vẫn phải sống.": "When one part breaks, the rest must stay alive.",
+  "Tiền và dữ liệu không được sai, kể cả khi máy chết giữa chừng.": "Money and data must never be wrong, even if a machine dies halfway.",
+  "Nhiều đội, nhiều nơi trên thế giới, một hệ thống.": "Many teams, many places in the world, one system."
+ }
+}

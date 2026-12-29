@@ -19,32 +19,32 @@ const LAND = `-9 37,-9 43,-2 43,-1 46,-4 48,2 51,8 54,12 54,20 55,24 58,30 60,34
 -180 -75,-60 -72,0 -70,90 -67,180 -75,180 -90,-180 -90`.split('\n').map(l => l.split(',').map(p => p.split(' ').map(Number)));
 
 export default {
-  real: 'Kho hàng gần nhà',
-  map: [['Kho tổng ở xa', 'Origin (máy gốc)'], ['Kho nhỏ gần nhà khách', 'Edge (điểm CDN)'], ['Kho nhỏ có sẵn hàng', 'Cache hit tại edge'], ['Báo kho nhỏ bỏ hàng cũ', 'Purge / đổi tên file']],
+  real: 'A warehouse near home',
+  map: [['Main warehouse far away', 'Origin (main server)'], ['Small store near you', 'Edge (CDN location)'], ['The local store has it', 'Cache hit at the edge'], ['Tell stores to drop old stock', 'Purge / rename the file']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Đồ chơi ở tận bên Mỹ, chờ chở về lâu lắm. Nên cửa hàng gần nhà bé nhập về để sẵn một ít. Bé ra đó lấy là có liền.',
-  kid: ['Sao không làm máy chạy nhanh hơn là được ạ?',
-    ['Vì chậm là do đường xa chứ không do máy. Muốn nhanh thì để gần lại.', '“Na chạy nhanh mấy cũng không tới Mỹ kịp!”'],
-    ['Vì latency phụ thuộc khoảng cách vật lý nên phải có edge gần khách.', '“Lấy-tần-xi là gì ạ?” Đúng, nhưng Na nghe chưa ra. Chỉ cần nói: đường xa thì đi lâu.'],
-    ['Vì máy chạy nhanh hơn thì nóng quá, nên người ta cố tình cho chạy chậm.', '“Vậy mua quạt cho máy ạ?” Không phải. Máy đã nhanh rồi, chỉ có quãng đường là dài.']],
+  plain: 'The toy is all the way in America, and shipping takes forever. So a store near your home keeps a few in stock. Go there and you get it right away.',
+  kid: ['Why not just make the computer run faster?',
+    ['Because the delay comes from distance, not the computer. To be fast, move it closer.', '“Even if I run super fast, I can\'t get to America in time!”'],
+    ['Because latency depends on physical distance, so you need edges near users.', '“What\'s latency?” Correct, but Na can\'t follow. Just say: a long road takes a long time.'],
+    ['Because faster computers get too hot, so people slow them down on purpose.', '“So buy a fan for it?” No. The computer is already fast. Only the road is long.']],
   gaps: [
-    ['Cửa hàng gần nhà chưa có món bé cần thì sao?', 'Cửa hàng gọi về kho tổng lấy một lần, rồi giữ lại cho người sau.', 'Chọn “Có CDN”, bấm “Tải ảnh” hai lần.'],
-    ['Kho tổng đổi mẫu mới thì sao ạ?', 'Cửa hàng vẫn còn mẫu cũ. Phải báo họ bỏ đi, hoặc đặt tên mới cho mẫu mới.', 'Bấm “Sửa ảnh gốc” rồi “Tải ảnh”.'],
-    ['Để giỏ hàng của bé ở đó được không?', 'Không nên. Giỏ hàng mỗi người một khác, để sẵn cũng không ai dùng chung.'],
+    ['What if the local store doesn\'t have what you need yet?', 'The store gets it from the main warehouse once, then keeps it for the next person.', 'Pick “With CDN”, then press “Load image” twice.'],
+    ['What if the warehouse changes to a new design?', 'The stores still have the old one. Tell them to toss it, or give the new one a new name.', 'Press “Edit original”, then “Load image”.'],
+    ['Can I leave my shopping cart there?', 'Better not. Every cart is different, so nobody else can use a copy of yours.'],
   ],
-  when: ['Khách ở nhiều nước hoặc xa máy gốc', 'Ảnh, video, CSS, JS: thứ ai cũng nhận giống nhau', 'Lượt tải tăng vọt khi có sự kiện'],
-  cost: ['Sửa file gốc thì edge vẫn phát bản cũ một lúc', 'Trang riêng từng người thì gần như không cache được', 'Tính tiền theo dung lượng tải ra'],
-  numbers: [['Việt Nam sang Mỹ, đi về', '~200 ms'], ['Tới edge gần', '~20–40 ms']],
-  say: 'Khách ở châu Á mà máy gốc ở Mỹ thì mỗi chuyến đi về mất khoảng 200 ms. Tôi đặt CDN trước file tĩnh, tên file kèm mã băm để cache dài hạn mà vẫn đổi bản mới được ngay.',
+  when: ['Users in many countries or far from the origin', 'Images, video, CSS, JS: the same for everyone', 'Downloads spike during an event'],
+  cost: ['After you edit the original, edges serve the old one for a while', 'Personal pages can hardly be cached', 'You pay for the data sent out'],
+  numbers: [['Vietnam to the US and back', '~200 ms'], ['To a nearby edge', '~20–40 ms']],
+  say: 'With users in Asia and the origin in the US, each round trip takes about 200 ms. I put a CDN in front of static files, with a hash in each file name, so I can cache for a long time and still ship new versions at once.',
   deep: [
-    ['Cập nhật file mà không phát bản cũ?', 'Đặt mã băm nội dung vào tên file (app.3f9a.js) và cache rất lâu. Nội dung đổi thì tên đổi, khỏi cần purge.'],
-    ['CDN kiểu pull và push khác gì?', 'Pull: lần đầu có người hỏi thì edge mới về gốc lấy. Push: mình chủ động đẩy file lên trước. Đa số dùng pull cho đơn giản.'],
-    ['CDN giúp gì cho nội dung động?', 'Khách bắt tay TLS với edge ở gần, rồi edge đi về gốc bằng đường mạng tốt, kết nối giữ sẵn. Nó còn đỡ DDoS.'],
+    ['Updating a file without serving the old one?', 'Put a content hash in the file name (app.3f9a.js) and cache it for a long time. New content means a new name, so no purge needed.'],
+    ['Pull CDN vs push CDN?', 'Pull: the edge fetches from the origin the first time someone asks. Push: you upload files ahead of time. Most use pull because it\'s simple.'],
+    ['How does a CDN help dynamic content?', 'Users do the TLS handshake with a nearby edge, which reaches the origin over good routes on open connections. It also absorbs DDoS.'],
   ],
   quiz: [
-    { q: 'Vừa sửa logo.png trên máy gốc, khách vẫn thấy logo cũ. Cách bền nhất?', a: ['Nhắn từng khách tự xóa cache trình duyệt của họ', 'Đổi tên file theo nội dung, ví dụ logo.8c1f.png', 'Tắt CDN một ngày cho mọi nơi quên bản cũ'], ok: 1, why: 'Tên mới là khóa cache mới, nên không edge nào còn bản cũ của tên đó.' },
-    { q: 'Nội dung nào hợp với CDN nhất?', a: ['Số dư ví riêng của từng người dùng', 'Giỏ hàng mỗi khách đang mua dở', 'Ảnh sản phẩm ai xem cũng giống nhau'], ok: 2, why: 'Cùng một file cho mọi người, đọc nhiều, ít đổi: tỉ lệ hit rất cao.' },
-    { q: 'Khách đầu tiên ở Sydney tải ảnh qua CDN kiểu pull. Chuyện gì xảy ra?', a: ['Edge chưa có nên về gốc lấy, lần sau mới nhanh', 'Ảnh đã có sẵn ở mọi edge ngay từ đầu nên nhanh', 'Khách phải tự chọn máy chủ gần mình nhất'], ok: 0, why: 'Lượt đầu là miss và vẫn chậm. Từ lượt thứ hai trở đi edge trả ngay.' },
+    { q: 'You just changed logo.png on the origin, but users still see the old one. Most reliable fix?', a: ['Ask every user to clear their browser cache', 'Name the file by content, like logo.8c1f.png', 'Turn the CDN off for a day so it forgets'], ok: 1, why: 'A new name is a new cache key, so no edge has an old copy under it.' },
+    { q: 'Which content suits a CDN best?', a: ['Each user\'s private wallet balance', 'Each customer\'s unfinished cart', 'Product photos that look the same to all'], ok: 2, why: 'One file for everyone, read a lot, rarely changed: a very high hit rate.' },
+    { q: 'The first user in Sydney loads an image via a pull CDN. What happens?', a: ['The edge fetches from the origin, fast after that', 'It\'s fast, since every edge already has it', 'The user must pick the nearest server'], ok: 0, why: 'The first request is a miss and still slow. From the second one on, the edge answers right away.' },
   ],
 
   demo(k) {
@@ -61,39 +61,39 @@ export default {
     const up = new THREE.Vector3(0, 1, 0), stand = (o, la, lo, s) => { const p = P(la, lo); o.position.copy(p); o.quaternion.setFromUnitVectors(up, p.clone().sub(globe.position).normalize()); o.scale.setScalar(s); return o; };
     const arc = (a, b, lift) => { const u = P(...a).sub(globe.position).normalize(), v = P(...b).sub(globe.position).normalize(), w = u.angleTo(v), pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16, q = u.clone().multiplyScalar(Math.sin((1 - t) * w) / Math.sin(w)).addScaledVector(v, Math.sin(t * w) / Math.sin(w)); pts.push(q.multiplyScalar(R + .18 + Math.sin(t * Math.PI) * lift).add(globe.position).toArray()); } return k.path(pts, { tension: .5 }); };
     const ORG = [39, -121], SITE = [
-      { n: 'Việt Nam', e: 'Edge Singapore', u: [15, 108], g: [1, 104], far: 200, near: 35, c: C.red },
-      { n: 'Nhật Bản', e: 'Edge Tokyo', u: [43, 142], g: [34, 137], far: 120, near: 10, c: C.orange },
-      { n: 'Úc', e: 'Edge Sydney', u: [-22, 134], g: [-34, 150], far: 170, near: 25, c: C.purple },
+      { n: 'Vietnam', e: 'Singapore edge', u: [15, 108], g: [1, 104], far: 200, near: 35, c: C.red },
+      { n: 'Japan', e: 'Tokyo edge', u: [43, 142], g: [34, 137], far: 120, near: 10, c: C.orange },
+      { n: 'Australia', e: 'Sydney edge', u: [-22, 134], g: [-34, 150], far: 170, near: 25, c: C.purple },
     ];
     const org = stand(k.server({ h: 1.5 }), ...ORG, .62);
-    for (const s of SITE) { s.p = stand(k.person(s.c), ...s.u, .66); s.o = stand(k.server({ w: .9, h: .8, color: C.yellow }), ...s.g, .5); s.far$ = arc(s.u, ORG, .75); s.near$ = arc(s.u, s.g, .28); s.back$ = arc(s.g, ORG, .75); s.lines = [k.pipe(s.far$, { r: .026, color: C.orange }), k.pipe(s.near$, { r: .035, color: C.mint })]; s.t = k.label(s.p, s.n, { y: .78 }); s.tag = k.explain(s.o, s.e, () => s.has ? 'đã giữ bản sao, trả ngay cho khách quanh đây.' : 'chưa có file, lượt đầu phải về máy gốc lấy.', { y: -.8, tone: 'yel' }); }
-    const orgL = k.explain(org, 'Máy gốc (Mỹ)', 'giữ bản thật, đặt ở Mỹ. Càng xa càng chờ lâu.', { y: .95 });
+    for (const s of SITE) { s.p = stand(k.person(s.c), ...s.u, .66); s.o = stand(k.server({ w: .9, h: .8, color: C.yellow }), ...s.g, .5); s.far$ = arc(s.u, ORG, .75); s.near$ = arc(s.u, s.g, .28); s.back$ = arc(s.g, ORG, .75); s.lines = [k.pipe(s.far$, { r: .026, color: C.orange }), k.pipe(s.near$, { r: .035, color: C.mint })]; s.t = k.label(s.p, s.n, { y: .78 }); s.tag = k.explain(s.o, s.e, () => s.has ? 'already has a copy and serves people nearby right away.' : 'doesn\'t have the file yet, so the first request goes to the origin.', { y: -.8, tone: 'yel' }); }
+    const orgL = k.explain(org, 'Origin (USA)', 'holds the real copy, in the US. The farther you are, the longer you wait.', { y: .95 });
 
     let on = false, cur = 0, hits = 0, old = false;
     const show = () => { SITE.forEach((s, i) => { const me = i === cur; s.p.visible = me; s.t.show(me); s.o.visible = on; s.tag.show(on && me); s.lines[0].visible = me && !on; s.lines[1].visible = me && on; k.state(s.o, s.has ? 'good' : null); }); k.stat('org', hits); };
-    const clear = () => { SITE.forEach(s => { s.has = false; }); old = false; hits = 0; k.stat('ms', '–'); k.stat('edge', on ? 'chưa có' : 'không có'); show(); };
+    const clear = () => { SITE.forEach(s => { s.has = false; }); old = false; hits = 0; k.stat('ms', '–'); k.stat('edge', on ? 'not yet' : 'none'); show(); };
     const trip = async (path, ms, back) => { const v = path.len / (ms / 1000); if (!back) return k.send(path, { speed: v, color: C.navy, size: .1 }); return k.send(path, { speed: v, color: C.yellow, size: .19, rev: true }); };
     const clock = (to, ms, tone) => k.tween(ms, t => k.stat('ms', Math.round(to * t) + ' ms', tone), k.ease.lin);
     const load = () => k.run(async () => {
       show(); const s = SITE[cur];
-      if (!on) { k.note(`Khách ở ${s.n} hỏi ảnh tận bên Mỹ…`); clock(s.far, 3000, 'bad'); await trip(s.far$, 1500); hits++; show(); k.puff(org, { n: 8, color: C.white }); await trip(s.far$, 1500, true); k.note(`Mỗi file mất ~${s.far} ms đi về. Trang có 30 file thì chờ thấy rõ.`, 'bad'); return; }
-      if (s.has) { k.stat('edge', s.old ? 'bản cũ' : 'HIT', s.old ? 'bad' : 'good'); clock(s.near, 700, 'good'); await trip(s.near$, 350); await trip(s.near$, 350, true); k.puff(s.p, { n: 10, color: C.mint }); k.note(s.old ? 'Nhanh, nhưng là ảnh cũ. Cần purge hoặc đổi tên.' : `Có sẵn ở edge: ~${s.near} ms, máy gốc không hề hay biết.`, s.old ? 'bad' : 'good'); return; }
-      k.stat('edge', 'MISS', 'warn'); k.note('Edge chưa có, phải về máy gốc lấy một lần…'); clock(s.far + s.near, 2900, 'bad'); await trip(s.near$, 350); await trip(s.back$, 1100); hits++; show(); await trip(s.back$, 1100, true); s.has = true; s.old = false; k.stat('edge', 'đã lưu', 'good'); show(); await trip(s.near$, 350, true); k.note('Lượt đầu vẫn chậm, nhưng edge đã giữ lại bản sao. Bấm tải lần nữa.', 'good');
+      if (!on) { k.note(`A user in ${s.n} asks for an image stored in America…`); clock(s.far, 3000, 'bad'); await trip(s.far$, 1500); hits++; show(); k.puff(org, { n: 8, color: C.white }); await trip(s.far$, 1500, true); k.note(`Each file takes ~${s.far} ms round trip. A page with 30 files makes you feel it.`, 'bad'); return; }
+      if (s.has) { k.stat('edge', s.old ? 'old copy' : 'HIT', s.old ? 'bad' : 'good'); clock(s.near, 700, 'good'); await trip(s.near$, 350); await trip(s.near$, 350, true); k.puff(s.p, { n: 10, color: C.mint }); k.note(s.old ? 'Fast, but it\'s the old image. Purge it or rename it.' : `Already at the edge: ~${s.near} ms, and the origin never knows.`, s.old ? 'bad' : 'good'); return; }
+      k.stat('edge', 'MISS', 'warn'); k.note('Not on the edge yet, so fetch it once from the origin…'); clock(s.far + s.near, 2900, 'bad'); await trip(s.near$, 350); await trip(s.back$, 1100); hits++; show(); await trip(s.back$, 1100, true); s.has = true; s.old = false; k.stat('edge', 'stored', 'good'); show(); await trip(s.near$, 350, true); k.note('The first load is still slow, but the edge now keeps a copy. Load again.', 'good');
     });
-    const edit = () => k.run(async () => { show(); k.puff(org, { n: 14, color: C.pink }); if (on && SITE.some(s => s.has)) { old = !old; if (old) SITE.forEach(s => { s.old = s.has; }); if (old) k.note('Ảnh gốc đã đổi, edge vẫn giữ bản cũ tới khi hết hạn. Tải thử rồi bấm lại để purge.', 'bad'); else { SITE.forEach(s => { s.has = false; }); k.stat('edge', 'đã purge'); show(); k.note('Purge: mọi edge bỏ bản cũ, lượt sau lấy bản mới.', 'good'); } } else k.note(on ? 'Chưa edge nào giữ ảnh nên không ai thấy bản cũ. Tải ảnh trước đã.' : 'Không CDN: ai cũng thấy ảnh mới ngay, nhưng luôn phải chờ lâu.'); });
+    const edit = () => k.run(async () => { show(); k.puff(org, { n: 14, color: C.pink }); if (on && SITE.some(s => s.has)) { old = !old; if (old) SITE.forEach(s => { s.old = s.has; }); if (old) k.note('The original changed, but the edge keeps the old copy until it expires. Load it, then press again to purge.', 'bad'); else { SITE.forEach(s => { s.has = false; }); k.stat('edge', 'purged'); show(); k.note('Purge: every edge drops the old copy, so the next load gets the new one.', 'good'); } } else k.note(on ? 'No edge has the image yet, so nobody sees an old one. Load it first.' : 'No CDN: everyone sees the new image at once, but always waits longer.'); });
     clear();
 
     return {
       fit: { center: [0, 2.95, 0], box: [5.6, 5.8, 3.2], az: 0, pol: 1.28, tall: { center: [0, 3.1, 0], box: [5.4, 5.9, 3] } },
-      stats: [['ms', 'Đi về'], ['edge', 'Edge'], ['org', 'Lượt về gốc']],
+      stats: [['ms', 'Round trip'], ['edge', 'Edge'], ['org', 'Origin trips']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['off', 'Không CDN'], ['on', 'Có CDN']], value: 'off' },
-        { type: 'btn', id: 'load', label: 'Tải ảnh', main: true },
-        { type: 'btn', id: 'who', label: 'Khách khác' },
-        { type: 'btn', id: 'edit', label: 'Sửa ảnh gốc' },
+        { type: 'seg', id: 'mode', options: [['off', 'No CDN'], ['on', 'With CDN']], value: 'off' },
+        { type: 'btn', id: 'load', label: 'Load image', main: true },
+        { type: 'btn', id: 'who', label: 'Another user' },
+        { type: 'btn', id: 'edit', label: 'Edit original' },
       ],
-      hello: 'Bấm “Tải ảnh” và nhìn quãng đường, rồi bật CDN và tải hai lần.',
-      on(id, v) { if (id === 'mode') { on = v === 'on'; k.run(async () => clear()); k.note(on ? 'Đặt kho nhỏ ở gần khách. Tải ảnh hai lần xem.' : 'Mọi khách đều phải hỏi máy gốc ở Mỹ.'); } if (id === 'load') load(); if (id === 'edit') edit(); if (id === 'who') { cur = (cur + 1) % 3; k.run(async () => { show(); k.stat('ms', '–'); if (on) k.stat('edge', SITE[cur].has ? 'đã lưu' : 'chưa có'); k.note(`Giờ là khách ở ${SITE[cur].n}.`); }); } },
+      hello: 'Press “Load image” and watch the distance, then turn on the CDN and load twice.',
+      on(id, v) { if (id === 'mode') { on = v === 'on'; k.run(async () => clear()); k.note(on ? 'Small stores now sit near users. Load the image twice and watch.' : 'Every user has to ask the origin in the US.'); } if (id === 'load') load(); if (id === 'edit') edit(); if (id === 'who') { cur = (cur + 1) % 3; k.run(async () => { show(); k.stat('ms', '–'); if (on) k.stat('edge', SITE[cur].has ? 'stored' : 'not yet'); k.note(`Now you're a user in ${SITE[cur].n}.`); }); } },
     };
   },
 };

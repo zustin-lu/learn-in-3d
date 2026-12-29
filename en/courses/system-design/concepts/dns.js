@@ -1,31 +1,31 @@
 const IPS = ['203.0.113.12', '203.0.113.47', '203.0.113.7', '203.0.113.88', '203.0.113.31'];
 export default {
-  real: 'Danh bạ',
-  map: [['Tên quán dễ nhớ', 'Tên miền (tiemtramay.vn)'], ['Số nhà', 'Địa chỉ IP'], ['Quầy danh bạ', 'DNS server'], ['Tờ giấy ghi số nhà', 'Cache DNS, hạn dùng là TTL']],
+  real: 'Address book',
+  map: [['An easy shop name', 'Domain name (tiemtramay.vn)'], ['House number', 'IP address'], ['Address book desk', 'DNS server'], ['A note with the house number', 'DNS cache, expiry is the TTL']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Bé nhớ “nhà bà ngoại” chứ đâu nhớ số nhà. Máy tính thì chỉ tìm được theo số. Nên có một cuốn danh bạ: bé nói tên, danh bạ chỉ số.',
-  kid: ['Bà dọn nhà thì mình có phải nhớ lại từ đầu không ạ?',
-    ['Không. Mình vẫn gọi tên cũ, chỉ cần sửa số mới trong cuốn danh bạ.', '“Vậy chỉ phải sửa một chỗ thôi!”'],
-    ['Không. Chỉ cần cập nhật A record rồi chờ resolver hết TTL là xong.', '“Tê tê eo là ai ạ?” Đúng ý, nhưng nghe toàn tên. Thử thay bằng danh bạ và số nhà.'],
-    ['Có. Dọn nhà thì phải đổi luôn cả tên, rồi đi báo lại cho từng người.', '“Thế danh bạ để làm gì ạ?” Cái tên không đổi, chỉ con số phía sau đổi.']],
+  plain: 'You remember “Grandma\'s house”, not its number. Computers can only find places by number. So there\'s an address book: you say the name, it gives the number.',
+  kid: ['If Grandma moves, do we have to learn it all over again?',
+    ['No. You still use the same name, only the number in the address book changes.', '“So you only fix it in one place!”'],
+    ['No. Just update the A record and wait for resolvers to let the TTL run out.', '“Who\'s Tee Tee El?” Right idea, but all jargon. Try an address book and house numbers instead.'],
+    ['Yes. When you move, you change your name too, then go tell everyone one by one.', '“Then what\'s the address book for?” The name stays the same, only the number behind it changes.']],
   gaps: [
-    ['Lần nào đi cũng phải hỏi danh bạ ạ?', 'Không. Hỏi một lần rồi ghi ra giấy, dùng lại tới khi tờ giấy hết hạn.', 'Chọn “Có DNS”, bấm “Vào web” hai lần.'],
-    ['Bà dọn nhà mà tờ giấy vẫn ghi số cũ thì sao?', 'Thì đi nhầm tới nhà cũ một lúc, cho tới khi tờ giấy hết hạn và phải hỏi lại.', 'Bấm “Quán dọn nhà” rồi “Vào web”.'],
-    ['Mất cuốn danh bạ thì sao ạ?', 'Không ai tìm ra đường, dù nhà vẫn còn đó. Nên danh bạ được chép ra để ở rất nhiều nơi.'],
+    ['Do you have to ask the address book every time?', 'No. Ask once, write it on a note and reuse it until the note expires.', 'Pick “With DNS”, then press “Visit site” twice.'],
+    ['What if Grandma moves but the note still has the old number?', 'You\'ll go to the old house for a while, until the note expires and you ask again.', 'Press “Shop moves”, then “Visit site”.'],
+    ['What if the address book gets lost?', 'Nobody can find the way, though the house is still there. So copies are kept in many places.'],
   ],
-  when: ['Mọi web có tên miền', 'Muốn đổi server mà khách không cần biết', 'Dẫn khách tới vùng gần nhất (GeoDNS)'],
-  cost: ['Lần đầu tốn thêm ~20–100 ms để hỏi', 'Đổi IP thì phải chờ hết TTL mới lan hết', 'DNS chết thì server còn sống cũng như mất'],
-  numbers: [['Hỏi lần đầu', '~20–100 ms'], ['Đã có trong cache', '~0 ms'], ['TTL hay đặt', '1 phút–1 ngày']],
-  say: 'Tên miền trỏ vào IP của load balancer chứ không trỏ thẳng server. Một ngày trước khi chuyển hạ tầng, tôi hạ TTL xuống 60 giây để phần lớn khách sang máy mới trong vài phút.',
+  when: ['Every website with a domain name', 'You want to change servers without users noticing', 'Sending users to the nearest region (GeoDNS)'],
+  cost: ['The first lookup costs an extra ~20–100 ms', 'A new IP only fully spreads after the TTL runs out', 'If DNS is down, a live server might as well be dead'],
+  numbers: [['First lookup', '~20–100 ms'], ['Already cached', '~0 ms'], ['Common TTL', '1 minute–1 day']],
+  say: 'The domain points to the load balancer\'s IP, not at a server. A day before moving infrastructure, I lower the TTL to 60 seconds so most users switch over within minutes.',
   deep: [
-    ['DNS tìm ra IP qua những bước nào?', 'Máy bạn xem cache, rồi hỏi resolver của nhà mạng. Resolver hỏi lần lượt root, máy chủ .vn, rồi máy chủ quản lý tên miền, và nhớ lại kết quả.'],
-    ['Dùng DNS để chia tải được không?', 'Được ở mức thô: trả nhiều IP hoặc IP theo vùng. Nhưng cache làm nó phản ứng chậm khi máy chết, nên vẫn cần load balancer.'],
-    ['Bản ghi A khác CNAME thế nào?', 'A trỏ tên miền thẳng tới IP. CNAME trỏ tên này sang tên khác, hay dùng khi nối tên miền với CDN.'],
+    ['What steps does DNS take to find an IP?', 'Your device checks its cache, then asks your provider\'s resolver. That asks the root, the .vn servers, then the domain\'s own name server, and remembers the answer.'],
+    ['Can DNS be used to balance load?', 'Only roughly: return several IPs, or one per region. Caching makes it slow to react when a server dies, so you still need a load balancer.'],
+    ['How is an A record different from a CNAME?', 'An A record points a name straight to an IP. A CNAME points one name to another, often to connect a domain to a CDN.'],
   ],
   quiz: [
-    { q: 'Tối nay chuyển web sang server mới, TTL đang là 24 giờ. Nên làm gì từ hôm trước?', a: ['Hạ TTL xuống khoảng 1 phút', 'Tăng TTL lên thành 7 ngày', 'Xóa hẳn bản ghi DNS cũ đi'], ok: 0, why: 'TTL ngắn thì khách mau hỏi lại và nhận IP mới. Phải hạ trước ít nhất một vòng TTL cũ.' },
-    { q: 'Vừa đổi IP xong, vài khách vẫn vào server cũ. Vì sao?', a: ['Load balancer bị cấu hình sai', 'Máy họ còn nhớ IP cũ trong cache', 'Tên miền của bạn bị hết hạn'], ok: 1, why: 'Trình duyệt, máy tính và nhà mạng đều nhớ IP tới khi hết TTL. Giữ server cũ chạy thêm một thời gian.' },
-    { q: 'Tên miền nên trỏ vào đâu khi có 5 server?', a: ['Vào IP của server mạnh nhất', 'Vào IP của database chính', 'Vào địa chỉ của load balancer'], ok: 2, why: 'Khách chỉ biết một địa chỉ ổn định. Thêm bớt server phía sau không cần đụng tới DNS.' },
+    { q: 'Tonight you move a site to a new server and the TTL is 24 hours. What should you do the day before?', a: ['Lower the TTL to about 1 minute', 'Raise the TTL to 7 days', 'Delete the old DNS record entirely'], ok: 0, why: 'A short TTL makes users ask again soon and get the new IP. Lower it at least one old TTL ahead.' },
+    { q: 'You just changed the IP, but some users still reach the old server. Why?', a: ['The load balancer is set up wrong', 'Their devices still cache the old IP', 'Your domain name has expired'], ok: 1, why: 'Browsers, computers and providers all remember the IP until the TTL runs out. Keep the old server running a while.' },
+    { q: 'With 5 servers, where should the domain point?', a: ['At the strongest server\'s IP', 'At the main database\'s IP', 'At the load balancer\'s address'], ok: 2, why: 'Users only know one stable address. Adding or removing servers behind it doesn\'t touch DNS.' },
   ],
 
   demo(k) {
@@ -42,47 +42,47 @@ export default {
     const me = k.person(C.red, { hair: '#6b3a2a' }), home = [-4.7, .14, 1.8];
     const card = k.sign(IPS[2], 1.35, .4, { bg: C.paper, fg: C.navy }); card.renderOrder = 5;
     let mode = 'off', target = 2, cached = -1, tries = 0;
-    const kl = k.explain(desk, 'Danh bạ (DNS)', () => mode === 'off' ? 'chưa có, phải tự nhớ dãy số của từng nhà.' : 'tra tên miền ra số nhà. Kết quả được nhớ lại một thời gian.', { y: 2.75 });
-    const ml = k.explain(me, 'Trình duyệt', () => cached >= 0 ? 'cầm tờ giấy ghi số nhà (cache), dùng tới khi hết hạn TTL.' : 'chỉ biết tên miền, cần số IP mới tới nơi được.', { y: 1.5 });
-    houses.forEach((h, i) => k.tap(h, () => k.note(`Nhà ${IPS[i]}: một máy chủ. Nhìn số không biết là quán nào.`)));
+    const kl = k.explain(desk, 'Address book (DNS)', () => mode === 'off' ? 'not here yet, so you must memorize every house\'s number.' : 'turns a domain name into a house number. Answers are remembered for a while.', { y: 2.75 });
+    const ml = k.explain(me, 'Browser', () => cached >= 0 ? 'holds a note with the house number (cache), used until the TTL expires.' : 'knows only the domain name, and needs an IP number to get there.', { y: 1.5 });
+    houses.forEach((h, i) => k.tap(h, () => k.note(`House ${IPS[i]}: a server. The number doesn't tell you which shop.`)));
     const step = (x, z, ms) => { const q = me.position; me.rotation.y = Math.atan2(x - q.x, z - q.z); return k.move(me, { x, z }, ms); };
-    const show = () => { k.stat('n', tries, tries > 1 ? 'bad' : ''); k.stat('c', cached < 0 ? 'chưa có' : '.' + IPS[cached].split('.')[3], cached >= 0 ? (cached === target ? 'good' : 'bad') : ''); };
-    const reset = () => { me.position.set(...home); me.rotation.y = .7; card.visible = cached >= 0; tries = 0; ml.text('Tới tiemtramay.vn').cls(''); houses.forEach(h => k.state(h, null)); shop.position.set(HX(target), 2.3, HZ); shop.visible = false; show(); };
+    const show = () => { k.stat('n', tries, tries > 1 ? 'bad' : ''); k.stat('c', cached < 0 ? 'none yet' : '.' + IPS[cached].split('.')[3], cached >= 0 ? (cached === target ? 'good' : 'bad') : ''); };
+    const reset = () => { me.position.set(...home); me.rotation.y = .7; card.visible = cached >= 0; tries = 0; ml.text('Go to tiemtramay.vn').cls(''); houses.forEach(h => k.state(h, null)); shop.position.set(HX(target), 2.3, HZ); shop.visible = false; show(); };
     const knock = async i => {
       await step(HX(i), .55, 260 + Math.abs(HX(i) - me.position.x) * 190); me.rotation.y = Math.PI; await k.wait(180); tries++; show();
       if (i !== target) { k.state(houses[i], 'hot'); k.puff([HX(i), 1.3, HZ + .6], { n: 8, color: C.red }); await k.wait(480); k.state(houses[i], null); return false; }
-      k.state(houses[i], 'good'); shop.visible = true; k.pop(shop); k.puff([HX(i), 2.2, HZ + .3], { n: 16, color: [C.yellow, C.pink, C.mint] }); me.rotation.y = 0; ml.text('Tới nơi rồi!').cls('good'); return true;
+      k.state(houses[i], 'good'); shop.visible = true; k.pop(shop); k.puff([HX(i), 2.2, HZ + .3], { n: 16, color: [C.yellow, C.pink, C.mint] }); me.rotation.y = 0; ml.text('Made it!').cls('good'); return true;
     };
-    const askDesk = async () => { await step(-2.75, .5, 850); me.rotation.y = Math.PI; k.note('Hỏi danh bạ: tiemtramay.vn ở số mấy?'); await k.tween(650, t => { clerk.rotation.z = Math.sin(t * 20) * .08; }, k.ease.lin); clerk.rotation.z = 0; cached = target; card.set(IPS[target]); card.visible = true; k.puff([-2.75, 1.6, -.6], { n: 8, color: C.yellow }); show(); await k.wait(450); };
+    const askDesk = async () => { await step(-2.75, .5, 850); me.rotation.y = Math.PI; k.note('Asking the address book: what number is tiemtramay.vn?'); await k.tween(650, t => { clerk.rotation.z = Math.sin(t * 20) * .08; }, k.ease.lin); clerk.rotation.z = 0; cached = target; card.set(IPS[target]); card.visible = true; k.puff([-2.75, 1.6, -.6], { n: 8, color: C.yellow }); show(); await k.wait(450); };
     const visit = () => k.run(async () => {
       reset();
       if (mode === 'off') {
-        k.stat('ms', '–'); k.note('Không có danh bạ: chỉ biết tên quán, không biết số nhà.');
+        k.stat('ms', '–'); k.note('No address book: you know the shop\'s name, not its number.');
         for (const i of [0, 1, 3, 4]) await knock(i);
-        ml.text('Chịu, không tìm ra').cls('hot'); return k.note('Máy tính chỉ đi được theo số. Không ai nhớ nổi 203.0.113.7.', 'bad');
+        ml.text('No luck, can\'t find it').cls('hot'); return k.note('Computers only go by numbers. Nobody can remember 203.0.113.7.', 'bad');
       }
       if (cached >= 0) {
-        k.stat('ms', '~0 ms', 'good'); k.note('Số nhà còn trong tay (cache), khỏi hỏi lại.');
-        if (await knock(cached)) return k.note('Lần sau vào nhanh hơn vì đã nhớ địa chỉ. Nhớ bao lâu là do TTL.', 'good');
-        k.note('Quán đã dọn đi, tờ giấy ghi số cũ. Phải chờ hết TTL rồi hỏi lại.', 'bad'); ml.text('Sai nhà rồi').cls('hot'); await k.wait(1500); cached = -1; card.visible = false; show(); ml.text('Hết TTL, hỏi lại').cls('');
+        k.stat('ms', '~0 ms', 'good'); k.note('The number\'s still on your note (cache), no need to ask.');
+        if (await knock(cached)) return k.note('Next visits are faster because the address is remembered. How long depends on the TTL.', 'good');
+        k.note('The shop moved, but your note has the old number. Wait for the TTL to run out, then ask again.', 'bad'); ml.text('Wrong house').cls('hot'); await k.wait(1500); cached = -1; card.visible = false; show(); ml.text('TTL out, ask again').cls('');
       }
-      k.stat('ms', '~50 ms', 'warn'); await askDesk(); await knock(target); k.note('Tên dễ nhớ cho người, số nhà cho máy. DNS nối hai thứ đó lại.', 'good');
+      k.stat('ms', '~50 ms', 'warn'); await askDesk(); await knock(target); k.note('Easy names for people, house numbers for machines. DNS connects the two.', 'good');
     });
-    const setMode = m => { mode = m; k.state(desk, m === 'off' ? 'ghost' : null); kl.text(m === 'off' ? 'Chưa có danh bạ' : 'Danh bạ (DNS)').cls(m === 'off' ? 'off' : 'yel'); cached = -1; k.run(async () => { reset(); k.stat('ms', '–'); }); };
+    const setMode = m => { mode = m; k.state(desk, m === 'off' ? 'ghost' : null); kl.text(m === 'off' ? 'No address book yet' : 'Address book (DNS)').cls(m === 'off' ? 'off' : 'yel'); cached = -1; k.run(async () => { reset(); k.stat('ms', '–'); }); };
     setMode('off');
     return {
       fit: { center: [0, 1.4, 0], box: [11.6, 3.5, 5.6], az: .16, pol: 1.02, tall: { az: .1, pol: .95 } },
-      stats: [['n', 'Nhà đã gõ cửa'], ['ms', 'Thời gian tra'], ['c', 'Số trong cache']],
+      stats: [['n', 'Doors knocked'], ['ms', 'Lookup time'], ['c', 'Cached number']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['off', 'Không DNS'], ['on', 'Có DNS']], value: 'off' },
-        { type: 'btn', id: 'go', label: 'Vào web', main: true },
-        { type: 'btn', id: 'mv', label: 'Quán dọn nhà' },
+        { type: 'seg', id: 'mode', options: [['off', 'No DNS'], ['on', 'With DNS']], value: 'off' },
+        { type: 'btn', id: 'go', label: 'Visit site', main: true },
+        { type: 'btn', id: 'mv', label: 'Shop moves' },
       ],
-      hello: 'Bạn chỉ biết tên quán. Bấm “Vào web” xem tìm được không.',
+      hello: 'You only know the shop\'s name. Press “Visit site” and see if you find it.',
       on(id, v) {
-        if (id === 'mode') { setMode(v); k.note(v === 'on' ? 'Có quầy danh bạ rồi. Vào web hai lần để thấy cache.' : 'Chỉ có tên, không có số nhà.'); }
+        if (id === 'mode') { setMode(v); k.note(v === 'on' ? 'The address book desk is here. Visit twice to see the cache.' : 'Just a name, no house number.'); }
         if (id === 'go') visit();
-        if (id === 'mv') { target = target === 2 ? 4 : 2; k.run(async () => { reset(); shop.visible = true; shop.position.x = HX(target === 2 ? 4 : 2); await k.hop(shop, { x: HX(target) }, 1.5, 900); await k.wait(500); shop.visible = false; k.note(cached >= 0 ? 'Quán đổi server, IP mới. Trong tay bạn vẫn là số cũ, vào web thử xem.' : 'Quán đổi sang nhà khác. Danh bạ đã cập nhật số mới.', cached >= 0 ? 'bad' : ''); show(); }); }
+        if (id === 'mv') { target = target === 2 ? 4 : 2; k.run(async () => { reset(); shop.visible = true; shop.position.x = HX(target === 2 ? 4 : 2); await k.hop(shop, { x: HX(target) }, 1.5, 900); await k.wait(500); shop.visible = false; k.note(cached >= 0 ? 'The shop changed servers, new IP. You still hold the old number, try visiting.' : 'The shop moved to another house. The address book has the new number.', cached >= 0 ? 'bad' : ''); show(); }); }
       },
       tick(dt, t) { if (card.visible) card.position.set(me.position.x + .95, .95 + Math.sin(t * 3) * .03, me.position.z + .2); me.children[0].position.y = Math.abs(Math.sin(t * 2)) * .02; },
     };

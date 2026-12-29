@@ -16,7 +16,7 @@ const MAG = ['hàng đơn vị', 'hàng chục', 'hàng trăm', 'hàng nghìn', 
 export function Est({ p, parts, next }) {
   const [guess, setGuess] = useState(parts.est != null);
   const mag = useMemo(() => { const e = p.est, x = e.dau * e.per / 86400 * (e.flat ? 1 : 3), ok = Math.max(0, Math.floor(Math.log10(x))), lo = Math.min(MAG.length - 4, Math.max(0, ok - 1 - p.id.length % 2));
-    return { keep: 1, q: `${num(e.dau)} × ${num(e.per)} lượt mỗi ngày. ${e.flat ? 'Mỗi giây' : 'Giờ cao điểm'} khoảng bao nhiêu lượt${e.flat ? '' : ' mỗi giây'}?`, a: MAG.slice(lo, lo + 4).map(t => 'H' + t.slice(1)), ok: ok - lo, why: `Một ngày có khoảng 100 nghìn giây, nên bỏ bớt 5 số 0${e.flat ? '' : ', rồi nhân 3 cho giờ cao điểm'}. Ra khoảng ${num(x)} mỗi giây.` }; }, [p]);
+    return { keep: 1, q: `${num(e.dau)} × ${num(e.per)} lượt mỗi ngày. ${e.flat ? 'Mỗi giây' : 'Giờ cao điểm'} khoảng bao nhiêu lượt${e.flat ? '' : ' mỗi giây'}?`, a: MAG.slice(lo, lo + 4).map(t => t[0].toUpperCase() + t.slice(1)), ok: ok - lo, why: `Một ngày có khoảng 100 nghìn giây, nên bỏ bớt 5 số 0${e.flat ? '' : ', rồi nhân 3 cho giờ cao điểm'}. Ra khoảng ${num(x)} mỗi giây.` }; }, [p]);
   const e = p.est, [d, setD] = useState(Math.log10(e.dau)), [per, setPer] = useState(e.per), [k, setK] = useState(Math.log10(e.kb));
   const round = x => { const m = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / m) * m; }, dau = round(10 ** d), kb = round(10 ** k), day = dau * per, avg = day / 86400, w = day / (e.ratio || 1);
   const R = (id, t, v, min, max, step, val, f) => html`<label class="iv-r" for=${id}><span>${t}<b>${v}</b></span><input id=${id} type="range" min=${min} max=${max} step=${step} value=${val} onInput=${x => f(+x.target.value)} /></label>`;

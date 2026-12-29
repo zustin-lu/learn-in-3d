@@ -5,32 +5,32 @@ const vn = n => n.toLocaleString('en');
 // Giá đi thẳng theo CPU (AWS m5: ~35 $ mỗi CPU mỗi tháng, 2 lên 96 CPU là 48 lần). Sức thật chỉ tăng ~24 lần vì khóa và phần code chạy một luồng.
 const LV = [{ n: 1, cpu: 2, cap: 500, cost: 70, vis: .7, s: 1 }, { n: 2, cpu: 8, cap: 2000, cost: 280, vis: 1.6, s: 1.22 }, { n: 4, cpu: 32, cap: 6000, cost: 1120, vis: 2.8, s: 1.48 }, { n: 6, cpu: 96, cap: 12000, cost: 3360, vis: 4, s: 1.8 }];
 export default {
-  real: 'Bếp một người',
-  map: [['Đầu bếp khỏe hơn', 'CPU mạnh hơn'], ['Mặt bếp rộng hơn', 'Nhiều RAM hơn'], ['Đóng bếp để thay lò', 'Downtime khi nâng cấp'], ['Đầu bếp ốm là nghỉ bán', 'Một điểm chết duy nhất']],
+  real: 'One-cook kitchen',
+  map: [['A stronger cook', 'A faster CPU'], ['A bigger counter', 'More RAM'], ['Close to swap the stove', 'Downtime during upgrades'], ['Cook sick, shop closed', 'A single point of failure']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Một đầu bếp nấu không kịp thì mình đổi người khỏe hơn, bếp to hơn. Dễ lắm. Nhưng người khỏe nhất cũng chỉ có hai tay, và người đó ốm là quán nghỉ.',
-  kid: ['Cứ đổi người khỏe hơn mãi được không ạ?',
-    ['Không. Tới lúc không còn ai khỏe hơn nữa, mà giá lại đắt kinh khủng.', '“Giống siêu nhân, có mỗi một người!”'],
-    ['Không. Vertical scaling có giới hạn và là single point of failure.', '“Xinh-gồ gì ạ?” Đúng hết, nhưng Na không hình dung ra. Thử nói về một đầu bếp chỉ có hai tay.'],
-    ['Được. Cứ trả thêm tiền thì lúc nào cũng tìm được người khỏe hơn nữa.', '“Có ai nấu một lúc nghìn món không ạ?” Không có. Nhiều tiền mấy cũng chạm trần.']],
+  plain: 'One cook can\'t keep up, so get a stronger one and a bigger kitchen. Easy. But even the strongest person has only two hands, and when they\'re sick, you close.',
+  kid: ['Can you keep getting a stronger one forever?',
+    ['No. At some point nobody\'s stronger, and the price gets crazy high.', '“Like a superhero, there\'s only one!”'],
+    ['No. Vertical scaling has limits and is a single point of failure.', '“Single what?” All correct, but Na can\'t picture it. Talk about a cook with only two hands.'],
+    ['Yes. Just pay more and you can always find someone even stronger.', '“Can anyone cook a thousand dishes at once?” No. However much you pay, you hit a ceiling.']],
   gaps: [
-    ['Đổi bếp thì quán có phải nghỉ không?', 'Thường phải đóng một lúc để thay, nên hay làm lúc vắng khách.', 'Bấm “Nâng cấp máy”.'],
-    ['Người đó ốm thì ai nấu?', 'Không ai cả. Chỉ có một người nên quán nghỉ luôn.', 'Bấm “Làm hỏng máy”.'],
-    ['Vậy sao không thuê nhiều người ngay từ đầu?', 'Vì đổi một người khỏe hơn thì nhanh, khỏi bày thêm việc chia khách. Quán còn nhỏ thì vậy là đủ.'],
+    ['Do you close the shop to change kitchens?', 'Usually you close a while to swap it, so people do it during quiet hours.', 'Press “Upgrade server”.'],
+    ['If the cook gets sick, who cooks?', 'Nobody. There\'s only one, so the shop just closes.', 'Press “Break server”.'],
+    ['So why not hire many people from the start?', 'Because swapping in a stronger one is fast, with no splitting customers. For a small shop, that\'s enough.'],
   ],
-  when: ['Mới bắt đầu, cần cứu gấp trong hôm nay', 'Database: nâng máy dễ hơn sharding nhiều', 'Phần mềm chưa chạy được trên nhiều máy'],
-  cost: ['Có trần, máy to nhất cũng có hạn', 'Càng to càng đắt, mà sức thật thường tăng ít hơn giá', 'Vẫn chỉ một máy, hỏng là sập cả web'],
-  numbers: [['Giá máy 96 CPU so với 2 CPU (AWS m5)', '48 lần'], ['Sức thật trong mô hình này', '~24 lần']],
-  say: 'Bước đầu tôi nâng cấp máy vì nhanh và không phải sửa code. Nhưng nó có trần và vẫn là một điểm chết, nên tôi sẽ chuyển sang scale ngang khi tải tăng tiếp.',
+  when: ['Early on, when you need relief today', 'Databases: upgrading is far easier than sharding', 'The software can\'t run on many machines yet'],
+  cost: ['There\'s a ceiling, even the biggest machine has limits', 'Bigger costs more, and real power usually grows less than price', 'Still one machine, so if it dies, the whole site is down'],
+  numbers: [['Price of 96 vs 2 CPU machines (AWS m5)', '48 times'], ['Real power in this model', '~24 times']],
+  say: 'First I upgrade the server, since it\'s fast and needs no code changes. But it has a ceiling and is still a single point of failure, so I scale out as load grows.',
   deep: [
-    ['Sao không scale ngang luôn từ đầu?', 'Vì phải thêm load balancer, tách phiên đăng nhập, lo deploy nhiều máy. Vài nghìn người dùng thì một máy tốt là đủ và rẻ hơn.'],
-    ['Nâng máy có phải tắt web không?', 'Thường có, vài phút để khởi động lại. Với database thì nâng bản sao trước, rồi chuyển nó lên làm máy chính để gần như không gián đoạn.'],
-    ['Tăng CPU gấp đôi có nhanh gấp đôi?', 'Không chắc. Nếu nghẽn ở ổ đĩa, khóa, hay code chỉ chạy một luồng thì thêm CPU gần như vô ích. Đo trước rồi mới nâng.'],
+    ['Why not scale out from the start?', 'Because you need a load balancer, shared sessions and multi-server deploys. For a few thousand users, one good machine is enough and cheaper.'],
+    ['Do you take the site down to upgrade?', 'Usually yes, a few minutes to restart. For a database, upgrade a replica first, then promote it, so there\'s almost no downtime.'],
+    ['Does double the CPU mean double the speed?', 'Not necessarily. If the jam is disk, locks or single-threaded code, more CPU barely helps. Measure first, then upgrade.'],
   ],
   quiz: [
-    { q: 'Startup có 3.000 người dùng, web chậm vì CPU server đầy, tối nay phải ổn. Làm gì trước?', a: ['Viết lại code cho nhẹ hơn', 'Nâng lên máy mạnh hơn', 'Nâng cấp máy của database'], ok: 1, why: 'Nâng máy mất vài phút, viết lại code mất nhiều ngày, còn database không nghẽn. Qua tối nay rồi mới tính scale ngang.' },
-    { q: 'Điều nào nâng cấp máy KHÔNG giải quyết được?', a: ['CPU đang chạy 100%', 'Thiếu RAM nên hay bị treo', 'Máy hỏng là cả web chết'], ok: 2, why: 'Dù to cỡ nào vẫn chỉ là một máy. Muốn chịu được hỏng máy thì phải có từ hai máy trở lên.' },
-    { q: 'CPU mới dùng 15%, ổ đĩa 100%, web chậm. Mua thêm CPU thì sao?', a: ['Gần như không đổi gì', 'Nhanh lên khoảng gấp đôi', 'Nhanh hơn một chút xíu'], ok: 0, why: 'Phải nâng đúng chỗ nghẽn. Ở đây là ổ đĩa, nên thêm index, thêm cache hoặc đổi ổ nhanh hơn.' },
+    { q: 'A startup with 3,000 users is slow because server CPU is maxed. It must be fine tonight. What first?', a: ['Rewrite the code to be lighter', 'Move to a more powerful server', 'Upgrade the database server'], ok: 1, why: 'Upgrading takes minutes, rewriting takes days, and the database isn\'t the jam. Get through tonight, then think about scaling out.' },
+    { q: 'What can upgrading a server NOT fix?', a: ['CPU running at 100%', 'Freezes from too little RAM', 'The site dies if the server does'], ok: 2, why: 'However big, it\'s still one machine. To survive a failure you need two or more.' },
+    { q: 'CPU at 15%, disk at 100%, site slow. What if you buy more CPU?', a: ['Hardly anything changes', 'It gets about twice as fast', 'It gets a tiny bit faster'], ok: 0, why: 'Upgrade the actual bottleneck. Here it\'s the disk, so add indexes or a cache, or get a faster disk.' },
   ],
 
   demo(k) {
@@ -47,16 +47,16 @@ export default {
     const S = queueSim(k, { lanes, max: 40, entry: [-5.8, 2.4], gate: [-4.6, 2.2], pick: () => state === 'broken' ? -1 : 0, out: 5.4, cap: 34, speed: 4.4,
       slot: (l, i, p) => { const r = i / 9 | 0, c = i % 9; p[0] = 2.75 - (r % 2 ? 8 - c : c) * .78; p[1] = r * .84; } });
     S.onDone = () => k.puff([3.3, 1.6, 0], { n: 4, color: C.mint, size: .06 });
-    k.explain(spot, 'Đầu bếp', () => state === 'broken' ? 'nghỉ ốm. Chỉ có một người nên quán đóng cửa.' : `CPU của server, đang có ${LV[lv].cpu} nhân.`, { y: -9 }).show(false);
+    k.explain(spot, 'Cook', () => state === 'broken' ? 'is out sick. There\'s only one, so the shop closes.' : `the server's CPU, with ${LV[lv].cpu} cores.`, { y: -9 }).show(false);
     const range = k.group(...K.map(b => b.g)); range.position.set(3.9, .14, 0);
-    const machine = k.explain(range, 'Cỡ máy', 'bếp càng rộng (RAM, CPU) thì càng nấu được nhiều món cùng lúc.', { y: 2.76, tone: 'yel' });
+    const machine = k.explain(range, 'Machine size', 'the bigger the kitchen (RAM, CPU), the more dishes at once.', { y: 2.76, tone: 'yel' });
     const use = () => load / LV[lv].cap;
-    const show = () => { const u = use(), off = state !== 'on'; k.stat('u', off ? 'dừng' : Math.round(u * 100) + '%', off || u > 1 ? 'bad' : u > .8 ? 'warn' : 'good'); k.stat('cap', vn(LV[lv].cap) + '/s'); k.stat('cost', '~' + vn(LV[lv].cost) + ' $'); machine.text(state === 'broken' ? 'Máy hỏng' : state === 'swap' ? 'Đang thay máy…' : `${LV[lv].cpu} CPU`).cls(off ? 'hot' : u > 1 ? 'hot' : 'yel'); };
+    const show = () => { const u = use(), off = state !== 'on'; k.stat('u', off ? 'stopped' : Math.round(u * 100) + '%', off || u > 1 ? 'bad' : u > .8 ? 'warn' : 'good'); k.stat('cap', vn(LV[lv].cap) + '/s'); k.stat('cost', '~' + vn(LV[lv].cost) + ' $'); machine.text(state === 'broken' ? 'Server down' : state === 'swap' ? 'Swapping servers…' : `${LV[lv].cpu} CPU`).cls(off ? 'hot' : u > 1 ? 'hot' : 'yel'); };
     const setLv = i => { lv = i; lanes[0].rate = LV[i].vis; K.forEach((b, j) => { b.g.visible = j === i; }); k.stage.shadowFrames = 2; };
     const power = st => { state = st; S.dead[0] = false; lanes[0].rate = st === 'on' ? LV[lv].vis : 0; k.state(K[lv].g, st === 'on' ? null : 'dead'); k.state(body, st === 'on' ? null : 'dead'); show(); };
-    const say = () => use() > 1 ? k.note(`Máy chịu ${vn(LV[lv].cap)} khách/s mà đang có ${vn(load)}. Hàng cứ dài ra.`, 'bad') : k.note(`Dùng ${Math.round(use() * 100)}% sức, hàng vơi dần. Giá giờ ~${vn(LV[lv].cost)} $ mỗi tháng.`, 'good');
+    const say = () => use() > 1 ? k.note(`Handles ${vn(LV[lv].cap)} customers/s but getting ${vn(load)}. The line keeps growing.`, 'bad') : k.note(`Running at ${Math.round(use() * 100)}%, the line shrinks. Price now ~${vn(LV[lv].cost)} $ a month.`, 'good');
     const swap = i => k.run(async () => {
-      power('swap'); k.note('Thay máy phải dừng phục vụ vài phút (downtime).', 'bad'); k.puff([3.9, 1.2, 0], { n: 16, color: ['#ffffff', C.gray], up: 1.6 });
+      power('swap'); k.note('Swapping servers means a few minutes of no service (downtime).', 'bad'); k.puff([3.9, 1.2, 0], { n: 16, color: ['#ffffff', C.gray], up: 1.6 });
       await k.move(K[lv].g, { y: -1.8 }, 450, k.ease.in); K[lv].g.position.y = 0; k.state(K[lv].g, null); setLv(i); K[i].g.position.y = 2.5;
       k.move(body, { s: LV[i].s }, 700, k.ease.back); await k.move(K[i].g, { y: 0 }, 700, k.ease.bounce); body.scale.setScalar(LV[i].s); await k.wait(500);
       power('on'); say();
@@ -64,21 +64,21 @@ export default {
     setLv(0); show();
     return {
       fit: { center: [0, 1.5, 0], box: [11.6, 3.6, 6], az: -.5, pol: 1, tall: { az: -.42, pol: .85 } },
-      stats: [['u', 'Tải của máy'], ['cap', 'Sức chứa'], ['cost', 'Tiền mỗi tháng']],
+      stats: [['u', 'Server load'], ['cap', 'Capacity'], ['cost', 'Cost per month']],
       controls: [
-        { type: 'btn', id: 'up', label: 'Nâng cấp máy', main: true },
-        { type: 'btn', id: 'break', label: 'Làm hỏng máy' },
-        { type: 'btn', id: 'back', label: 'Về máy nhỏ' },
-        { type: 'range', id: 'load', label: 'Khách/giây', min: 400, max: 14000, step: 400, value: 1200, format: vn },
+        { type: 'btn', id: 'up', label: 'Upgrade server', main: true },
+        { type: 'btn', id: 'break', label: 'Break server' },
+        { type: 'btn', id: 'back', label: 'Back to small' },
+        { type: 'range', id: 'load', label: 'Customers/s', min: 400, max: 14000, step: 400, value: 1200, format: vn },
       ],
-      hello: 'Một bếp nhỏ, khách xếp hàng dài. Thử nâng cấp máy.',
+      hello: 'A small kitchen, a long line. Try upgrading the server.',
       on(id, v) {
-        if (id === 'up') { if (state === 'swap') return; if (lv === LV.length - 1) return k.note('Hết máy to hơn để mua. Đây là trần của cách này, phải thêm máy.', 'bad'); swap(lv + 1); }
+        if (id === 'up') { if (state === 'swap') return; if (lv === LV.length - 1) return k.note('No bigger machine to buy. That\'s this method\'s ceiling, so add machines.', 'bad'); swap(lv + 1); }
         if (id === 'back' && state !== 'swap') swap(0);
         if (id === 'break') {
           if (state === 'swap') return;
           if (state === 'broken') { power('on'); return say(); }
-          power('broken'); S.drop(0); k.puff([4, 1.6, 0], { n: 24, color: [C.steel, C.red, C.orange], up: 2.6, g: .8, life: 1.4 }); k.note('Máy to cỡ nào mà chỉ có một thì hỏng là đóng cửa. Bấm lần nữa để sửa.', 'bad');
+          power('broken'); S.drop(0); k.puff([4, 1.6, 0], { n: 24, color: [C.steel, C.red, C.orange], up: 2.6, g: .8, life: 1.4 }); k.note('However big, with only one machine, a break closes the shop. Press again to repair.', 'bad');
         }
         if (id === 'load') { load = v; show(); if (state === 'on') say(); }
       },

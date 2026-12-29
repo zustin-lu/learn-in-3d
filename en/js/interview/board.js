@@ -85,7 +85,7 @@ export class Board {
   clear() { this.load(EMPTY); this.commit(); }
   rename(id) {
     const n = this.n.get(id); if (!n || this.commitName) return;
-    const i = document.createElement('input'); i.className = 'iv-in'; i.value = n.t; i.maxLength = 28; i.setAttribute('aria-label', 'Tên khối'); n.tx.replaceWith(i); i.focus(); i.select(); this.select({ t: 'n', id }, true);
+    const i = document.createElement('input'); i.className = 'iv-in'; i.value = n.t; i.maxLength = 28; i.setAttribute('aria-label', 'Block name'); n.tx.replaceWith(i); i.focus(); i.select(); this.select({ t: 'n', id }, true);
     const done = keep => { if (!this.commitName) return; this.commitName = null; if (keep) n.t = i.value.trim() || KINDS[n.k].n; n.tx.textContent = n.t; i.replaceWith(n.tx); n.el.setAttribute('aria-label', `${n.t}, ${KINDS[n.k].n}`); this.commit(); };
     this.commitName = () => done(true); i.onblur = () => done(true); i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); };
   }
@@ -102,8 +102,8 @@ export class Board {
   makeBar() {
     const b = div('iv-bar', this.host); b.dataset.t = '';
     const btn = (cls, text, fn) => { const x = document.createElement('button'); x.className = cls; x.textContent = text; x.onclick = fn; b.append(x); return x; };
-    this.linkBtn = btn('iv-link', 'Nối', e => { if (e.detail === 0 && this.sel) this.setFrom(this.sel.id); });
-    btn('iv-ren', 'Đổi tên', () => this.sel && this.rename(this.sel.id)); btn('iv-flip', 'Đổi chiều', () => this.sel?.o && this.flip(this.sel.o)); btn('iv-del', 'Xóa', () => this.remove()); return b;
+    this.linkBtn = btn('iv-link', 'Connect', e => { if (e.detail === 0 && this.sel) this.setFrom(this.sel.id); });
+    btn('iv-ren', 'Rename', () => this.sel && this.rename(this.sel.id)); btn('iv-flip', 'Flip direction', () => this.sel?.o && this.flip(this.sel.o)); btn('iv-del', 'Delete', () => this.remove()); return b;
   }
 
   // ── Con trỏ: chuột, bút, ngón tay

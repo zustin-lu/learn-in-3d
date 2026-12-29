@@ -1,0 +1,38 @@
+{
+ "t": {
+  "Ca trực của bạn bắt đầu": "Your shift begins",
+  "Chương {0}: {1}. {2}": "Chapter {0}: {1}. {2}",
+  "Bấm vào khối bất kỳ để xem nó làm gì. Kéo để xoay.": "Tap any block to see what it does. Drag to rotate.",
+  "Xem mô hình": "See the model",
+  "Đóng": "Close",
+  "Lùi lại": "Go back",
+  "Chương {0}: {1}": "Chapter {0}: {1}",
+  "Bước {0} trên {1}": "Step {0} of {1}",
+  "Bấm khối đang nhấp nháy trong mô hình, hoặc nút bên dưới.": "Tap the blinking block in the model, or the button below.",
+  "Xem lại mô hình": "Look at the model again",
+  "Tiếp": "Next",
+  "Để sau": "Later",
+  "Xem mô hình đời thực": "See the real-life model",
+  "Giống như": "It's like",
+  "Nghịch thử": "Play with it",
+  "Đang tải câu hỏi…": "Loading questions…",
+  "Bước tiếp theo": "Next step",
+  "Câu nào dễ hiểu nhất với bé Na, 7 tuổi?": "Which one would Na, age 7, understand best?",
+  "Nhớ lại, khỏi nhìn mô hình": "Recall it without looking at the model",
+  "Bỏ qua câu này": "Skip this question",
+  "Vào phòng phỏng vấn": "Enter the interview room",
+  "Sang chương {0}": "On to chapter {0}",
+  "Còn {0} chỗ cần xem lại": "{0} spots to look at again",
+  "Ca trực êm ru": "A smooth shift",
+  "Làm lại ngay bây giờ là lúc dễ nhớ nhất. Chúng cũng sẽ quay lại trong mục Ôn tập.": "Redoing them right now is when they stick best. They will also come back in Review.",
+  "Bạn nhận ra bệnh qua triệu chứng, đó là thứ người phỏng vấn tìm.": "You can tell the illness from its symptoms. That's what interviewers look for.",
+  "Làm lại {0} câu sai": "Redo {0} missed questions",
+  "Làm lại câu sai": "Redo the missed question",
+  "Sự cố {0} trên {1}. Nhìn mô hình, đọc triệu chứng rồi chọn cách xử.": "Incident {0} of {1}. Look at the model, read the symptoms, then pick a fix.",
+  "Sự cố tiếp theo": "Next incident",
+  "Kết thúc ca trực": "End the shift"
+ },
+ "same": [
+  ".opts .why"
+ ]
+}

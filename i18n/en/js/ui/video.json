@@ -1,0 +1,15 @@
+{
+ "t": {
+  "Video đang được làm": "The video is on its way",
+  "Trong lúc chờ, bạn học bằng mô hình 3D trước nhé.": "While you wait, learn with the 3D model.",
+  "Vào hành trình": "Start the journey",
+  "Cả hành trình trong {0} phút. Xem trước để có bức tranh lớn, rồi tự tay dựng lại.": "The whole journey in {0} minutes. Watch it for the big picture, then build it yourself.",
+  "Không mở được video. Kiểm tra mạng rồi tải lại trang.": "Could not play the video. Check your connection and reload the page.",
+  "Các chương": "Chapters",
+  "Tự tay dựng lại": "Build it yourself"
+ },
+ "same": [
+  "English",
+  "Tiếng Việt"
+ ]
+}

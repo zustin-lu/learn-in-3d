@@ -1,31 +1,31 @@
 // Nhiều vùng: một vùng, có vùng dự phòng (active-passive), hoặc cùng phục vụ (active-active).
 export default {
-  real: 'Hai hòn đảo',
-  map: [['Mỗi đảo một kho hàng', 'Một region đầy đủ'], ['Cáp nối hai đảo', 'Đồng bộ dữ liệu giữa vùng'], ['Biển chỉ đường cho khách', 'GeoDNS, anycast'], ['Đảo mất điện', 'Mất cả một region']],
+  real: 'Two islands',
+  map: [['A warehouse on each island', 'A full region'], ['Cable between islands', 'Data sync between regions'], ['Road signs for customers', 'GeoDNS, anycast'], ['An island loses power', 'A whole region goes down']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Tiệm mở trên hai đảo, đảo nào cũng bán đủ món. Nhà gần đảo nào thì qua đảo đó cho nhanh. Đảo này mất điện thì chèo qua đảo kia.',
-  kid: ['Vừa ghi đơn ở đảo này thì mất điện, đảo kia có biết không ạ?',
-    ['Có thể chưa kịp biết, vì tin nhắn còn đang trên đường qua bên kia biển.', '“Con tàu chở thư chưa tới nơi!”'],
-    ['Tùy replication đồng bộ hay không, nếu không thì RPO bằng độ trễ sao chép.', '“A-pê-ô là gì ạ?” Đúng, nhưng Na chỉ hỏi có biết hay không. Trả lời thẳng: có thể chưa.'],
-    ['Biết chứ, hai đảo lúc nào cũng giống hệt nhau, không sai lấy một giây.', '“Tin bay qua biển nhanh vậy ạ?” Không. Bản sao luôn trễ một nhịp.']],
+  plain: 'The shop opens on two islands, each with the full menu. Customers go to whichever is closer, so it\'s faster. If one loses power, row over to the other.',
+  kid: ['If the power cuts right after I order here, does the other island know?',
+    ['Maybe not yet, because the message is still crossing the sea.', '“The mail boat hasn\'t arrived!”'],
+    ['It depends on synchronous replication. If not, the RPO equals the replication lag.', '“What\'s R-P-O?” Correct, but Na only asked whether it knows. Answer plainly: maybe not yet.'],
+    ['Of course. The two islands are always exactly the same, never a second apart.', '“News crosses the sea that fast?” No. The copy is always a beat behind.']],
   gaps: [
-    ['Đảo kia chỉ ngồi chờ thì phí quá?', 'Đúng là tốn tiền. Đổi lại đỡ rối, vì chỉ một nơi được ghi sổ.', 'So “Dự phòng” với “Cùng chạy”.'],
-    ['Cả hai đảo cùng sửa một đơn thì sao?', 'Hai sổ khác nhau. Phải có luật chọn bản nào, hoặc mỗi đơn chỉ một đảo được sửa.'],
-    ['Mất điện thì bao lâu mới qua đảo kia được?', 'Phải biết chắc là mất điện, rồi đổi biển chỉ đường. Có tập trước thì mới nhanh.', 'Bấm “Cúp Singapore”.'],
+    ['Isn\'t it wasteful for the other island to just wait?', 'Yes, it costs money. In return it\'s simpler, since only one place writes in the book.', 'Compare “Standby” and “Both live”.'],
+    ['What if both islands change the same order?', 'The two books differ. You need a rule to pick one, or let only one island edit each order.'],
+    ['When the power\'s out, how long to move to the other island?', 'You must be sure it\'s out, then turn the signs. Practicing ahead makes it fast.', 'Press “Cut Singapore”.'],
   ],
-  when: ['Khách ở nhiều châu lục, cần nhanh', 'Không được chết dù mất cả một vùng', 'Luật bắt dữ liệu nằm trong nước'],
-  cost: ['Tiền máy và băng thông gần gấp đôi', 'Dữ liệu sang vùng kia luôn trễ một chút', 'Hai nơi cùng sửa một dòng thì phải phân xử'],
-  numbers: [['Trong một vùng', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Chuyển sang dự phòng', '~1–5 phút']],
-  say: 'Tôi chạy active-passive trước: vùng chính ghi, vùng phụ nhận bản sao bất đồng bộ. Mất vùng chính thì đổi DNS, chấp nhận mất vài giây dữ liệu cuối.',
+  when: ['Users on many continents who need speed', 'You must stay up even if a whole region dies', 'The law says data must stay in the country'],
+  cost: ['Nearly double the server and bandwidth bill', 'Data in the other region always lags a bit', 'Two places editing one row need a referee'],
+  numbers: [['Within one region', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Failing over to standby', '~1–5 minutes']],
+  say: 'I\'d start active-passive: the main region writes, the second gets async copies. If the main one dies, switch DNS and accept losing the last few seconds.',
   deep: [
-    ['RTO và RPO là gì?', 'RTO: hỏng rồi bao lâu thì chạy lại. RPO: được phép mất bao nhiêu dữ liệu. Sao chép bất đồng bộ cho RPO vài giây, đồng bộ cho RPO 0 nhưng ghi chậm.'],
-    ['Active-active, hai vùng cùng sửa một dòng thì sao?', 'Chia người dùng về một vùng nhà để tránh đụng. Không tránh được thì last-write-wins, CRDT, hoặc database như Spanner.'],
-    ['Sao không ghi đồng bộ qua hai châu lục?', 'Mỗi lần ghi phải chờ tín hiệu đi về, khoảng 160 ms. Đơn thanh toán có thể chấp nhận, lượt thích thì không đáng.'],
+    ['What are RTO and RPO?', 'RTO: how long to get back up. RPO: how much data you may lose. Async copying gives an RPO of seconds, sync gives RPO 0 but slow writes.'],
+    ['Active-active: two regions edit the same row?', 'Give each user a home region to avoid clashes. Otherwise use last-write-wins, CRDTs, or a database like Spanner.'],
+    ['Why not write synchronously across two continents?', 'Every write must wait for a round trip, about 160 ms. A payment can take that, a like isn\'t worth it.'],
   ],
   quiz: [
-    { q: 'Mọi khách ở Việt Nam, app nội bộ, được phép dừng 1 giờ. Cần nhiều vùng không?', a: ['Cần active-active cho chắc', 'Không, một vùng là đủ', 'Cần ít nhất 3 vùng'], ok: 1, why: 'Một vùng có vài trung tâm dữ liệu tách nhau (zone), mất một cái vẫn chạy. Rẻ và đơn giản hơn nhiều.' },
-    { q: 'Active-passive, sao chép bất đồng bộ trễ 5 giây. Vùng chính cháy. Mất gì?', a: ['Không mất gì, vì đã có bản sao', 'Tối đa khoảng 5 giây ghi cuối', 'Toàn bộ dữ liệu của ngày hôm đó'], ok: 1, why: 'Phần chưa kịp chép sang là mất. Đó chính là RPO.' },
-    { q: 'Vì sao phải tập chuyển vùng định kỳ?', a: ['Để máy dự phòng đỡ rảnh, khỏi phí tiền thuê', 'Vì đường dự phòng không tập thường hỏng lúc cần', 'Để dữ liệu hai vùng luôn giống hệt nhau'], ok: 1, why: 'Cấu hình lệch, quyền thiếu, DNS cũ: chỉ lộ ra khi chuyển thật. Hãy tập trước.' },
+    { q: 'All users are in Vietnam, an internal app that may stop for 1 hour. Need many regions?', a: ['Go active-active to be safe', 'No, one region is enough', 'You need at least 3 regions'], ok: 1, why: 'A region has several separate data centers (zones), so losing one is fine. Much cheaper and simpler.' },
+    { q: 'Active-passive, async copy 5 seconds behind. The main region burns. What\'s lost?', a: ['Nothing, since there\'s a copy', 'Up to about 5 seconds of writes', 'All of that day\'s data'], ok: 1, why: 'Whatever hadn\'t been copied over is lost. That\'s the RPO.' },
+    { q: 'Why practice failover regularly?', a: ['So standby machines aren\'t idle and wasted', 'Untested backup paths often fail when needed', 'So both regions always hold identical data'], ok: 1, why: 'Drifted settings, missing permissions, old DNS: these only show in a real switch. Practice first.' },
   ],
 
   demo(k) {
@@ -36,51 +36,51 @@ export default {
     house(-5.3, .1, C.red); house(-4.9, -1.2, C.orange, .85); house(5.3, .1, C.blue); house(5, -1.2, C.purple, .85);
     [[-2, .95], [-5.35, .95], [1.95, .9], [5.4, .95]].forEach(([x, z]) => k.tree(.75).position.set(x, Y, z));
     const dc = X.map((x, i) => { const s = i ? -1 : 1, a = k.server({ h: 1.7, w: .9 }), b = k.server({ h: 1.7, w: .9 }), d = k.database({ r: .52, n: 2 }); a.position.set(-.75, 0, -.55); b.position.set(.25, 0, -.55); d.position.set(s * 1.25, 0, .15); const g = k.group(a, b, d); g.position.set(x, Y, 0); return g; });
-    const tag = dc.map((g, i) => k.explain(g, NAME[i], () => mode === 'one' && i ? 'chưa có máy ở đây, khách châu Âu phải gọi sang Singapore.' : ['vùng chính: máy chủ và database đầy đủ.', 'một bản đầy đủ khác, cách nửa vòng trái đất.'][i], { y: 2.35 }));
+    const tag = dc.map((g, i) => k.explain(g, NAME[i], () => mode === 'one' && i ? 'no servers here yet, Europe users call all the way to Singapore.' : ['main region: full servers and database.', 'another full copy, half the world away.'][i], { y: 2.35 }));
     const crowd = k.crowd(10); for (let i = 0; i < 10; i++) { const s = i / 5 | 0; crowd.set(i, X[s] - 1.24 + (i % 5) * .62, 1.55 - Math.abs(i % 5 - 2) * .1, Math.PI, .8, Y); }
     const lag = X.map((x, i) => k.label([x, .2, 2.55], '', {}));
     // Đường đi: khách → máy chủ gần, khách → máy chủ xa, đồng bộ
     const from = X.map(x => [x, .9, 1.4]), srv = X.map(x => [x - .2, 1.2, -.05]), near = X.map((x, i) => k.path([from[i], srv[i]], { lift: .3 })), far = X.map((x, i) => k.path([from[i], [0, 2.6, 1.2], srv[1 - i]], { tension: .5 }));
     const db = [[X[0] + 1.25, 1, .15], [X[1] - 1.25, 1, .15]], sync = k.path([db[0], [0, .35, .15], db[1]], { tension: .5 }), cable = k.pipe(sync, { color: C.navy, r: .06 });
     const col = [C.yellow, C.pink], sNear = near.map((p, i) => k.stream(p, { rate: 0, speed: 3, color: col[i], size: .11 })), sFar = far.map((p, i) => k.stream(p, { rate: 0, speed: 3.2, color: col[i], size: .11 })), sSync = k.stream(sync, { rate: 0, speed: 3, color: C.yellow, size: .12 });
-    const cableL = k.explain(k.group(), 'Đồng bộ', 'chép dữ liệu qua cáp sang bên kia, luôn chậm hơn một nhịp.', { y: -.05, z: .75 });
+    const cableL = k.explain(k.group(), 'Sync', 'copies data over the cable, always a beat behind.', { y: -.05, z: .75 });
 
     let mode = 'one', down = false;
     // to[i]: vùng đang phục vụ nhóm khách i, -1 là không ai
     const route = to => {
-      const c = n => n < 0 ? ['Không vào được', 'hot'] : null; let ok = 0;
-      to.forEach((t, i) => { sNear[i].rate = t === i ? 4 : 0; sFar[i].rate = t === 1 - i ? 4 : 0; if (t >= 0) ok++; const ms = t === i ? 'Trễ ~20 ms' : 'Trễ ~180 ms'; const [txt, tone] = c(t) || [ms, t === i ? 'good' : 'yel']; lag[i].text(txt).cls(tone); k.stat(i ? 'eu' : 'as', t < 0 ? 'mất kết nối' : t === i ? '~20 ms' : '~180 ms', t < 0 ? 'bad' : t === i ? 'good' : 'warn'); for (let j = 0; j < 5; j++) crowd.color(i * 5 + j, t < 0 ? C.red : [C.yellow, C.orange, C.sky, C.pink, C.purple][j]); });
+      const c = n => n < 0 ? ['Unreachable', 'hot'] : null; let ok = 0;
+      to.forEach((t, i) => { sNear[i].rate = t === i ? 4 : 0; sFar[i].rate = t === 1 - i ? 4 : 0; if (t >= 0) ok++; const ms = t === i ? 'Lag ~20 ms' : 'Lag ~180 ms'; const [txt, tone] = c(t) || [ms, t === i ? 'good' : 'yel']; lag[i].text(txt).cls(tone); k.stat(i ? 'eu' : 'as', t < 0 ? 'offline' : t === i ? '~20 ms' : '~180 ms', t < 0 ? 'bad' : t === i ? 'good' : 'warn'); for (let j = 0; j < 5; j++) crowd.color(i * 5 + j, t < 0 ? C.red : [C.yellow, C.orange, C.sky, C.pink, C.purple][j]); });
       k.stat('ok', ok * 50 + '%', ok === 2 ? 'good' : 'bad');
     };
     const reset = () => {
-      down = false; k.state(dc[0], null); k.state(dc[1], mode === 'one' ? 'ghost' : null); tag[0].text(mode === 'one' ? 'Singapore' : mode === 'pas' ? 'Singapore, chính' : 'Singapore').cls(''); tag[1].text(mode === 'one' ? 'Chưa có máy' : mode === 'pas' ? 'Frankfurt, dự phòng' : 'Frankfurt').cls(mode === 'one' ? 'off' : '');
+      down = false; k.state(dc[0], null); k.state(dc[1], mode === 'one' ? 'ghost' : null); tag[0].text(mode === 'one' ? 'Singapore' : mode === 'pas' ? 'Singapore, main' : 'Singapore').cls(''); tag[1].text(mode === 'one' ? 'No servers yet' : mode === 'pas' ? 'Frankfurt, standby' : 'Frankfurt').cls(mode === 'one' ? 'off' : '');
       cable.visible = mode !== 'one'; cableL.show(mode !== 'one'); sSync.rate = mode === 'one' ? 0 : 2.5; route(mode === 'act' ? [0, 1] : [0, 0]);
     };
-    const boom = () => { down = true; k.state(dc[0], 'dead'); tag[0].text('Mất điện!').cls('hot'); sSync.rate = 0; k.puff([X[0], 2, 0], { n: 26, color: [C.orange, C.red, '#7d7a74'] }); k.shake(isles[0], 600, .06); };
+    const boom = () => { down = true; k.state(dc[0], 'dead'); tag[0].text('Power\'s out!').cls('hot'); sSync.rate = 0; k.puff([X[0], 2, 0], { n: 26, color: [C.orange, C.red, '#7d7a74'] }); k.shake(isles[0], 600, .06); };
     const rescue = async () => {
-      if (mode === 'one') { route([-1, -1]); k.note('Chỉ có một vùng. Nó tắt là cả thế giới không vào được.', 'bad'); return; }
-      if (mode === 'pas') { route([-1, -1]); k.note('Vùng chính tắt. Đang đưa Frankfurt lên thay, chờ DNS đổi hướng…', 'bad'); tag[1].text('Đang lên thay…').cls('yel'); await k.wait(2600); tag[1].text('Frankfurt, chính').cls('good'); route([1, 1]); k.note('Sống lại sau ~1–5 phút. Khách châu Á chậm hơn, nhưng vẫn mua được.', 'good'); return; }
-      route([-1, 1]); k.note('Khách châu Âu không hề hay biết. Khách châu Á đang được chuyển hướng.'); await k.wait(1200); route([1, 1]); k.note('Khoảng một phút là xong: Frankfurt vốn đang chạy, chỉ chờ DNS đổi hướng. Nhớ chừa sức gánh cả hai.', 'good');
+      if (mode === 'one') { route([-1, -1]); k.note('Only one region. When it\'s off, the whole world is locked out.', 'bad'); return; }
+      if (mode === 'pas') { route([-1, -1]); k.note('The main region is down. Bringing Frankfurt up, waiting for DNS to switch…', 'bad'); tag[1].text('Taking over…').cls('yel'); await k.wait(2600); tag[1].text('Frankfurt, main').cls('good'); route([1, 1]); k.note('Back after ~1–5 minutes. Asia users are slower, but can still buy.', 'good'); return; }
+      route([-1, 1]); k.note('Europe users never notice. Asia users are being rerouted.'); await k.wait(1200); route([1, 1]); k.note('About a minute: Frankfurt was already running, just waiting for DNS. Leave room to carry both.', 'good');
     };
-    const kill = () => k.run(async () => { if (down) { reset(); k.note('Có điện lại. Dữ liệu được chép bù rồi mọi thứ về như cũ.'); return; } reset(); boom(); await k.wait(600); await rescue(); });
+    const kill = () => k.run(async () => { if (down) { reset(); k.note('Power\'s back. The data catches up and everything returns to normal.'); return; } reset(); boom(); await k.wait(600); await rescue(); });
     const write = () => k.run(async () => {
-      reset(); sSync.rate = 0; k.note('Khách vừa đặt đơn #99 ở Singapore. Đơn đang chép qua cáp…'); await k.send(near[0], { color: '#ffffff', size: .22, speed: 3 }); k.puff([db[0][0], 1.6, .15], { n: 10, color: C.mint });
-      if (mode === 'one') { await k.wait(500); boom(); route([-1, -1]); k.note('Cúp điện. Đơn #99 chỉ nằm ở một nơi, ổ đĩa hỏng là mất luôn.', 'bad'); return; }
+      reset(); sSync.rate = 0; k.note('A customer just placed order #99 in Singapore. It\'s copying over the cable…'); await k.send(near[0], { color: '#ffffff', size: .22, speed: 3 }); k.puff([db[0][0], 1.6, .15], { n: 10, color: C.mint });
+      if (mode === 'one') { await k.wait(500); boom(); route([-1, -1]); k.note('Power cut. Order #99 is in only one place, and a broken disk loses it for good.', 'bad'); return; }
       k.send(sync, { color: C.orange, size: .24, speed: 2 }); await k.wait(1100); boom(); route(mode === 'act' ? [-1, 1] : [-1, -1]); k.pk.a = k.pk.a.filter(p => p.path !== sync); k.puff([-.6, .6, .15], { n: 16, color: [C.orange, C.red] }); await k.wait(1300);
-      k.note('Đơn #99 rơi giữa đường: khách thấy “đã đặt”, Frankfurt thì không biết. Đó là RPO.', 'bad'); await k.wait(2600); await rescue();
+      k.note('Order #99 got lost on the way: the customer sees “ordered”, Frankfurt doesn\'t know. That\'s RPO.', 'bad'); await k.wait(2600); await rescue();
     });
     reset();
 
     return {
       fit: { center: [0, 1.1, .1], box: [12.2, 3, 4.8], az: .1, pol: 1, tall: { box: [12, 3.2, 4.8], az: 0, pol: .92 } },
-      stats: [['as', 'Khách châu Á'], ['eu', 'Khách châu Âu'], ['ok', 'Còn phục vụ']],
+      stats: [['as', 'Asia users'], ['eu', 'Europe users'], ['ok', 'Still served']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['one', '1 vùng'], ['pas', 'Dự phòng'], ['act', 'Cùng chạy']], value: 'one' },
-        { type: 'btn', id: 'kill', label: 'Cúp Singapore', main: true },
-        { type: 'btn', id: 'write', label: 'Đặt đơn rồi cúp' },
+        { type: 'seg', id: 'mode', options: [['one', '1 region'], ['pas', 'Standby'], ['act', 'Both live']], value: 'one' },
+        { type: 'btn', id: 'kill', label: 'Cut Singapore', main: true },
+        { type: 'btn', id: 'write', label: 'Order, then cut' },
       ],
-      hello: 'Khách châu Âu đang chờ lâu. Bấm “Cúp Singapore” xem còn gì hoạt động.',
-      on(id, v) { if (id === 'mode') { mode = v; k.run(async () => reset()); k.note({ one: 'Mọi thứ ở Singapore. Khách châu Âu gọi xa nên chậm.', pas: 'Active-passive: Frankfurt chép dữ liệu, ngồi chờ, chưa phục vụ ai.', act: 'Active-active: ai ở gần đâu thì vào đó.' }[v]); } if (id === 'kill') kill(); if (id === 'write') write(); },
+      hello: 'Europe users wait ages. Press “Cut Singapore” and see what still works.',
+      on(id, v) { if (id === 'mode') { mode = v; k.run(async () => reset()); k.note({ one: 'Everything\'s in Singapore. Europe users are far away, so it\'s slow.', pas: 'Active-passive: Frankfurt copies the data and waits, serving nobody yet.', act: 'Active-active: everyone goes to the nearest one.' }[v]); } if (id === 'kill') kill(); if (id === 'write') write(); },
     };
   },
 };

@@ -1,30 +1,30 @@
 export default {
-  real: 'Hai cây ATM nối nhau',
-  map: [['Hai cây ATM', 'Hai node giữ cùng dữ liệu'], ['Cáp bị đứt', 'Network partition (P)'], ['“Tạm ngưng phục vụ”', 'Chọn C: đúng, nhưng từ chối'], ['Vẫn nhả tiền', 'Chọn A: trả lời, có thể sai']],
+  real: 'Two linked ATMs',
+  map: [['Two ATMs', 'Two nodes with the same data'], ['The cable is cut', 'Network partition (P)'], ['“Service paused”', 'Choose C: correct, but refuses'], ['Still pays out', 'Choose A: answers, may be wrong']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Hai máy rút tiền cùng giữ sổ của bé, nối nhau bằng một sợi dây. Dây đứt thì chúng không hỏi nhau được. Hoặc ngưng cho rút, hoặc cứ cho rút rồi lỡ rút lố.',
-  kid: ['Sao không làm cho vừa đúng vừa luôn trả lời ạ?',
-    ['Dây còn nối thì được cả hai. Dây đứt thì không hỏi nhau được, đành chọn một.', '“Hai bạn giận nhau thì không hỏi bài được!”'],
-    ['Vì theo CAP theorem, lúc partition chỉ giữ được consistency hoặc availability.', '“Cáp là sợi dây hả ạ?” Đúng định lý, nhưng Na chưa hiểu vì sao. Kể chuyện hai máy không hỏi nhau được.'],
-    ['Được chứ, chỉ cần mua hai cái máy thật đắt tiền là lúc nào cũng có đủ cả hai.', '“Máy đắt thì dây không đứt ạ?” Dây vẫn đứt. Đứt rồi thì máy xịn mấy cũng không hỏi nhau được.']],
+  plain: 'Two cash machines both keep your account, linked by a cable. If it breaks, they can\'t check with each other. Either stop withdrawals, or allow them and risk overdrawing.',
+  kid: ['Why can\'t it be both always right and always answering?',
+    ['While the cable works, you get both. Once it\'s cut, they can\'t ask each other, so you pick one.', '“Two friends who aren\'t talking can\'t check homework!”'],
+    ['Because by the CAP theorem, during a partition you only keep consistency or availability.', '“Is CAP a kind of hat?” Right theorem, but Na still doesn\'t see why. Tell about two machines that can\'t ask each other.'],
+    ['Of course you can. Just buy two really expensive machines and you always have both.', '“Expensive machines don\'t get cut cables?” Cables still break. Then even the fanciest machines can\'t talk.']],
   gaps: [
-    ['Khi nào thì nên ngưng cho rút?', 'Khi sai là mất tiền, như số dư ngân hàng hay bán ghế rạp.', 'Chọn “Cáp đứt” và “CP: từ chối”, bấm “Rút 80 hai nơi”.'],
-    ['Khi nào cứ trả lời cũng được?', 'Khi sai một chút không sao, như đếm lượt thích. Lát nữa nối dây rồi cộng lại.', 'Chọn “Cáp đứt” và “AP: cứ trả”, bấm “Rút 80 hai nơi”.'],
-    ['Nối dây lại thì hai sổ khác nhau, làm sao ạ?', 'Phải có luật gộp: cộng dồn, lấy bản ghi sau cùng, hoặc nhờ người xem lại.'],
+    ['When should you stop withdrawals?', 'When a wrong answer loses money, like bank balances or selling theater seats.', 'Pick “Cable cut” and “CP: refuse”, then press “Take 80 at both”.'],
+    ['When is it fine to just answer anyway?', 'When being a bit off is fine, like counting likes. Reconnect later and add them up.', 'Pick “Cable cut” and “AP: pay out”, then press “Take 80 at both”.'],
+    ['After reconnecting, the two records differ. Now what?', 'You need a merge rule: add them up, keep the latest write, or have a person check.'],
   ],
-  when: ['Giải thích vì sao chọn database này, không chọn kia', 'Tiền, tồn kho, đặt chỗ: nghiêng về CP', 'Like, feed, giỏ hàng: nghiêng về AP'],
-  cost: ['CP: mạng đứt thì một phần khách bị từ chối', 'AP: phải có cách hòa giải khi dữ liệu lệch', 'Mạng ổn vẫn phải chọn giữa nhanh và đúng (PACELC)'],
-  numbers: [['Mạng chắc chắn sẽ đứt', 'P bắt buộc'], ['Còn lại để chọn', 'C hoặc A']],
-  say: 'Mạng thế nào cũng có lúc đứt, nên câu hỏi thật là lúc đó chọn đúng hay chọn luôn trả lời. Với thanh toán tôi chọn CP, còn feed và lượt thích thì AP, lệch vài giây không sao.',
+  when: ['Explaining why you pick this database, not that one', 'Money, stock, bookings: lean toward CP', 'Likes, feeds, carts: lean toward AP'],
+  cost: ['CP: when the network breaks, some users get turned away', 'AP: you need a way to fix data that drifts apart', 'Even on a good network you trade speed for accuracy (PACELC)'],
+  numbers: [['The network will break', 'P is required'], ['Left to choose', 'C or A']],
+  say: 'The network will break sooner or later, so the real question is whether to be right or to always answer then. For payments I pick CP. For feeds and likes, AP, since a few seconds of drift is fine.',
   deep: [
-    ['Có hệ thống CA không?', 'Chỉ khi chạy trên một máy, không có mạng ở giữa. Đã nhiều node thì đứt mạng là chuyện sẽ xảy ra, nên phải chọn C hoặc A.'],
-    ['Chữ C trong CAP giống C trong ACID không?', 'Không. CAP: mọi node trả cùng giá trị mới nhất (linearizable). ACID: dữ liệu luôn đúng ràng buộc.'],
-    ['Dữ liệu lệch ở AP được gộp lại sao?', 'Bản ghi mới nhất thắng (dễ mất dữ liệu), version vector để phát hiện đụng nhau, hoặc CRDT tự cộng gộp được.'],
+    ['Is there such a thing as a CA system?', 'Only on a single machine with no network in between. With several nodes, network breaks will happen, so you must pick C or A.'],
+    ['Is the C in CAP the same as the C in ACID?', 'No. CAP: every node returns the same latest value (linearizable). ACID: data always obeys its rules.'],
+    ['How does AP merge data that drifted apart?', 'Last write wins (can lose data), version vectors to spot conflicts, or CRDTs that merge by themselves.'],
   ],
   quiz: [
-    { q: 'Nút Like của một mạng xã hội khi hai vùng mất kết nối. Chọn gì?', a: ['AP: cứ nhận, cộng dồn sau', 'CP: chặn Like tới khi nối lại', 'CA: vừa đúng vừa luôn chạy'], ok: 0, why: 'Lượt thích lệch vài phút không hại ai. Chặn khách lại còn tệ hơn.' },
-    { q: 'Hệ thống bán ghế rạp phim, hai node mất liên lạc. Rủi ro khi chọn AP?', a: ['Trang web tải chậm hơn', 'Một ghế bán cho hai người', 'Không ai đặt được ghế'], ok: 1, why: 'Hai bên đều tưởng ghế còn trống. Muốn chắc thì chọn CP, hoặc có quy trình đền bù.' },
-    { q: 'Mạng đang chạy tốt. CAP nói gì về lúc này?', a: ['Phải bỏ bớt tính sẵn sàng', 'Phải bỏ bớt tính nhất quán', 'Có thể có cả C lẫn A'], ok: 2, why: 'CAP chỉ ép chọn khi có partition. Lúc bình thường, đánh đổi là giữa độ trễ và nhất quán.' },
+    { q: 'A social network\'s Like button when two regions lose contact. Pick?', a: ['AP: accept them, add up later', 'CP: block Likes until reconnected', 'CA: always right and always on'], ok: 0, why: 'Like counts off for a few minutes hurt nobody. Blocking people is worse.' },
+    { q: 'A cinema seat system, two nodes lose contact. What\'s the risk with AP?', a: ['The website loads more slowly', 'One seat gets sold to two people', 'Nobody can book any seat'], ok: 1, why: 'Both sides think the seat is free. To be safe, pick CP, or have a way to make it up to customers.' },
+    { q: 'The network is working fine. What does CAP say about now?', a: ['You must give up some availability', 'You must give up some consistency', 'You can have both C and A'], ok: 2, why: 'CAP only forces a choice during a partition. Normally, the trade-off is latency vs consistency.' },
   ],
 
   demo(k) {
@@ -41,44 +41,44 @@ export default {
     const whole = k.pipe(wire, { color: C.yellow, r: .06 });
     const half = [k.path([p0, [-1.9, 2.7, -1.1], [-1.25, 1.6, -1], [-1.2, .5, -.95]]), k.path([p1, [1.9, 2.7, -1.1], [1.25, 1.6, -1], [1.2, .5, -.95]])].map(p => { const m = k.pipe(p, { color: C.yellow, r: .06 }); m.visible = false; return m; });
     const bill = [0, 1].map(() => { const b = k.sign('80', .8, .4, { bg: C.mint, fg: '#fff' }); b.visible = false; return b; });
-    const wl = k.label([0, 2.6, -1.1], 'Đang đồng bộ', { tone: 'good' });
+    const wl = k.label([0, 2.6, -1.1], 'In sync', { tone: 'good' });
 
     let cut = false, pol = 'cp', real = 100;
-    X.forEach((x, i) => k.explain(atm[i].g, i ? 'ATM Sài Gòn' : 'ATM Hà Nội', () => `tưởng tài khoản còn ${atm[i].v}.`, { y: 3.75 }));
-    const show = () => { atm.forEach((a, i) => { a.s.set(a.v === null ? 'Tạm\nngưng' : a.v, a.v === null ? C.dark : a.v < 0 ? C.red : C.blue, '#fff'); k.stat('ab'[i], a.v === null ? 'ngưng' : a.v, a.v === null ? 'warn' : ''); }); k.stat('r', real, real < 0 ? 'bad' : 'good'); };
+    X.forEach((x, i) => k.explain(atm[i].g, i ? 'Saigon ATM' : 'Hanoi ATM', () => `thinks the account has ${atm[i].v}.`, { y: 3.75 }));
+    const show = () => { atm.forEach((a, i) => { a.s.set(a.v === null ? 'Service\npaused' : a.v, a.v === null ? C.dark : a.v < 0 ? C.red : C.blue, '#fff'); k.stat('ab'[i], a.v === null ? 'paused' : a.v, a.v === null ? 'warn' : ''); }); k.stat('r', real, real < 0 ? 'bad' : 'good'); };
     const reset = () => { real = atm[0].v = atm[1].v = 100; bill.forEach(b => { b.visible = false; }); show(); };
     const sync = (from, color = C.mint) => k.send(wire, { color, speed: 7, size: .17, rev: !!from });
     const pay = async i => { atm[i].v -= 80; real -= 80; show(); const b = bill[i], x = X[i]; b.visible = true; b.position.set(x + .15, Y + .8, -.2); await k.hop(b, { x: ppl[i].position.x, y: Y + 1.5, z: 1.25 }, .4, 700); };
     const go = () => k.run(async () => {
       reset();
       if (!cut) {
-        k.note('Tài khoản có 100. Hà Nội rút 80 trước.'); await pay(0); k.note('Hà Nội báo ngay cho Sài Gòn qua cáp.'); await sync(0); atm[1].v = 20; show(); await k.wait(600);
-        k.note('Sài Gòn đòi rút 80, máy biết chỉ còn 20 nên từ chối đúng.', 'good'); k.shake(ppl[1], 400, .06); return;
+        k.note('The account has 100. Hanoi takes out 80 first.'); await pay(0); k.note('Hanoi tells Saigon right away over the cable.'); await sync(0); atm[1].v = 20; show(); await k.wait(600);
+        k.note('Saigon asks to take 80. The machine knows only 20 is left, so it rightly refuses.', 'good'); k.shake(ppl[1], 400, .06); return;
       }
-      k.note('Cáp đứt. Hai nơi cùng đòi rút 80 từ tài khoản 100…');
+      k.note('Cable cut. Both places ask to take 80 from an account with 100…');
       await pay(0); k.send(half0, { color: C.red, speed: 5, size: .15 }).then(() => k.puff([-1.2, .6, -.95], { color: C.red, n: 8 })); await k.wait(900);
-      if (pol === 'cp') { atm[1].v = null; show(); k.shake(ppl[1], 500, .06); k.note('Hà Nội giữ sổ chính nên vẫn trả. Sài Gòn không hỏi được Hà Nội nên từ chối: khách bực, nhưng sổ sách đúng.', 'good'); }
-      else { await pay(1); k.note('Cả hai nơi đều nhả tiền. Khách vui, nhưng thật ra đã âm 60.', 'bad'); }
+      if (pol === 'cp') { atm[1].v = null; show(); k.shake(ppl[1], 500, .06); k.note('Hanoi holds the main record, so it pays. Saigon can\'t ask Hanoi, so it refuses: annoyed customer, correct books.', 'good'); }
+      else { await pay(1); k.note('Both places pay out. Happy customers, but the account is actually 60 short.', 'bad'); }
     });
     const half0 = k.path([p0, [-1.9, 2.7, -1.1], [-1.25, 1.6, -1], [-1.2, .5, -.95]]);
     const setCut = v => k.run(async () => {
-      const was = cut; cut = v; whole.visible = !v; half.forEach(h => { h.visible = v; }); wl.text(v ? 'Đứt cáp' : 'Đang đồng bộ').cls(v ? 'hot' : 'good');
-      if (v) { reset(); k.puff([0, 2.5, -1.1], { color: [C.yellow, C.white, C.orange], n: 22, up: 2.2 }); k.note(pol === 'cp' ? 'Đứt cáp. Đang chọn CP: thà từ chối còn hơn trả sai.' : 'Đứt cáp. Đang chọn AP: vẫn phục vụ, lệch thì tính sau.'); return; }
-      if (!was) return; bill.forEach(b => { b.visible = false; }); k.note('Nối lại cáp, hai bên so sổ…'); await Promise.all([sync(0, C.yellow), sync(1, C.yellow)]); atm[0].v = atm[1].v = real; show();
-      k.note(real < 0 ? 'So sổ mới biết âm 60. AP luôn cần cách hòa giải: phạt, đền, hoặc gộp.' : 'Hai bên khớp nhau, không có gì phải sửa.', real < 0 ? 'bad' : 'good');
+      const was = cut; cut = v; whole.visible = !v; half.forEach(h => { h.visible = v; }); wl.text(v ? 'Cable cut' : 'In sync').cls(v ? 'hot' : 'good');
+      if (v) { reset(); k.puff([0, 2.5, -1.1], { color: [C.yellow, C.white, C.orange], n: 22, up: 2.2 }); k.note(pol === 'cp' ? 'Cable cut. You\'re on CP: better to refuse than answer wrong.' : 'Cable cut. You\'re on AP: keep serving, sort out differences later.'); return; }
+      if (!was) return; bill.forEach(b => { b.visible = false; }); k.note('Cable back, both sides compare records…'); await Promise.all([sync(0, C.yellow), sync(1, C.yellow)]); atm[0].v = atm[1].v = real; show();
+      k.note(real < 0 ? 'Only comparing shows it\'s 60 short. AP always needs a fix: a fee, a refund or a merge.' : 'Both sides match, nothing to fix.', real < 0 ? 'bad' : 'good');
     });
     reset();
 
     return {
       fit: { center: [0, 1.75, 0], box: [11, 3.7, 4], az: .1, pol: 1.14, tall: { center: [0, 2.4, 0], box: [11.2, 5.4, 3.4], az: .06, pol: 1.08 } },
-      stats: [['a', 'Hà Nội thấy'], ['b', 'Sài Gòn thấy'], ['r', 'Số dư thật']],
+      stats: [['a', 'Hanoi sees'], ['b', 'Saigon sees'], ['r', 'Real balance']],
       controls: [
-        { type: 'seg', id: 'cut', label: 'Cáp', options: [['no', 'Cáp nối'], ['yes', 'Cáp đứt']], value: 'no' },
-        { type: 'seg', id: 'pol', label: 'Lựa chọn', options: [['cp', 'CP: từ chối'], ['ap', 'AP: cứ trả']], value: 'cp' },
-        { type: 'btn', id: 'go', label: 'Rút 80 hai nơi', main: true },
+        { type: 'seg', id: 'cut', label: 'Cable', options: [['no', 'Cable on'], ['yes', 'Cable cut']], value: 'no' },
+        { type: 'seg', id: 'pol', label: 'Choice', options: [['cp', 'CP: refuse'], ['ap', 'AP: pay out']], value: 'cp' },
+        { type: 'btn', id: 'go', label: 'Take 80 at both', main: true },
       ],
-      hello: 'Rút thử lúc cáp còn nối, rồi cắt cáp và rút lại.',
-      on(id, v) { if (id === 'cut') setCut(v === 'yes'); if (id === 'pol') { pol = v; k.run(async () => { reset(); k.note(v === 'cp' ? 'CP: đứt mạng thì thà từ chối còn hơn trả sai.' : 'AP: đứt mạng vẫn phục vụ, chấp nhận lệch.'); }); } if (id === 'go') go(); },
+      hello: 'Try withdrawing while the cable is on, then cut it and try again.',
+      on(id, v) { if (id === 'cut') setCut(v === 'yes'); if (id === 'pol') { pol = v; k.run(async () => { reset(); k.note(v === 'cp' ? 'CP: when the network breaks, better refuse than answer wrong.' : 'AP: when the network breaks, keep serving and accept drift.'); }); } if (id === 'go') go(); },
       tick(dt, t) { ppl.forEach((p, i) => { p.children[0].position.y = Math.abs(Math.sin(t * 2 + i)) * .03; }); },
     };
   },

@@ -31,5 +31,5 @@ export function review(card, ok, now = Date.now()) {
   award(early ? 0 : ok ? 5 : 1);
 }
 
-export const LEVELS = [[0, 'Thực tập'], [120, 'Junior'], [350, 'Middle'], [750, 'Senior'], [1300, 'Staff'], [2000, 'Principal']];
+export const LEVELS = [[0, 'Intern'], [120, 'Junior'], [350, 'Mid-level'], [750, 'Senior'], [1300, 'Staff'], [2000, 'Principal']];
 export function level(xp = S.xp) { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; const a = LEVELS[i][0], next = LEVELS[i + 1]; return { i, name: LEVELS[i][1], pct: next ? (xp - a) / (next[0] - a) : 1, next }; }

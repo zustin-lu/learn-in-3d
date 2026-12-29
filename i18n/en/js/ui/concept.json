@@ -1,0 +1,31 @@
+{
+ "t": {
+  "Hiểu": "Understand",
+  "Dùng khi": "When to use",
+  "Dạy lại": "Teach it",
+  "Phỏng vấn": "Interview",
+  "Kiểm tra": "Quiz",
+  "Quay lại": "Back",
+  "Về hành trình": "Back to the journey",
+  "Chương {0}: {1}": "Chapter {0}: {1}",
+  "Khái niệm tiếp theo: ": "Next concept: ",
+  "Tiếp": "Next",
+  "Không tải được nội dung này. Kiểm tra mạng rồi mở lại.": "Could not load this content. Check your connection and try again.",
+  "Trước": "Previous",
+  "Hết rồi": "The end",
+  "Kể lại cho bé Na nghe thử": "Try explaining it to Na",
+  "Cái giá phải trả": "The price you pay",
+  "Người phỏng vấn hỏi: {0}": "The interviewer asks: {0}",
+  "Một cách nói": "One way to say it",
+  "Nói thành tiếng 1 đến 2 câu: nó giải quyết gì, đổi lại mất gì.": "Say 1 or 2 sentences out loud: what it solves, and what you give up.",
+  "Tôi nói xong, mở đáp án": "I've said it, show the answer",
+  "Họ sẽ hỏi tiếp": "They'll ask next",
+  "Tự trả lời thành tiếng trước, rồi mới mở.": "Answer out loud first, then open it.",
+  "Nắm chắc rồi. Vài hôm nữa mục Ôn tập sẽ hỏi lại.": "You've got it. Review will ask you again in a few days.",
+  "Mấy câu sai sẽ quay lại trong mục Ôn tập.": "The ones you missed will come back in Review.",
+  "Làm lại": "Try again",
+  "Câu {0} trên {1}": "Question {0} of {1}",
+  "Câu tiếp": "Next question",
+  "Xem kết quả": "See the result"
+ }
+}

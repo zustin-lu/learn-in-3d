@@ -1,0 +1,16 @@
+{
+ "t": {
+  "Dựng một hệ thống từ 10 tới 100 triệu khách": "Build a system from 10 to 100 million customers",
+  "Bạn mở tiệm trà bán online. Khách đông dần, hệ thống hỏng dần, và mỗi lần hỏng bạn học một cách sửa.": "You open an online tea shop. Customers pile in, things start to break, and each time you learn one way to fix it.",
+  "Chia tải": "Load balancing",
+  "Hàng đợi": "Queues",
+  "Chịu lỗi": "Surviving failures",
+  "Nhiều vùng": "Many regions",
+  "Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 10 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.": "Learn system design by building one: an online tea shop grows from 10 to 100 million customers. Hit each problem, choose a fix, and see what happens on a 3D model.",
+  "Cache": "Caching",
+  "Database": "Databases"
+ },
+ "same": [
+  "System design"
+ ]
+}

@@ -1,32 +1,32 @@
 import { counter, queueSim, stagger } from './load-balancer.js';
 
 export default {
-  real: 'Siêu thị',
-  map: [['Quầy thu ngân', 'Một server'], ['Hàng dài thì gọi thêm quầy', 'Scale out theo ngưỡng'], ['Nhân viên thay áo, mở máy', 'Thời gian khởi động'], ['Vắng thì đóng bớt quầy', 'Scale in, đỡ tiền']],
+  real: 'Supermarket',
+  map: [['Checkout register', 'One server'], ['Long line, call in more registers', 'Scale out at a threshold'], ['Staff change clothes, start up', 'Startup time'], ['Quiet, so close some registers', 'Scale in, save money']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Siêu thị vắng thì mở hai quầy tính tiền. Hàng người dài ra thì gọi thêm người mở quầy mới. Hết đông thì đóng bớt cho đỡ tốn.',
-  kid: ['Sao không mở hết các quầy từ sáng cho chắc ạ?',
-    ['Vì buổi sáng vắng, nhiều người ngồi không mà vẫn phải trả đủ tiền công.', '“Ngồi chơi mà có lương, Na cũng thích!”'],
-    ['Vì over-provisioning làm utilization thấp, không tối ưu được chi phí.', '“Ô-vơ gì ạ?” Đúng, nhưng dài và khó. Nói “ngồi không mà vẫn trả lương” là Na hiểu.'],
-    ['Vì mở nhiều quầy cùng lúc thì khách tính tiền sẽ bị chậm đi rất nhiều.', '“Nhiều quầy phải nhanh hơn chứ ạ?” Đúng vậy, nhiều quầy thì nhanh. Chỉ là vắng khách thì phí.']],
+  plain: 'When the supermarket is quiet, it opens two registers. When the line grows, it calls someone to open another. When the rush ends, it closes some to save money.',
+  kid: ['Why not open every register in the morning, to be safe?',
+    ['Because mornings are quiet. Lots of people would sit around and still get full pay.', '“Getting paid to sit and play? I want that!”'],
+    ['Because over-provisioning lowers utilization, so costs aren\'t optimized.', '“Over-what?” Correct, but long and hard. Say “sitting around but still getting paid” and Na gets it.'],
+    ['Because with many registers open at once, checking out gets much, much slower.', '“Shouldn\'t more registers be faster?” Right, more registers is fast. It\'s just wasteful when nobody\'s there.']],
   gaps: [
-    ['Gọi thêm người thì họ tới liền không?', 'Không. Thay áo, mở máy mất vài phút, nên phải gọi trước khi hàng quá dài.', 'Chọn “Tự co giãn”, bấm “Giờ cao điểm”.'],
-    ['Biết trước tối nay đông thì sao?', 'Thì mở sẵn từ trước, đừng đợi đông rồi mới gọi.'],
-    ['Lúc đông lúc vắng từng phút thì sao?', 'Đừng đóng quầy ngay. Vắng một lúc cho chắc rồi mới bớt người.', 'Kéo “Lượng khách” lên rồi xuống thật nhanh.'],
+    ['When you call more people, do they come right away?', 'No. Changing and starting the register takes a few minutes, so call before the line gets too long.', 'Pick “Autoscale”, then press “Rush hour”.'],
+    ['What if you know tonight will be busy?', 'Then open extra registers ahead of time. Don\'t wait for the crowd to call.'],
+    ['What if it gets busy and quiet minute by minute?', 'Don\'t close a register right away. Wait until it stays quiet, then cut back.', 'Drag “Customers” up and down really fast.'],
   ],
-  when: ['Tải lên xuống theo giờ, theo mùa', 'Server stateless, bật lên là chạy được', 'Muốn trả tiền đúng bằng lượng khách'],
-  cost: ['Máy mới mất vài phút, tải tăng sốc vẫn nghẽn', 'Đặt ngưỡng sai thì bật tắt liên tục', 'Phải có mức tối đa, không thì hóa đơn nổ'],
-  numbers: [['Bật một máy ảo mới', '~1–3 phút'], ['Bật một container', '~vài giây'], ['Ngưỡng CPU hay đặt', '60–70%']],
-  say: 'Tôi đặt autoscaling theo CPU 60%, tối thiểu 3 máy để chịu lỗi, tối đa 20 để khóa chi phí. Có flash sale thì bật sẵn máy trước giờ mở bán.',
+  when: ['Load rises and falls by the hour or season', 'Stateless servers that work as soon as they start', 'You want to pay only for the traffic you have'],
+  cost: ['New servers take minutes, so a sudden spike still jams', 'Wrong thresholds make servers flap on and off', 'Set a maximum, or the bill explodes'],
+  numbers: [['Starting a new virtual machine', '~1–3 minutes'], ['Starting a container', '~a few seconds'], ['Common CPU threshold', '60–70%']],
+  say: 'I autoscale on 60% CPU, with at least 3 servers to survive failures and at most 20 to cap costs. Before a flash sale, I start extra servers ahead of time.',
   deep: [
-    ['Tải tăng 10 lần trong 10 giây thì sao?', 'Autoscaling không kịp. Phải bật sẵn máy trước (scheduled scaling), để dư sức, và có hàng đợi hoặc rate limit đỡ nhịp đầu.'],
-    ['Nên scale theo chỉ số nào?', 'Web thì CPU hoặc số yêu cầu mỗi máy. Worker xử lý hàng đợi thì theo độ dài hàng đợi, vì CPU không nói lên việc đang tồn.'],
-    ['Sao phải có cooldown?', 'Để tránh thêm rồi bớt liên tục khi tải dao động quanh ngưỡng. Thường thêm máy thật nhanh, còn bớt máy thì từ từ.'],
+    ['What if load jumps 10x in 10 seconds?', 'Autoscaling can\'t keep up. Start servers ahead (scheduled scaling), keep spare capacity, and use a queue or rate limit to absorb the first wave.'],
+    ['Which metric should you scale on?', 'For web servers, CPU or requests per server. For queue workers, queue length, because CPU doesn\'t show the backlog.'],
+    ['Why have a cooldown?', 'To stop adding and removing over and over when load hovers near the threshold. Usually you add servers fast and remove them slowly.'],
   ],
   quiz: [
-    { q: 'Mở bán vé lúc 20:00, tải tăng 30 lần trong vài giây. Chuẩn bị thế nào?', a: ['Bật sẵn thêm máy từ 19:45', 'Để autoscaling tự lo hết', 'Hạ ngưỡng CPU xuống 10%'], ok: 0, why: 'Máy mới cần vài phút để sẵn sàng, tải thì tới trong vài giây. Biết trước giờ thì bật trước.' },
-    { q: 'Dàn máy chuyên gửi email (worker) chỉ dùng 20% CPU nhưng còn tồn 1 triệu email. Thêm máy theo gì?', a: ['Theo CPU như bình thường', 'Theo số việc đang tồn', 'Theo dung lượng ổ đĩa'], ok: 1, why: 'CPU thấp vì worker chủ yếu ngồi chờ mạng. Độ dài hàng đợi mới cho biết đang thiếu người làm.' },
-    { q: 'Số máy cứ 4, 5, 4, 5 đổi mỗi phút. Sửa gì trước?', a: ['Mua máy to gấp đôi', 'Tắt hẳn autoscaling', 'Tăng cooldown, giãn hai ngưỡng'], ok: 2, why: 'Hai ngưỡng thêm và bớt quá gần nhau. Ví dụ thêm khi trên 65%, bớt khi dưới 35%, và bớt thì chờ lâu hơn.' },
+    { q: 'Tickets go on sale at 8 pm and load jumps 30x in seconds. How do you prepare?', a: ['Start extra servers from 7:45 pm', 'Let autoscaling handle it all', 'Lower the CPU threshold to 10%'], ok: 0, why: 'New servers need minutes to get ready, but the load arrives in seconds. If you know the time, start them early.' },
+    { q: 'Email workers use only 20% CPU but have 1 million emails waiting. What should you scale on?', a: ['CPU, the same as usual', 'The number of waiting jobs', 'The amount of disk space used'], ok: 1, why: 'CPU is low because workers mostly wait on the network. Queue length shows that you\'re short on hands.' },
+    { q: 'The server count flips 4, 5, 4, 5 every minute. What do you fix first?', a: ['Buy a server twice as big', 'Turn autoscaling off entirely', 'Longer cooldown, wider thresholds'], ok: 2, why: 'The add and remove thresholds are too close. For example, add above 65%, remove below 35%, and wait longer before removing.' },
   ],
 
   demo(k) {
@@ -42,8 +42,8 @@ export default {
     // 0 đóng, 1 đang khởi động, 2 mở, 3 đang đóng (hết khách thì tắt)
     const st = [2, 2, 0, 0, 0, 0], boot = new Float32Array(MAX);
     let mode = 'fixed', load = 30, spike = 0, acc = 0, clock = 0, calm = 0, wait = 0;
-    const lb = Q.map((q, i) => k.explain(q.g, 'Quầy ' + (i + 1), () => ['đang đóng, không tốn tiền.', 'đang khởi động, chưa nhận khách được.', 'đang mở, tính tiền theo giờ.', 'phục vụ nốt khách rồi đóng.'][st[i]], stagger(k, i, 2.86)));
-    const paint = i => { const q = Q[i], s = st[i]; k.state(q.g, s === 0 ? 'ghost' : s === 1 ? 'dim' : null); q.light([C.steel, C.yellow, C.mint, C.orange][s]); lb[i].text(['Đóng', 'Đang bật', 'Mở', 'Sắp đóng'][s]).cls(['off', 'yel', 'good', 'yel'][s]); };
+    const lb = Q.map((q, i) => k.explain(q.g, 'Register ' + (i + 1), () => ['closed, costs nothing.', 'starting up, can\'t serve customers yet.', 'open, paid by the hour.', 'finishing its customers, then closing.'][st[i]], stagger(k, i, 2.86)));
+    const paint = i => { const q = Q[i], s = st[i]; k.state(q.g, s === 0 ? 'ghost' : s === 1 ? 'dim' : null); q.light([C.steel, C.yellow, C.mint, C.orange][s]); lb[i].text(['Closed', 'Starting', 'Open', 'Closing'][s]).cls(['off', 'yel', 'good', 'yel'][s]); };
     const pick = () => { let b = -1; for (let i = 0; i < MAX; i++) if (st[i] === 2 && (b < 0 || S.q[i].length < S.q[b].length)) b = i; return b; };
     const S = queueSim(k, { lanes, max: 38, entry: [-6.1, .4], gate: [-3.2, .4], pick, out: 5.8, cap: 9, slot: (l, i, p) => { p[0] = 3.05 - i * .64; p[1] = LZ(l); } });
     S.onDone = l => k.puff([3.3, 1.4, LZ(l)], { n: 3, color: C.yellow, size: .06 });
@@ -53,27 +53,27 @@ export default {
       let open = 0, on = 0, w = 0; for (let i = 0; i < MAX; i++) { if (st[i] === 2) open++; if (st[i] === 2 || st[i] === 1) on++; w += S.q[i].length; } wait = w;
       if (mode === 'auto') {
         const avg = w / Math.max(1, open);
-        if (avg > 3 && on < MAX) { const i = st.indexOf(0) >= 0 ? st.indexOf(0) : st.indexOf(3); st[i] = st[i] === 3 ? 2 : 1; boot[i] = BOOT; paint(i); calm = 0; k.note(`Hàng dài quá 3 khách, gọi thêm quầy ${i + 1}. Phải chờ nó khởi động.`); }
-        else if (avg < 1.2 && open > MIN) { calm += .5; if (calm >= 3.5) { calm = 0; for (let i = MAX - 1; i >= MIN; i--) if (st[i] === 2) { st[i] = 3; paint(i); k.note('Vắng khách đủ lâu, cho một quầy nghỉ để đỡ tiền.', 'good'); break; } } } else calm = 0;
+        if (avg > 3 && on < MAX) { const i = st.indexOf(0) >= 0 ? st.indexOf(0) : st.indexOf(3); st[i] = st[i] === 3 ? 2 : 1; boot[i] = BOOT; paint(i); calm = 0; k.note(`More than 3 in line, so call in register ${i + 1}. It needs time to start.`); }
+        else if (avg < 1.2 && open > MIN) { calm += .5; if (calm >= 3.5) { calm = 0; for (let i = MAX - 1; i >= MIN; i--) if (st[i] === 2) { st[i] = 3; paint(i); k.note('Quiet long enough, so one register takes a break to save money.', 'good'); break; } } } else calm = 0;
       }
       k.stat('n', on, mode === 'auto' && on > MIN ? 'warn' : ''); k.stat('w', w, w > open * 4 ? 'bad' : w > open * 2 ? 'warn' : 'good'); k.stat('f', S.fail, S.fail ? 'bad' : '');
     };
     return {
       fit: { center: [0, .9, 0], box: [12.2, 2.4, 9.8], az: -.42, pol: .88, tall: { center: [0, 1.5, 0], box: [12.2, 3.6, 9.8], az: -.3, pol: .7 } },
-      stats: [['n', 'Quầy đang bật'], ['w', 'Khách chờ'], ['f', 'Khách bỏ về']],
+      stats: [['n', 'Registers on'], ['w', 'Waiting'], ['f', 'Gave up']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['fixed', 'Cố định 2'], ['auto', 'Tự co giãn']], value: 'fixed' },
-        { type: 'btn', id: 'spike', label: 'Giờ cao điểm', main: true },
-        { type: 'range', id: 'load', label: 'Lượng khách', min: 5, max: 100, step: 5, value: 30, format: v => v + '%' },
+        { type: 'seg', id: 'mode', options: [['fixed', 'Fixed at 2'], ['auto', 'Autoscale']], value: 'fixed' },
+        { type: 'btn', id: 'spike', label: 'Rush hour', main: true },
+        { type: 'range', id: 'load', label: 'Customers', min: 5, max: 100, step: 5, value: 30, format: v => v + '%' },
       ],
-      hello: 'Hai quầy, ngày thường vẫn ổn. Bấm “Giờ cao điểm”.',
+      hello: 'Two registers, fine on a normal day. Press “Rush hour”.',
       on(id, v) {
-        if (id === 'mode') { setMode(v); k.note(v === 'auto' ? 'Hàng dài thì tự gọi thêm quầy, vắng thì tự đóng. Thử cao điểm lại.' : 'Luôn đúng 2 quầy, đông hay vắng cũng vậy.', v === 'auto' ? 'good' : ''); }
-        if (id === 'spike') { spike = 16; k.note(mode === 'auto' ? 'Khách tràn vào. Máy mới cần thời gian khởi động nên lúc đầu vẫn ùn.' : 'Khách tràn vào mà chỉ có 2 quầy. Chờ lâu quá thì họ bỏ về.', mode === 'auto' ? '' : 'bad'); }
+        if (id === 'mode') { setMode(v); k.note(v === 'auto' ? 'Long lines call in more registers, quiet times close them. Try the rush again.' : 'Always exactly 2 registers, busy or quiet.', v === 'auto' ? 'good' : ''); }
+        if (id === 'spike') { spike = 16; k.note(mode === 'auto' ? 'Customers pour in. New registers need time to start, so it still backs up at first.' : 'Customers pour in and there are only 2 registers. If the wait is too long, they leave.', mode === 'auto' ? '' : 'bad'); }
         if (id === 'load') { load = v; spike = 0; }
       },
       tick(dt, t) {
-        if (spike > 0) { spike -= dt; if (spike <= 0) k.note(mode === 'auto' ? 'Hết cao điểm. Chờ một lát, quầy thừa sẽ tự đóng.' : `Hết cao điểm, ${S.fail} khách đã bỏ về.`, mode === 'auto' ? '' : 'bad'); }
+        if (spike > 0) { spike -= dt; if (spike <= 0) k.note(mode === 'auto' ? 'Rush is over. In a moment, extra registers will close on their own.' : `Rush is over. Customers who gave up: ${S.fail}.`, mode === 'auto' ? '' : 'bad'); }
         acc += dt * (spike > 0 ? 4.2 : load * .042); if (acc >= 1) { acc -= 1; S.spawn(); }
         S.step(dt, t);
         for (let i = 0; i < MAX; i++) {

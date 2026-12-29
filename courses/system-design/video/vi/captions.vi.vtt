@@ -1,0 +1,355 @@
+WEBVTT
+
+00:00:01.400 --> 00:00:04.795
+Đây là hệ thống của một tiệm trà, phục vụ một trăm triệu khách.
+
+00:00:05.525 --> 00:00:06.812
+Nhìn rối vậy thôi.
+
+00:00:07.262 --> 00:00:10.323
+Mỗi khối có mặt ở đây, vì từng có một chỗ bị hỏng.
+
+00:00:11.067 --> 00:00:12.848
+Mình quay lại ngày đầu tiên nhé.
+
+00:00:14.077 --> 00:00:16.252
+Tiệm có mười khách, và một trang web.
+
+00:00:16.702 --> 00:00:20.068
+Nó giống tấm thực đơn: đẹp, nhưng không tự pha trà được.
+
+00:00:20.812 --> 00:00:23.739
+Khách bấm đặt món, mà phía sau chẳng có ai nhận.
+
+00:00:25.211 --> 00:00:29.639
+Vậy cần một người pha chế, đứng sau quầy: nhận đơn, xử lý, rồi trả kết quả.
+
+00:00:30.089 --> 00:00:31.953
+Đó là máy chủ, hay server.
+
+00:00:34.033 --> 00:00:36.106
+Nhưng máy chủ chỉ nhớ tạm trong đầu.
+
+00:00:36.556 --> 00:00:39.426
+Nửa đêm nó khởi động lại, thế là mất sạch đơn.
+
+00:00:40.898 --> 00:00:43.692
+Phải có một cuốn sổ cái, ghi xuống là còn mãi.
+
+00:00:44.142 --> 00:00:46.619
+Đó là cơ sở dữ liệu, hay database.
+
+00:00:48.700 --> 00:00:50.779
+Địa chỉ của tiệm là một dãy số.
+
+00:00:51.229 --> 00:00:52.468
+Không ai nhớ nổi.
+
+00:00:53.697 --> 00:00:57.189
+Nên mới có cuốn danh bạ của internet, gọi là DNS.
+
+00:00:57.639 --> 00:00:59.976
+Khách nhớ tên, danh bạ nhớ số.
+
+00:01:02.056 --> 00:01:03.589
+Rồi tiệm lên xu hướng.
+
+00:01:04.039 --> 00:01:07.433
+Mười nghìn khách ùa vào, máy chủ quá tải, ai cũng phải chờ.
+
+00:01:08.906 --> 00:01:11.136
+Cách nhanh nhất là đổi sang máy to hơn.
+
+00:01:11.586 --> 00:01:15.398
+Giống như đầu bếp đi tập tạ: khỏe hơn, nhưng vẫn chỉ có hai tay.
+
+00:01:17.721 --> 00:01:20.711
+Lên năm mươi nghìn khách, thì hết máy to hơn để mua.
+
+00:01:22.061 --> 00:01:25.246
+Vậy thuê thêm đầu bếp: nhiều máy vừa, làm cùng một việc.
+
+00:01:26.476 --> 00:01:29.106
+Có điều, khách dồn hết vào máy đầu tiên.
+
+00:01:29.556 --> 00:01:31.009
+Hai máy kia ngồi chơi.
+
+00:01:32.481 --> 00:01:35.613
+Đặt một người đứng ở cửa, chia khách đều cho từng quầy.
+
+00:01:36.063 --> 00:01:38.572
+Đó là bộ chia tải, hay load balancer.
+
+00:01:40.653 --> 00:01:41.742
+Lại có chuyện.
+
+00:01:42.192 --> 00:01:45.294
+Khách đăng nhập ở máy này, lần sau rơi vào máy kia.
+
+00:01:45.744 --> 00:01:47.614
+Máy kia hỏi: bạn là ai?
+
+00:01:49.208 --> 00:01:50.868
+Đừng để máy nào nhớ riêng.
+
+00:01:51.318 --> 00:01:55.121
+Đem thông tin đăng nhập cất ở kho chung, thì máy nào phục vụ cũng được.
+
+00:01:57.201 --> 00:01:59.318
+Nhờ vậy, thêm bớt máy rất dễ.
+
+00:01:59.768 --> 00:02:02.454
+Buổi trưa đông khách, hệ thống tự bật thêm máy.
+
+00:02:03.926 --> 00:02:07.443
+Khuya vắng thì tự tắt bớt, giống siêu thị đóng bớt quầy thu ngân.
+
+00:02:09.401 --> 00:02:11.293
+Giờ tới lượt cuốn sổ kêu cứu.
+
+00:02:11.743 --> 00:02:13.452
+Trong đó có mười triệu đơn.
+
+00:02:13.902 --> 00:02:17.595
+Mỗi lần tìm, là đọc từ dòng đầu tới dòng cuối, mất tám giây.
+
+00:02:19.311 --> 00:02:23.132
+Thêm một trang mục lục, như trong cuốn sách, là nhảy thẳng tới đúng dòng.
+
+00:02:23.582 --> 00:02:25.483
+Đó là chỉ mục, hay index.
+
+00:02:27.928 --> 00:02:30.614
+Có câu cả ngày chẳng đổi, mà cứ bị hỏi lại.
+
+00:02:31.064 --> 00:02:32.634
+Thực đơn hôm nay có gì?
+
+00:02:33.484 --> 00:02:34.978
+Năm nghìn lần mỗi giây.
+
+00:02:36.450 --> 00:02:39.670
+Món bán chạy thì để sẵn trên quầy, khỏi chạy xuống kho.
+
+00:02:40.120 --> 00:02:42.564
+Đó là bộ nhớ đệm, tiếng Anh là cache.
+
+00:02:43.014 --> 00:02:46.124
+Mười câu hỏi, thì chín câu được trả lời ngay tại đây.
+
+00:02:48.447 --> 00:02:50.096
+Nhưng cái gì cũng có giá.
+
+00:02:50.546 --> 00:02:53.662
+Trong sổ đã tăng giá, mà trên quầy vẫn còn giá cũ.
+
+00:02:55.256 --> 00:02:58.137
+Nên hễ sửa sổ, là phải xóa bản trên quầy.
+
+00:03:00.095 --> 00:03:03.223
+Khách đông nữa, mà phần lớn chỉ xem, chứ không sửa.
+
+00:03:03.673 --> 00:03:05.518
+Cả lớp giành nhau một cuốn sổ.
+
+00:03:06.991 --> 00:03:09.794
+Thì phô tô ra vài bản, cho mọi người cùng đọc.
+
+00:03:10.244 --> 00:03:12.277
+Khi ghi, vẫn ghi vào bản chính.
+
+00:03:14.478 --> 00:03:17.800
+Tới lúc ghi cũng quá nhiều, thì phô tô thêm cũng vô ích.
+
+00:03:18.250 --> 00:03:20.434
+Vì mọi lượt ghi vẫn dồn vào một cuốn.
+
+00:03:22.029 --> 00:03:25.359
+Phải tách cuốn sổ ra làm ba, mỗi cuốn giữ một phần khách.
+
+00:03:25.809 --> 00:03:28.185
+Đó là chia nhỏ dữ liệu, hay sharding.
+
+00:03:30.507 --> 00:03:32.599
+Ảnh thì quá nặng để nhét vào sổ.
+
+00:03:33.049 --> 00:03:36.013
+Cho ảnh ra kho riêng, sổ chỉ ghi ảnh nằm ở đâu.
+
+00:03:37.972 --> 00:03:39.351
+Khách ở Mỹ thì sao?
+
+00:03:40.201 --> 00:03:43.314
+Mỗi tấm ảnh đi nửa vòng trái đất, chờ tới bốn giây.
+
+00:03:44.786 --> 00:03:47.513
+Vậy để sẵn một bản, ở cửa hàng gần nhà họ.
+
+00:03:47.963 --> 00:03:49.357
+Đó là CDN.
+
+00:03:51.438 --> 00:03:52.860
+Giờ là một triệu khách.
+
+00:03:53.310 --> 00:03:57.125
+Đặt món xong, khách phải đứng chờ gửi thư, in hóa đơn, báo bếp.
+
+00:03:57.575 --> 00:03:58.612
+Mất sáu giây.
+
+00:04:00.206 --> 00:04:03.345
+Thu ngân giỏi thì kẹp phiếu lên dây, rồi tiếp khách kế.
+
+00:04:03.795 --> 00:04:05.656
+Bếp cứ lấy từng phiếu mà làm.
+
+00:04:06.106 --> 00:04:07.263
+Đó là hàng đợi.
+
+00:04:09.585 --> 00:04:11.999
+Mạng chậm, khách bấm thanh toán ba lần.
+
+00:04:12.449 --> 00:04:14.185
+Và bị trừ tiền đủ ba lần.
+
+00:04:16.022 --> 00:04:17.831
+Vậy gắn cho mỗi đơn một mã.
+
+00:04:18.281 --> 00:04:21.475
+Gặp lại mã cũ, thì trả kết quả cũ, không trừ nữa.
+
+00:04:21.925 --> 00:04:25.027
+Giống nút thang máy: bấm mười lần, thang vẫn tới một lần.
+
+00:04:26.986 --> 00:04:29.437
+Ba triệu khách, và một bầy máy tự động.
+
+00:04:29.887 --> 00:04:32.371
+Chúng gọi dồn dập, khách thật chen không nổi.
+
+00:04:33.844 --> 00:04:36.636
+Phát cho mỗi người một xấp vé, hết vé thì chờ.
+
+00:04:37.086 --> 00:04:38.716
+Đó là giới hạn lượt gọi.
+
+00:04:41.038 --> 00:04:42.798
+Rồi cổng thanh toán bị treo.
+
+00:04:43.248 --> 00:04:46.353
+Đơn nào cũng đứng chờ nó, thế là cả tiệm đứng theo.
+
+00:04:47.826 --> 00:04:50.289
+Gọi điện mà không ai nghe, thì cúp máy.
+
+00:04:50.739 --> 00:04:52.853
+Đó là chờ có hạn, hay timeout.
+
+00:04:54.447 --> 00:04:57.261
+Nếu mạng chỉ chớp một cái, thì lát nữa gọi lại.
+
+00:04:57.711 --> 00:04:59.757
+Lần sau, chờ lâu hơn lần trước.
+
+00:05:00.207 --> 00:05:02.286
+Đó là thử lại, hay retry.
+
+00:05:04.123 --> 00:05:07.353
+Nếu đối tác sập hẳn, thì ngắt cầu dao, để cứu cả nhà.
+
+00:05:07.803 --> 00:05:09.401
+Lát sau mới gạt thử lại.
+
+00:05:11.481 --> 00:05:13.777
+Chuyện tiền bạc, thì không được nửa vời.
+
+00:05:14.227 --> 00:05:16.504
+Đang chuyển một trăm nghìn, thì mất điện.
+
+00:05:16.954 --> 00:05:19.194
+Ví khách đã trừ, ví tiệm chưa cộng.
+
+00:05:20.788 --> 00:05:22.403
+Nên gói hai bước thành một.
+
+00:05:22.853 --> 00:05:25.535
+Hoặc xong cả hai, hoặc coi như chưa làm gì.
+
+00:05:27.737 --> 00:05:29.690
+Hai giờ sáng, một ổ đĩa chết.
+
+00:05:31.162 --> 00:05:33.073
+Máy bay luôn có phi công phụ.
+
+00:05:33.523 --> 00:05:36.944
+Ở đây cũng vậy: bản dự phòng đã chép sẵn, giờ lên thay.
+
+00:05:38.538 --> 00:05:40.360
+Và vẫn cần một bản lưu riêng.
+
+00:05:40.810 --> 00:05:43.695
+Vì lỡ xóa nhầm, thì bản dự phòng cũng xóa theo.
+
+00:05:45.532 --> 00:05:46.801
+Một trăm triệu khách.
+
+00:05:47.251 --> 00:05:48.930
+Có người than là chậm quá.
+
+00:05:49.380 --> 00:05:51.677
+Nhưng chậm ở đâu, trong chừng này khối?
+
+00:05:53.150 --> 00:05:56.155
+Gắn đồng hồ đo khắp nơi, như bảng đồng hồ trên xe.
+
+00:05:56.605 --> 00:05:58.554
+Đèn nào sáng, thì xem chỗ đó.
+
+00:06:00.634 --> 00:06:02.596
+Rồi một ngày, cả vùng mất điện.
+
+00:06:04.311 --> 00:06:07.125
+Chi nhánh này đóng, thì khách sang chi nhánh kia.
+
+00:06:07.575 --> 00:06:09.972
+Chạy sẵn một hệ thống nữa ở vùng khác.
+
+00:06:10.422 --> 00:06:12.304
+Danh bạ sẽ chỉ khách qua đó.
+
+00:06:14.749 --> 00:06:18.280
+Nhìn lại cả hành trình, chỉ có một cách nghĩ, lặp đi lặp lại.
+
+00:06:19.023 --> 00:06:20.102
+Tìm chỗ nghẽn.
+
+00:06:20.552 --> 00:06:21.841
+Sửa đúng chỗ đó.
+
+00:06:22.291 --> 00:06:23.907
+Rồi trả cái giá của nó.
+
+00:06:25.015 --> 00:06:27.289
+Để sẵn trên quầy, thì lo giá cũ.
+
+00:06:27.739 --> 00:06:29.663
+Thêm bản sao, thì chép trễ.
+
+00:06:30.113 --> 00:06:32.048
+Thêm máy, thì phải chia việc.
+
+00:06:33.156 --> 00:06:36.114
+Nên khi thiết kế, hãy bắt đầu với một khách thôi.
+
+00:06:36.564 --> 00:06:38.636
+Rồi hỏi: chỗ nào sẽ hỏng trước?
+
+00:06:40.959 --> 00:06:42.198
+Giờ tới lượt bạn.
+
+00:06:42.648 --> 00:06:45.007
+Thử kể lại cho một em bé bảy tuổi nghe.
+
+00:06:45.457 --> 00:06:47.230
+Kể được, là bạn đã hiểu.

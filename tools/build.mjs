@@ -31,7 +31,7 @@ function page(lang, c) {
   const t = T[lang], up = c ? '../../' : '../', tree = lang === 'en' ? 'en/' : '', dir = c ? `${lang}/${c.id}/` : `${lang}/`, id = c?.id || 'home', entry = c ? 'js/main.js' : 'js/pick.js';
   const title = c ? `${t.course(c.name)} · ${t.brand}` : t.title, desc = c ? c.seo : t.about, url = l => `${SITE}/${l}/${c ? c.id + '/' : ''}`;
   const pre = graph(entry, id).map(f => f.startsWith('vendor/') ? up + f : up + tree + f), css = ['app', 'journey', 'home', ...c ? ['interview', 'study'] : []];
-  const map = { three: up + 'vendor/three.module.js', preact: up + 'vendor/preact-htm.js', hls: up + 'vendor/hls.js', 'vendor/': up + 'vendor/', 'app/': `${up}${tree}js/`, 'course/': `${up}${tree}courses/${id}/` };
+  const map = { three: up + 'vendor/three.module.js', preact: up + 'vendor/preact-htm.js', 'vendor/': up + 'vendor/', 'app/': `${up}${tree}js/`, 'course/': `${up}${tree}courses/${id}/` };
   return [dir + 'index.html', `<!DOCTYPE html>
 <html lang="${lang}" data-root="${up.slice(0, -1)}">
 <head>

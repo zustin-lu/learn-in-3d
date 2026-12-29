@@ -10,6 +10,6 @@ export const DECOR = [
   [['pay', -.15, -.5, .85], ['lock', 1.05, .95, .75]],
   [['cluster', -.4, -.5, .82], ['monitor', .8, .95, .75]],
 ];
-export const GOAL = ['Trang web, server, database: ba khối đầu tiên của mọi hệ thống.', 'Một máy không gánh nổi. Thêm máy, rồi chia khách đều ra.', 'Database chậm trước tiên. Tìm nhanh hơn, hỏi ít hơn, chia nhỏ ra.', 'Ảnh nặng để kho riêng, và để gần nhà khách.', 'Việc nặng cho vào hàng đợi, trả lời khách ngay.', 'Một phần hỏng thì phần còn lại vẫn phải sống.', 'Tiền và dữ liệu không được sai, kể cả khi máy chết giữa chừng.', 'Nhiều đội, nhiều nơi trên thế giới, một hệ thống.'];
+export const GOAL = ['Website, server, database: the first three blocks of any system.', 'One machine can\'t carry it all. Add machines, then split the customers between them.', 'The database slows down first. Find faster, ask less, split it up.', 'Heavy pictures go to their own storage, close to the customers.', 'Slow jobs go into a queue, customers get an answer right away.', 'When one part breaks, the rest must stay alive.', 'Money and data must never be wrong, even if a machine dies halfway.', 'Many teams, many places in the world, one system.'];
 /** Thứ chuyển động riêng của khóa này trên bản đồ, trả về hàm chạy mỗi khung hình. */
 export const flair = null;

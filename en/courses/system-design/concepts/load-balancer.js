@@ -38,7 +38,7 @@ export function queueSim(k, { max = 36, lanes, entry, gate, pick, slot, out, cap
   crowd.head.mesh.castShadow = false;
   // Khách di chuyển liên tục: hình cầu bao cố định để chạm trúng
   crowd.body.mesh.boundingSphere = new k.THREE.Sphere(new k.THREE.Vector3(), 30);
-  k.tap(crowd.body.mesh, () => k.note('Mỗi khách là một request. Khách đỏ là request bị lỗi.'));
+  k.tap(crowd.body.mesh, () => k.note('Each customer is a request. A red customer is a failed request.'));
   S.step = (dt, t) => {
     let hi = 0;
     for (let i = 0; i < max; i++) {
@@ -62,32 +62,32 @@ export function queueSim(k, { max = 36, lanes, entry, gate, pick, slot, out, cap
 }
 
 export default {
-  real: 'Nhà hàng',
-  map: [['Lễ tân đứng cửa', 'Load balancer'], ['Từng quầy pha', 'Từng server'], ['Gõ cửa hỏi thăm quầy', 'Health check'], ['Cách chọn quầy', 'Thuật toán chia tải']],
+  real: 'Restaurant',
+  map: [['Host at the door', 'Load balancer'], ['Each drink counter', 'Each server'], ['Knocking to check on counters', 'Health check'], ['How to pick a counter', 'Load balancing algorithm']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Nhà hàng có nhiều quầy. Cô lễ tân đứng ở cửa, thấy quầy nào rảnh thì dẫn khách tới. Quầy nào hỏng thì cô không dẫn tới nữa.',
-  kid: ['Sao khách không tự chọn quầy ạ?',
-    ['Vì khách đứng ngoài không thấy quầy nào đông, sẽ dồn hết vào một chỗ.', '“Na cũng hay chạy vào quầy đầu tiên!”'],
-    ['Vì client không biết trạng thái từng node nên cần routing hợp lý hơn.', '“Nốt nhạc hả chú?” Đúng, nhưng nghe chưa ra chuyện gì. Thử kể về người khách đứng ngoài cửa.'],
-    ['Vì khách không được phép tự đi vào quầy, vào là bị phạt tiền rất nặng.', '“Sao lại phạt ạ?” Không ai phạt cả. Khách chỉ không biết quầy nào đang rảnh.']],
+  plain: 'A restaurant has several counters. A host at the door sends customers to a free one. If a counter breaks, the host stops sending people there.',
+  kid: ['Why don\'t customers pick a counter themselves?',
+    ['Because from outside they can\'t see which is busy, so they\'d pile into one spot.', '“I always run to the first one too!”'],
+    ['Because the client doesn\'t know each node\'s state, we need smarter routing.', '“A node, like in music?” Correct, but it doesn\'t explain much. Tell about a customer outside the door.'],
+    ['Because customers aren\'t allowed to walk up alone, or they pay a huge fine.', '“Why a fine?” Nobody gets fined. Customers just don\'t know which counter is free.']],
   gaps: [
-    ['Sao cô biết quầy nào hỏng?', 'Cứ vài giây cô gõ cửa hỏi thăm. Vài lần không ai đáp thì cô gạch tên quầy đó.', 'Bấm “Tắt / bật quầy” rồi “Khách ùa vào”.'],
-    ['Chia lần lượt mà gặp khách gọi cả mâm cỗ thì sao?', 'Quầy đó kẹt lâu mà vẫn bị giao thêm. Khi đó nên giao cho quầy ít việc nhất.', 'So “Lần lượt” với “Ít việc nhất”.'],
-    ['Cô lễ tân ốm thì sao ạ?', 'Không ai vào được. Nên phải có hai cô thay nhau.'],
+    ['How does the host know which counter is broken?', 'Every few seconds, the host knocks. After a few knocks with no answer, that counter is crossed off.', 'Press “Stop / start a counter”, then “Customers rush in”.'],
+    ['Taking turns, what if someone orders a whole feast?', 'That counter stays stuck but still gets more. Then send people to the least busy one.', 'Compare “Take turns” and “Least busy”.'],
+    ['What if the host gets sick?', 'Nobody can get in. So you need two hosts who cover for each other.'],
   ],
-  when: ['Có từ 2 server trở lên', 'Muốn máy hỏng mà khách không biết', 'Muốn cập nhật từng máy, không phải dừng web'],
-  cost: ['Thêm một chặng, trễ thêm ~1 ms', 'Chính nó cũng cần bản dự phòng', 'Server phải stateless thì chia mới thoải mái'],
-  numbers: [['Trễ thêm mỗi yêu cầu', '~1 ms'], ['Health check thường mỗi', '~5–10 giây']],
-  say: 'Tôi đặt load balancer trước cụm server, chia theo ít kết nối nhất vì các yêu cầu nặng nhẹ khác nhau. Health check sẽ tự loại máy hỏng ra khỏi vòng chia.',
+  when: ['You have 2 or more servers', 'You want servers to fail without users noticing', 'You want to update one server at a time with no downtime'],
+  cost: ['One more hop adds ~1 ms', 'It needs a backup of its own', 'Servers must be stateless to split freely'],
+  numbers: [['Added delay per request', '~1 ms'], ['Health checks usually every', '~5–10 seconds']],
+  say: 'I put a load balancer in front of the servers using least connections, since requests vary in weight. Health checks remove broken servers from rotation on their own.',
   deep: [
-    ['Tầng 4 khác tầng 7 thế nào?', 'L4 chia theo IP và cổng, rất nhanh. L7 đọc được đường dẫn, header, cookie nên định tuyến thông minh hơn, nhưng tốn CPU hơn.'],
-    ['Load balancer chết thì sao?', 'Chạy ít nhất hai cái: một cái chính, một cái chờ giành lấy IP chung, hoặc dùng dịch vụ của cloud đã có sẵn nhiều bản.'],
-    ['Khi nào round robin là đủ?', 'Khi các máy giống nhau và yêu cầu tốn công như nhau. Có yêu cầu lâu như upload, WebSocket thì chọn least connections.'],
+    ['How are layer 4 and layer 7 different?', 'L4 splits by IP and port, very fast. L7 reads paths, headers and cookies, so it routes smarter but uses more CPU.'],
+    ['What if the load balancer dies?', 'Run at least two: one active, one waiting to grab the shared IP, or use a cloud service that already runs many copies.'],
+    ['When is round robin enough?', 'When servers are alike and requests cost about the same. With long ones like uploads or WebSockets, use least connections.'],
   ],
   quiz: [
-    { q: 'Một server vẫn bật nhưng trả lỗi 500 liên tục. Load balancer nên biết bằng cách nào?', a: ['Gọi thử một đường dẫn của app', 'Xem máy có còn bật không', 'Đếm số khách trên từng máy'], ok: 0, why: 'Health check gọi đều vào một đường dẫn như /health. Trả lỗi vài lần liền thì máy bị loại khỏi vòng chia.' },
-    { q: 'Yêu cầu có cái mất 10 ms, có cái mất 30 giây. Chia kiểu nào hợp hơn?', a: ['Lần lượt từng máy một', 'Máy đang ít kết nối nhất', 'Luôn gửi vào máy đầu tiên'], ok: 1, why: 'Chia lần lượt chỉ đếm số lượt, nên máy dính nhiều việc nặng sẽ ùn. Least connections nhìn vào việc đang làm dở.' },
-    { q: 'Vẽ 3 server và 1 load balancer. Người phỏng vấn hỏi điểm chết duy nhất nằm ở đâu?', a: ['Ở server thứ ba', 'Không có điểm nào', 'Ở load balancer'], ok: 2, why: 'Mất load balancer là mất hết đường vào. Cần thêm một bản dự phòng hoặc dùng loại có sẵn nhiều bản.' },
+    { q: 'A server is on but keeps returning 500. How should the load balancer find out?', a: ['Call a path in the app', 'Check the machine is on', 'Count users on each server'], ok: 0, why: 'The health check calls a path like /health. A few errors in a row and the server leaves rotation.' },
+    { q: 'Some requests take 10 ms, some 30 seconds. Which method fits better?', a: ['Take turns, one by one', 'Fewest connections first', 'Always the first server'], ok: 1, why: 'Taking turns only counts turns, so servers stuck with heavy work pile up. Least connections looks at unfinished work.' },
+    { q: 'You draw 3 servers and 1 load balancer. The interviewer asks where the single point of failure is.', a: ['At the third server', 'There isn\'t one', 'At the load balancer'], ok: 2, why: 'Lose the load balancer and there\'s no way in. Add a backup or use one that runs several copies.' },
   ],
 
   demo(k) {
@@ -100,8 +100,8 @@ export default {
     k.build([[G.box(.18, 2.3, .18, .04), C.navy, -5.4, 1.28, -1.1], [G.box(.18, 2.3, .18, .04), C.navy, -5.4, 1.28, 1.1], [G.box(.24, .34, 2.6, .06), C.yellow, -5.4, 2.5, 0], [G.box(1, .03, 1.9, .01), C.red, -5, .155, 0]]);
     const host = k.group(k.person(C.navy, { hair: '#6b3a2a' }), k.build([[G.box(.6, .86, .5, .05), C.woodDark, .55, .43, .55], [G.box(.72, .06, .6, .03), C.wood, .55, .9, .55, { rz: .16 }], [G.box(.4, .02, .4, .01), C.paper, .53, .94, .55, { rz: .16 }]]));
     host.position.set(-3.55, .14, -1.2);
-    const hostL = k.explain(host, 'Lễ tân', () => mode === 'none' ? 'chưa có, khách chỉ biết mỗi quầy A.' : 'nhìn các hàng rồi chỉ khách tới một quầy còn sống.', { y: 1.5 });
-    const lb = Q.map((c, i) => k.explain(c.g, 'Quầy ' + 'ABCD'[i], () => S.dead[i] ? 'mất điện, không phục vụ được.' : i === 2 ? 'đang dính món khó, làm chậm hơn hẳn.' : 'làm nhanh, mỗi khách hơn một giây.', stagger(k, i, 2.86)));
+    const hostL = k.explain(host, 'Host', () => mode === 'none' ? 'none yet, customers only know counter A.' : 'looks at the lines and points each customer to a live counter.', { y: 1.5 });
+    const lb = Q.map((c, i) => k.explain(c.g, 'Counter ' + 'ABCD'[i], () => S.dead[i] ? 'no power, can\'t serve.' : i === 2 ? 'stuck with a tricky dish, much slower.' : 'fast, just over a second per customer.', stagger(k, i, 2.86)));
 
     let mode = 'none', rr = -1, acc = 0, burst = 0, out = lanes.map(() => false), strike = 0, clock = 0;
     const alive = i => !out[i];
@@ -115,25 +115,25 @@ export default {
     const S = queueSim(k, { lanes, entry: [-6, 0], gate: [-2.9, -.1], pick, out: 5.9, slot: (l, i, p) => { p[0] = 3.15 - i * .66; p[1] = LZ[l]; } });
     S.onDone = l => k.puff([3.4, 1.4, LZ[l]], { n: 4, color: C.mint, size: .06 });
     S.onDead = l => { if (mode !== 'none' && ++strike >= 1 && !out[l]) health(l); };
-    const health = l => { out[l] = true; lb[l].text('ABCD'[l] + ' bị loại').cls('off'); k.note('Health check thấy quầy ' + 'ABCD'[l] + ' im lặng, lễ tân ngừng chỉ khách tới đó.', 'good'); };
-    const intro = { none: ['Không có lễ tân: ai cũng dồn vào quầy A, ba quầy kia ngồi chơi.', 'bad'], rr: ['Chia lần lượt A, B, C, D. Để ý quầy C làm chậm, hàng dài ra.', ''], least: ['Chia cho quầy đang ít khách nhất. Quầy chậm tự nhận ít hơn.', 'good'] };
-    const setMode = m => { mode = m; k.state(host, m === 'none' ? 'ghost' : null); hostL.text(m === 'none' ? 'Chưa có lễ tân' : 'Lễ tân').cls(m === 'none' ? 'off' : 'yel'); };
+    const health = l => { out[l] = true; lb[l].text('ABCD'[l] + ' removed').cls('off'); k.note('Health check finds counter ' + 'ABCD'[l] + ' silent, so the host stops sending customers there.', 'good'); };
+    const intro = { none: ['No host: everyone crowds counter A while the other three sit idle.', 'bad'], rr: ['Taking turns A, B, C, D. Watch counter C lag and its line grow.', ''], least: ['Sent to the counter with the fewest customers. The slow one gets fewer on its own.', 'good'] };
+    const setMode = m => { mode = m; k.state(host, m === 'none' ? 'ghost' : null); hostL.text(m === 'none' ? 'No host yet' : 'Host').cls(m === 'none' ? 'off' : 'yel'); };
     let di = -1;
     const kill = () => {
-      if (di >= 0) { Q[di].down(false); S.dead[di] = out[di] = false; lb[di].text('Quầy ' + 'ABCD'[di]).cls(''); k.note('Quầy ' + 'ABCD'[di] + ' sống lại, health check cho vào vòng chia tiếp.', 'good'); di = -1; return; }
-      di = mode === 'none' ? 0 : 1; strike = 0; Q[di].down(true); S.dead[di] = true; S.drop(di); lb[di].text('ABCD'[di] + ' chết').cls('hot'); k.puff([4.3, 1.6, LZ[di]], { n: 14, color: [C.steel, C.red], up: 2.2, g: 1, life: 1.2 });
-      k.note(mode === 'none' ? 'Quầy A chết và khách không biết quầy nào khác. Cả quán coi như đóng cửa.' : 'Quầy B mất điện. Vài khách đầu tiên bị lỗi…', 'bad');
+      if (di >= 0) { Q[di].down(false); S.dead[di] = out[di] = false; lb[di].text('Counter ' + 'ABCD'[di]).cls(''); k.note('Counter ' + 'ABCD'[di] + ' is back, and the health check puts it in rotation again.', 'good'); di = -1; return; }
+      di = mode === 'none' ? 0 : 1; strike = 0; Q[di].down(true); S.dead[di] = true; S.drop(di); lb[di].text('ABCD'[di] + ' down').cls('hot'); k.puff([4.3, 1.6, LZ[di]], { n: 14, color: [C.steel, C.red], up: 2.2, g: 1, life: 1.2 });
+      k.note(mode === 'none' ? 'Counter A is down and customers know no other. The whole shop is basically closed.' : 'Counter B lost power. The first few customers get errors…', 'bad');
     };
     setMode('none');
     return {
       fit: { center: [0, 1, 0], box: [12.4, 2.6, 7.6], az: -.42, pol: .92, tall: { center: [0, 1.5, 0], box: [12.4, 3.6, 7.6], az: -.32, pol: .78 } },
-      stats: [['max', 'Hàng dài nhất'], ['done', 'Phục vụ xong'], ['fail', 'Khách bị lỗi']],
+      stats: [['max', 'Longest line'], ['done', 'Served'], ['fail', 'Failed customers']],
       controls: [
-        { type: 'seg', id: 'mode', label: 'Cách chia', options: [['none', 'Không có'], ['rr', 'Lần lượt'], ['least', 'Ít việc nhất']], value: 'none' },
-        { type: 'btn', id: 'burst', label: 'Khách ùa vào', main: true },
-        { type: 'btn', id: 'kill', label: 'Tắt / bật quầy' },
+        { type: 'seg', id: 'mode', label: 'Method', options: [['none', 'None'], ['rr', 'Take turns'], ['least', 'Least busy']], value: 'none' },
+        { type: 'btn', id: 'burst', label: 'Customers rush in', main: true },
+        { type: 'btn', id: 'kill', label: 'Stop / start a counter' },
       ],
-      hello: 'Bốn quầy, nhưng chưa ai chỉ đường. Cho khách ùa vào xem.',
+      hello: 'Four counters, but nobody to guide people. Let customers rush in.',
       on(id, v) {
         if (id === 'mode') { if (di >= 0) kill(); setMode(v); S.clear(); rr = -1; k.note(...intro[v]); }
         if (id === 'burst') { burst = Math.min(burst + 14, 20); k.note(...intro[mode]); }
@@ -146,7 +146,7 @@ export default {
         for (let i = 0; i < N; i++) if (!S.dead[i] && S.q[i].length) Q[i].who.position.y = .34 + Math.abs(Math.sin(t * (i === 2 ? 4 : 9))) * .05;
         clock += dt; if (clock < .2) return; clock = 0;
         let m = 0; for (let i = 0; i < N; i++) m = Math.max(m, S.q[i].length);
-        k.stat('max', m + ' khách', m > 5 ? 'bad' : m > 3 ? 'warn' : 'good'); k.stat('done', S.done); k.stat('fail', S.fail, S.fail ? 'bad' : '');
+        k.stat('max', m + ' in line', m > 5 ? 'bad' : m > 3 ? 'warn' : 'good'); k.stat('done', S.done); k.stat('fail', S.fail, S.fail ? 'bad' : '');
       },
     };
   },

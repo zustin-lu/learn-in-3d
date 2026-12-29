@@ -1,31 +1,31 @@
 // Sổ chính (primary) và các bản photo (replica) cho khách đọc.
 export default {
-  real: 'Sổ tra điểm thi',
-  map: [['Cuốn sổ chính', 'Primary (nhận ghi)'], ['Các bản photo', 'Read replica (chỉ đọc)'], ['Chờ photo xong', 'Replication lag'], ['Đọc phải bản cũ', 'Stale read']],
+  real: 'Exam score book',
+  map: [['The master book', 'Primary (takes writes)'], ['Photocopies', 'Read replica (read only)'], ['Waiting for the copy', 'Replication lag'], ['Reading an old copy', 'Stale read']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'Cả trường chen nhau xem một cuốn sổ điểm. Cô photo ra mấy bản, mỗi góc một bản, ai cũng xem được. Sửa điểm thì cô chỉ sửa sổ gốc rồi photo lại.',
-  kid: ['Sao không cho sửa thẳng trên bản photo luôn ạ?',
-    ['Vì mỗi người sửa một bản thì điểm khác nhau, không biết bản nào mới đúng.', '“Lúc đó cãi nhau mệt lắm!”'],
-    ['Vì replica chỉ để đọc, cho ghi nhiều node thì consistency sẽ bị phá vỡ.', '“Rép-li-ca là gì ạ?” Đúng, nhưng Na không thấy chuyện gì sai. Kể hai bản điểm khác nhau xem.'],
-    ['Vì giấy photo mỏng lắm, viết lên là rách nên không ai dám sửa vào đó cả.', '“Vậy photo giấy dày là được ạ?” Không. Vấn đề là các bản sẽ khác nhau.']],
+  plain: 'The whole school crowds around one score book. The clerk makes copies, one in each corner, so everyone can look. To change a score, she edits only the master and copies it again.',
+  kid: ['Why not let people write on the copies?',
+    ['Because if each edits their own, the scores differ and nobody knows which is right.', '“Then everyone would argue, so tiring!”'],
+    ['Because replicas are read only. Writing to many nodes would break consistency.', '“What\'s a rep-li-ca?” Correct, but Na doesn\'t see what goes wrong. Tell of two different score sheets.'],
+    ['Because photocopy paper is so thin it tears, so nobody dares write on it.', '“So copy on thick paper?” No. The problem is that the copies would differ.']],
   gaps: [
-    ['Cô vừa sửa điểm, bé xem bản photo thì thấy gì?', 'Có thể vẫn là điểm cũ, cho tới khi bản photo mới tới nơi.', 'Kéo “Độ trễ” lên, bấm “Sửa điểm” rồi “12 khách đọc”.'],
-    ['Đông người muốn sửa thì thêm bản photo có đỡ không?', 'Không. Sửa vẫn phải vào một cuốn gốc. Bản photo chỉ đỡ phần xem.'],
-    ['Mất cuốn gốc thì sao ạ?', 'Lấy một bản photo lên làm gốc. Dòng nào chưa kịp photo thì mất.'],
+    ['She just changed a score. What do you see on a copy?', 'Maybe still the old score, until the new copy arrives.', 'Drag “Lag” up, press “Change score”, then “12 readers”.'],
+    ['If many people want to edit, do more copies help?', 'No. Edits still go into the one master. Copies only help with reading.'],
+    ['What if the master book is lost?', 'Make one copy the new master. Lines not copied yet are lost.'],
   ],
-  when: ['Đọc nhiều hơn ghi, CPU của bản chính gần đầy', 'Cần chạy báo cáo nặng mà không làm chậm khách', 'Muốn có sẵn máy dự phòng để lên thay'],
-  cost: ['Bản sao luôn trễ một chút so với bản chính', 'Không giúp gì cho phần ghi', 'Thêm máy là thêm tiền và thêm thứ phải theo dõi'],
-  numbers: [['Độ trễ thường gặp', '~10–100 ms'], ['Số bản sao hay dùng', '2–5']],
-  say: 'Hệ thống đọc gấp khoảng 20 lần ghi, nên tôi giữ một primary để ghi và thêm vài read replica để đọc. Người vừa sửa hồ sơ thì tôi cho đọc từ primary vài giây, để họ không thấy bản cũ.',
+  when: ['Reads outnumber writes and the primary\'s CPU is nearly full', 'You need heavy reports without slowing users', 'You want a standby ready to take over'],
+  cost: ['Copies always lag a bit behind the primary', 'Does nothing for writes', 'More servers cost more and need watching'],
+  numbers: [['Typical lag', '~10–100 ms'], ['Common replica count', '2–5']],
+  say: 'The system reads about 20 times more than it writes, so I keep one primary for writes and a few read replicas. Someone who just edited their profile reads from the primary for a few seconds.',
   deep: [
-    ['Vừa ghi xong đọc lại thấy bản cũ, xử lý sao?', 'Đọc từ primary trong vài giây sau khi ghi, hoặc nhớ vị trí log đã ghi và chỉ đọc replica nào đã theo kịp vị trí đó.'],
-    ['Đồng bộ hay bất đồng bộ?', 'Đồng bộ: ghi xong khi replica đã nhận, không mất dữ liệu nhưng ghi chậm. Bất đồng bộ: ghi nhanh, primary chết đột ngột có thể mất vài giao dịch cuối.'],
-    ['Khi nào replica không còn đủ?', 'Khi phần ghi làm nghẽn primary, hoặc dữ liệu quá lớn cho một máy. Lúc đó phải nghĩ tới sharding.'],
+    ['You write, read back and see the old value. Fix?', 'Read from the primary for a few seconds after writing, or remember the log position and only read a replica that has reached it.'],
+    ['Synchronous or asynchronous?', 'Sync: a write finishes once the replica has it, no loss but slow. Async: fast writes, but a sudden primary death can lose the last few transactions.'],
+    ['When are replicas not enough?', 'When writes choke the primary, or data outgrows one machine. Then think about sharding.'],
   ],
   quiz: [
-    { q: 'Hệ thống ghi 90%, đọc 10%, primary quá tải. Thêm 3 replica có cứu được không?', a: ['Có, vì tải ghi được chia đều cho cả 4 máy', 'Không, vì mọi lượt ghi vẫn dồn vào primary', 'Có, miễn là replica mạnh hơn primary'], ok: 1, why: 'Replica chỉ gánh phần đọc. Ghi nhiều thì phải gom ghi, hàng đợi hoặc sharding.' },
-    { q: 'Khách đổi tên xong, tải lại trang vẫn thấy tên cũ. Nguyên nhân dễ nhất?', a: ['Trình duyệt lỗi nên không gửi yêu cầu đi', 'Database làm mất lượt ghi vừa rồi của khách', 'Trang vừa đọc từ replica chưa kịp cập nhật'], ok: 2, why: 'Đó là replication lag. Cho người vừa ghi đọc từ primary trong chốc lát.' },
-    { q: 'Báo cáo tháng chạy 20 phút làm trang web chậm hẳn. Nên làm gì?', a: ['Chạy báo cáo trên một replica riêng', 'Chạy báo cáo nhiều lần cho quen', 'Tắt web trong lúc chạy báo cáo'], ok: 0, why: 'Replica riêng cho việc phân tích thì query nặng không tranh tài nguyên với khách.' },
+    { q: 'A system is 90% writes, 10% reads, and the primary is overloaded. Do 3 more replicas help?', a: ['Yes, the write load splits across all 4', 'No, every write still hits the primary', 'Yes, if the replicas beat the primary'], ok: 1, why: 'Replicas only take reads. For lots of writes, you need batching, queues or sharding.' },
+    { q: 'A user changes their name, reloads and still sees the old one. Likely cause?', a: ['A browser bug never sent the request', 'The database lost the user\'s last write', 'The page read a replica not yet updated'], ok: 2, why: 'That\'s replication lag. Let someone who just wrote read from the primary for a moment.' },
+    { q: 'A 20-minute monthly report slows the whole site. What do you do?', a: ['Run the report on its own replica', 'Run the report often to get used to it', 'Take the site down while it runs'], ok: 0, why: 'With a separate replica for analytics, heavy queries don\'t compete with users.' },
   ],
 
   demo(k) {
@@ -39,8 +39,8 @@ export default {
     };
     const main = book(MX, MZ, true), reps = RX.map((x, i) => book(x, RZ[i]));
     const writer = k.person('#ff6b57', { hair: '#6b4a3a' }); writer.position.set(MX - 1.75, .14, MZ - .1); writer.rotation.y = 1.3;
-    const mainL = k.explain(main, 'Sổ chính', 'nơi duy nhất được ghi. Mọi thay đổi vào đây trước.', { y: 1.85 });
-    const repL = reps.map((r, i) => k.explain(r, 'Bản sao ' + (i + 1), 'chép lại từ sổ chính, chỉ để đọc.', { y: 1.85 }));
+    const mainL = k.explain(main, 'Master book', 'the only place for writes. Every change goes here first.', { y: 1.85 });
+    const repL = reps.map((r, i) => k.explain(r, 'Copy ' + (i + 1), 'copied from the master, read only.', { y: 1.85 }));
     // Khách xếp hàng
     const crowd = k.crowd(N), at = [];
     const put = (i, x, z, ry) => { at[i] = [x, z, ry]; crowd.set(i, x, z, ry, .86, .14); };
@@ -54,36 +54,36 @@ export default {
     const calm = () => { k.state(main, null); mainL.cls(''); reps.forEach((r, i) => { r.visible = on; repL[i].show(on); }); sheets.forEach(s => { s.visible = false; }); bubble.show(false); };
     const reset = () => { calm(); main.position.x = MX; main.v.set('v' + ver); reps.forEach(r => r.v.set('v' + ver)); for (let i = 0; i < N; i++) put(i, ...rest(i), Math.PI); k.stat('load', '5%', 'good'); k.stat('wait', '–'); k.stat('ver', '–'); };
     const read = () => k.run(async () => {
-      reset(); k.note(on ? 'Khách chia nhau ra ba bản sao…' : '12 khách, một cuốn sổ: chen nhau đọc.');
+      reset(); k.note(on ? 'Readers split across three copies…' : '12 readers, one book: everyone crowds around.');
       await Promise.all(at.map((_, i) => go(i, spot(i), 850, Math.PI, i * 40)));
-      if (on) { RX.forEach((x, i) => k.puff([x, 1.4, RZ[i] + .3], { n: 6, color: C.mint })); k.stat('load', '5%', 'good'); k.stat('wait', '~8 ms', 'good'); k.note('Bản chính rảnh tay để ghi, khách đọc ở bản sao.', 'good'); return; }
-      k.state(main, 'hot'); mainL.cls('hot'); k.stat('load', '98%', 'bad'); k.stat('wait', '~900 ms', 'bad'); await k.shake(main, 900, .06); k.note('Sổ chính gánh cả đọc lẫn ghi: quá tải, ai cũng chờ.', 'bad');
+      if (on) { RX.forEach((x, i) => k.puff([x, 1.4, RZ[i] + .3], { n: 6, color: C.mint })); k.stat('load', '5%', 'good'); k.stat('wait', '~8 ms', 'good'); k.note('The master is free for writes, readers use the copies.', 'good'); return; }
+      k.state(main, 'hot'); mainL.cls('hot'); k.stat('load', '98%', 'bad'); k.stat('wait', '~900 ms', 'bad'); await k.shake(main, 900, .06); k.note('The master takes reads and writes: overloaded, everyone waits.', 'bad');
     });
     const write = () => k.run(async () => {
       ver = ver % 9 + 1; const old = 'v' + (ver === 1 ? 9 : ver - 1); reset(); main.v.set(old); reps.forEach(r => r.v.set(old));
-      k.note('Giáo vụ sửa điểm trong sổ chính…'); await k.move(writer, { ry: 1.7 }, 180); await k.shake(writer, 420, .05); writer.rotation.y = 1.3; main.v.set('v' + ver, C.mint, C.navy); k.puff([MX, 1.5, MZ], { color: C.yellow });
-      if (!on) { k.note('Chỉ có một cuốn nên không bao giờ lệch, nhưng cũng chỉ một chỗ để đọc.'); return; }
-      k.note(`Đang photo ra ba bản, mất ${lag.toLocaleString('en')} giây…`);
+      k.note('The clerk changes a score in the master…'); await k.move(writer, { ry: 1.7 }, 180); await k.shake(writer, 420, .05); writer.rotation.y = 1.3; main.v.set('v' + ver, C.mint, C.navy); k.puff([MX, 1.5, MZ], { color: C.yellow });
+      if (!on) { k.note('With only one book it never disagrees, but there\'s only one place to read.'); return; }
+      k.note(`Making three copies, takes ${lag.toLocaleString('en')} s…`);
       const early = (async () => {
         if (lag < .4) return; await go(4, [RX[1] + .1, RZ[1] + 1.05], Math.min(700, lag * 500), Math.PI);
-        bubble.target = [RX[1] + .1, .14, RZ[1] + 1.05]; bubble.text('Vẫn là ' + old + '?').cls('hot').show(true); k.stat('ver', old + ' (cũ)', 'bad'); k.note('Đọc ngay lúc này gặp bản cũ. Người vừa ghi nên đọc ở sổ chính.', 'bad');
+        bubble.target = [RX[1] + .1, .14, RZ[1] + 1.05]; bubble.text('Still ' + old + '?').cls('hot').show(true); k.stat('ver', old + ' (old)', 'bad'); k.note('Reading now hits an old copy. Whoever just wrote should read the master.', 'bad');
       })();
       await Promise.all(sheets.map(async (s, i) => { s.visible = true; s.position.set(MX, 1.4, MZ); await k.hop(s, { x: RX[i], y: 1.35, z: RZ[i] }, 1, Math.max(160, lag * 1000 + i * 160 * lag)); s.visible = false; reps[i].v.set('v' + ver, C.mint, C.navy); k.puff([RX[i], 1.3, RZ[i]], { n: 6, color: C.mint }); }));
-      await early; await k.wait(lag < .4 ? 100 : 900); bubble.text('v' + ver + ', đúng rồi').cls('good').show(lag >= .4); k.stat('ver', 'v' + ver, 'good'); k.note(lag < .4 ? 'Trễ gần bằng không: hầu như không ai thấy bản cũ.' : 'Bản sao đã theo kịp. Khoảng trễ đó gọi là replication lag.', 'good');
+      await early; await k.wait(lag < .4 ? 100 : 900); bubble.text('v' + ver + ', that\'s right').cls('good').show(lag >= .4); k.stat('ver', 'v' + ver, 'good'); k.note(lag < .4 ? 'Lag near zero: almost nobody sees the old one.' : 'The copies caught up. That gap is called replication lag.', 'good');
     });
     k.run(async () => reset());
 
     return {
       fit: { center: [0, 1.05, .1], box: [11.4, 2.9, 6.6], az: .22, pol: .94, tall: { box: [10.6, 2.8, 6], az: .1, pol: .78 } },
-      stats: [['load', 'Tải sổ chính'], ['wait', 'Chờ đọc'], ['ver', 'Khách đọc được']],
+      stats: [['load', 'Master load'], ['wait', 'Read wait'], ['ver', 'Readers see']],
       controls: [
-        { type: 'seg', id: 'mode', options: [['off', 'Một cuốn sổ'], ['on', 'Có bản sao']], value: 'off' },
-        { type: 'btn', id: 'read', label: '12 khách đọc', main: true },
-        { type: 'btn', id: 'write', label: 'Sửa điểm' },
-        { type: 'range', id: 'lag', label: 'Độ trễ', min: 0, max: 3, step: .5, value: 1.5, format: v => v.toLocaleString('en') + ' giây' },
+        { type: 'seg', id: 'mode', options: [['off', 'One book'], ['on', 'With copies']], value: 'off' },
+        { type: 'btn', id: 'read', label: '12 readers', main: true },
+        { type: 'btn', id: 'write', label: 'Change score' },
+        { type: 'range', id: 'lag', label: 'Lag', min: 0, max: 3, step: .5, value: 1.5, format: v => v.toLocaleString('en') + ' s' },
       ],
-      hello: 'Cho 12 khách vào đọc, rồi thêm bản sao và so lại.',
-      on(id, v) { if (id === 'mode') { on = v === 'on'; k.run(async () => reset()); if (on) reps.forEach((r, i) => k.pop(r, i * 90)); k.note(on ? 'Photo ra ba bản, khách đọc ở bản nào cũng được.' : 'Cả lớp chỉ có một cuốn sổ.'); } if (id === 'read') read(); if (id === 'write') write(); if (id === 'lag') lag = v; },
+      hello: 'Let 12 readers in, then add copies and compare.',
+      on(id, v) { if (id === 'mode') { on = v === 'on'; k.run(async () => reset()); if (on) reps.forEach((r, i) => k.pop(r, i * 90)); k.note(on ? 'Three copies made, readers can use any of them.' : 'The whole class has just one book.'); } if (id === 'read') read(); if (id === 'write') write(); if (id === 'lag') lag = v; },
     };
   },
 };

@@ -1,0 +1,21 @@
+{
+ "t": {
+  "Tên khối": "Block name",
+  "Nối": "Connect",
+  "Đổi tên": "Rename",
+  "Đổi chiều": "Flip direction",
+  "Xóa": "Delete"
+ },
+ "same": [
+  "<marker id=\"{0}\" viewBox=\"0 0 10 10\" refX=\"8.500\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" style=\"fill:var({1})\"/></marker>",
+  "iv-n iv-k-",
+  "<i style=\"background:{0}\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"{1}\"/></svg></i><b></b>{2}",
+  "<u class=\"iv-port t\"></u><u class=\"iv-port r\"></u><u class=\"iv-port b\"></u><u class=\"iv-port l\"></u>",
+  "Enter",
+  "Escape",
+  "translate({0}px,{1}px) scale({2})",
+  "{0}px {1}px",
+  "dialog[open], .iv-sample",
+  "translate({0}px,{1}px) translate(-50%,-50%)"
+ ]
+}

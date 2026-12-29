@@ -9,7 +9,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
-const VI = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i, WORD = /\p{L}{2}/u, GROUP = /^[~$]?\d{1,3}(\.\d{3})+$/, DEC = /^[~<$]?\s?\d+,\d+\s?(%|s|ms|GB|MB|KB|TB|x)?$/;
+const VI = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i, WORD = /\p{L}{2}/u, GROUP = /^[~$]?\d{1,3}(\.\d{3})+$/, DEC = /^[~<$]?\s?\d+,\d+\s?(%|s|ms|GB|MB|KB|TB|x)?$/, PRICE = /^\d+k$/;
 // Chữ không dấu nhưng nhìn giống câu chữ cho người đọc: có khoảng trắng hoặc mở đầu bằng chữ hoa
 const MAYBE = s => WORD.test(s) && !/^[#.][\w-]+$|^[Mm][\d.\s-]+|^https?:|^[a-z][\w-]*$|^\d*px|gradient\(|var\(--/.test(s) && (/\s/.test(s.trim()) || /^\p{Lu}/u.test(s.trim()));
 const TEXT_ATTR = new Set(['aria-label', 'placeholder', 'title', 'alt', 'text', 'yes', 'no', 'label', 't']);
@@ -45,7 +45,7 @@ export function spots(src) {
     }
   });
   out.sort((a, b) => a.s - b.s || b.e - a.e); // ngoài trước trong sau, trái trước phải sau
-  return out.filter(x => WORD.test(x.key) || GROUP.test(x.key) || DEC.test(x.key));
+  return out.filter(x => WORD.test(x.key) || GROUP.test(x.key) || DEC.test(x.key) || PRICE.test(x.key));
 }
 const auto = k => GROUP.test(k) ? k.replaceAll('.', ',') : DEC.test(k) ? k.replace(',', '.') : null;
 const ids = s => (s.match(/\{\d+\}/g) || []).sort().join();
@@ -58,7 +58,7 @@ export function translate(src, cat) {
     for (const x of list) {
       if (x.s < at || x.s < from || x.e > to || x.done) continue;
       const t = Object.hasOwn(T, x.key) ? T[x.key] : auto(x.key);
-      if (t == null) { if (!same.has(x.key)) (VI.test(x.key) ? need : MAYBE(x.key) ? maybe : []).push(x.key); if (!x.ex?.length) continue; }
+      if (t == null) { if (!same.has(x.key)) (VI.test(x.key) ? need : MAYBE(x.key) || PRICE.test(x.key) ? maybe : []).push(x.key); if (!x.ex?.length) continue; }
       if (t != null && ids(t) !== ids(x.key)) { bad.push(x.key); continue; }
       if (t == null) continue; // chưa dịch: giữ nguyên, phần lồng bên trong vẫn được xét ở vòng sau
       out += src.slice(at, x.s) + (x.make ? x.make(t) : x.ex ? t.replace(/`/g, '\\`').replace(/\{(\d+)\}/g, (_, i) => render(...x.ex[i])) : t); at = x.e; x.done = 1;

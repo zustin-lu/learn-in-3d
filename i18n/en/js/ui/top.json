@@ -1,0 +1,15 @@
+{
+ "t": {
+  "Ngôn ngữ": "Language",
+  "Âm thanh": "Sound",
+  "Hiện tốc độ khung hình": "Show frame rate"
+ },
+ "same": [
+  "Close",
+  "Read in English",
+  "This page is available in English.",
+  "Trang này có bản tiếng Việt.",
+  "Xem tiếng Việt",
+  "Đóng"
+ ]
+}

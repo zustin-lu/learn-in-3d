@@ -23,14 +23,14 @@ export function Frame({ top, bottom, children, cls }) {
   }, []);
   useEffect(() => { if (!ready) return; const f = () => { const v = slot.current.getBoundingClientRect(), p = slot.current.parentNode.nextSibling.getBoundingClientRect(); stage.right = p.top < v.top + 80 ? Math.max(0, v.right - p.left) : 0; stage.setInset(a.current.offsetHeight, b.current.offsetHeight); }, ro = new ResizeObserver(f); ro.observe(a.current); ro.observe(b.current); f(); return () => ro.disconnect(); }, [ready]);
   return html`<main class=${cx('work', cls, min && 'min')}><section class="view"><div class="slot" ref=${slot}></div>
-    ${!ready && !err && html`<div class="wait">Đang dựng mô hình 3D…</div>`}
-    ${err && html`<div class="wait">${/WebGL/i.test(err.message) ? 'Trình duyệt này không mở được 3D (WebGL).' : 'Không tải được phần 3D. Kiểm tra mạng rồi mở lại mục này.'} Phần chữ và câu hỏi vẫn dùng được.</div>`}
-    ${moved && html`<button class="recenter" onClick=${() => stage.rig.reset()}><${Icon} n="reset" s=${16} />Về góc chính</button>`}
-    ${S.fps && html`<${Fps} />`}<div class="hud"><div class="htop" ref=${a}>${top}</div><div class="hbot" ref=${b}>${bottom}</div></div></section><aside class="panel"><button class="grip" onClick=${() => setMin(!min)} aria-expanded=${!min} aria-label=${min ? 'Mở bảng nội dung' : 'Thu gọn bảng để xem mô hình lớn hơn'}></button>${children}</aside></main>`;
+    ${!ready && !err && html`<div class="wait">Building the 3D model…</div>`}
+    ${err && html`<div class="wait">${/WebGL/i.test(err.message) ? 'This browser can\'t open 3D (WebGL).' : 'Could not load the 3D part. Check your connection and open this section again.'} The text and questions still work.</div>`}
+    ${moved && html`<button class="recenter" onClick=${() => stage.rig.reset()}><${Icon} n="reset" s=${16} />Reset the view</button>`}
+    ${S.fps && html`<${Fps} />`}<div class="hud"><div class="htop" ref=${a}>${top}</div><div class="hbot" ref=${b}>${bottom}</div></div></section><aside class="panel"><button class="grip" onClick=${() => setMin(!min)} aria-expanded=${!min} aria-label=${min ? 'Open the content panel' : 'Shrink the panel for a bigger model'}></button>${children}</aside></main>`;
 }
 function Fps() {
   const r = useRef();
-  useEffect(() => { const t = setInterval(() => { if (stage && r.current) r.current.textContent = `${Math.round(stage.fps)} fps, ${(stage.cpu || 0).toFixed(1)} ms/khung, ${stage.renderer.info.render.calls} lượt vẽ, ${stage.dpr.toFixed(2)}x`; }, 500); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => { if (stage && r.current) r.current.textContent = `${Math.round(stage.fps)} fps, ${(stage.cpu || 0).toFixed(1)} ms/frame, ${stage.renderer.info.render.calls} draw calls, ${stage.dpr.toFixed(2)}x`; }, 500); return () => clearInterval(t); }, []);
   return html`<div class="fps" ref=${r}></div>`;
 }
 
@@ -49,7 +49,7 @@ export const useNote = () => { const r = useRef(), set = (t, tone) => { if (r.cu
 export function Controls({ list, on, pulse }) {
   const [v, setV] = useState({}), val = c => v[c.id] ?? c.value;
   const fire = (c, x) => { setV(o => ({ ...o, [c.id]: x })); on(c.id, x); };
-  return html`<div class="ctrls">${list.map(c => c.type === 'seg' ? html`<div class="seg" role="radiogroup" key=${c.id} aria-label=${c.label || 'Chế độ'}>${c.options.map(([id, t]) => html`<button key=${id} role="radio" aria-checked=${val(c) === id} onClick=${() => { sfx('tap'); fire(c, id); }}>${t}</button>`)}</div>`
+  return html`<div class="ctrls">${list.map(c => c.type === 'seg' ? html`<div class="seg" role="radiogroup" key=${c.id} aria-label=${c.label || 'Mode'}>${c.options.map(([id, t]) => html`<button key=${id} role="radio" aria-checked=${val(c) === id} onClick=${() => { sfx('tap'); fire(c, id); }}>${t}</button>`)}</div>`
     : c.type === 'range' ? html`<label class="range" key=${c.id}><span>${c.label} <b>${c.format ? c.format(val(c)) : val(c)}</b></span><input id=${'rg-' + c.id} type="range" min=${c.min} max=${c.max} step=${c.step || 1} value=${val(c)} onInput=${e => fire(c, +e.target.value)} /></label>`
       : html`<button key=${c.id} class=${cx('btn', c.main ? 'main' : 'soft', c.danger && 'red', c.main && pulse && 'pulse')} onClick=${() => { sfx('tap'); on(c.id); }}>${c.label}</button>`)}</div>`;
 }
