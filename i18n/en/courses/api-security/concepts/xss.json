@@ -109,10 +109,10 @@
   "Để trần: rô-bốt không phân biệt được chữ với lệnh.": "Bare: the robot can't tell words from orders.",
   "Lời của khách được bọc túi kính. Cho đọc lại xem.": "Customer words now sit in clear sleeves. Let it read again.",
   "Bọc túi kính, và chỉ làm theo giấy có dấu của hãng.": "Sleeved, and only notes with the company stamp are obeyed.",
-  "Đang để trần hết, chưa có túi nào để mà quên.": "Everything's bare now, so there's no sleeve to forget."
+  "Đang để trần hết, chưa có túi nào để mà quên.": "Everything's bare now, so there's no sleeve to forget.",
+  "≥ 128 bit": "≥ 128 bits"
  },
  "same": [
-  "≥ 128 bit",
   "KMRTX"
  ]
 }

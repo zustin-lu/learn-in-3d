@@ -67,7 +67,7 @@ export default {
     k.explain(desk, 'Quầy (máy chủ)', () => mode === 'app' ? 'phiếu ghi giá nào thì thu giá đó.' : 'chỉ đọc việc và số tủ, còn giá thì tự tra bảng.', { y: .28, z: .5 });
     k.explain(wall, 'Tủ', 'thứ khách thật sự muốn. Quầy bảo mở thì ngăn 12 mới mở.', { y: 3 });
     k.explain(an, 'An', 'khách. Cầm điện thoại trong tay nên sửa được mọi thứ nằm trong đó.', { y: 1.2 });
-    const stats = (p, bad) => { k.stat('p', p, bad ? 'bad' : ''); k.stat('real', '20k'); k.stat('got', paid ? paid * 2 + 'k' : '0k', paid === N ? 'good' : paid ? 'bad' : ''); };
+    const stats = (p, bad) => { k.stat('p', p, bad ? 'bad' : ''); k.stat('real', '20k'); k.stat('got', paid ? `${paid * 2}k` : '0k', paid === N ? 'good' : paid ? 'bad' : ''); };
     const price = (v, bad) => face.set('1 ngày\n' + v, bad ? C.red : '#fff6df', bad ? '#ffffff' : C.navy);
     const rest = () => { pen.position.set(1.62, .62, .3); pen.rotation.set(0, 0, -.12); };
     const reset = () => { paid = 0; rows[3].set(ROW[3], TINT[3]); price('20k'); rest(); k.state(board, null); board.position.set(...HOME[mode]); none.visible = mode === 'app'; for (let i = 0; i < N; i++) coins.hide(i); door.rotation.y = 0; slip.visible = rep.visible = false; stats('20k'); };
@@ -82,7 +82,7 @@ export default {
       if (mode === 'app') k.note(cheat ? 'Quầy đọc giá trên phiếu và tin luôn.' : 'Quầy đọc phiếu, thấy 20k thì thu 20k.', cheat ? 'bad' : '');
       else { k.note('Quầy không đọc giá của khách, tự tra bảng: 20k.', 'good'); k.state(board, 'good'); k.puff([QX, Y + 2.7, -.8], { color: C.mint, n: 12 }); await k.wait(800); }
       await k.wait(300); await pay(n); stats(v, cheat); slip.visible = false;
-      k.move(door, { ry: -1.9 }, 600); k.stage.shadowFrames = 2; rep.set('201 Đã thuê\nthu ' + n * 2 + 'k', C.mint, '#ffffff'); await fly(rep, back, 1200); k.state(board, null);
+      k.move(door, { ry: -1.9 }, 600); k.stage.shadowFrames = 2; rep.set(`201 Đã thuê\nthu ${n * 2}k`, C.mint, '#ffffff'); await fly(rep, back, 1200); k.state(board, null);
       if (n < N) k.note('Tủ mở, mà hãng chỉ thu được 2k thay vì 20k.', 'bad'); else k.note(cheat ? 'An ghi gì cũng vậy, hãng vẫn thu đúng 20k.' : 'Một phiếu đi, một câu trả lời về. Tủ 12 mở.', 'good');
     });
     const setMode = m => { const from = HOME[mode]; mode = m; k.run(async () => { reset(); board.position.set(...from); await k.hop(board, { x: HOME[m][0], y: HOME[m][1], z: HOME[m][2] }, 1, 800); }); };

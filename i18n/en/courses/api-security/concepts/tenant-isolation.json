@@ -110,7 +110,8 @@
   "Mỗi công ty một phòng, chung một tòa nhà.": "One room per company, in one building.",
   "Mỗi công ty một kho riêng.": "One storeroom per company.",
   "Kho chung": "Shared",
-  "Row-level security trong database": "Row-level security in the database"
+  "Row-level security trong database": "Row-level security in the database",
+  "{0} kho": "{0}"
  },
  "same": [
   "Sen",

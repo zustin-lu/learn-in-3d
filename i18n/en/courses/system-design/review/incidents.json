@@ -152,13 +152,13 @@
   "Server sống": "Servers alive",
   "Vùng": "Region",
   "Mất một khu thì rải máy ra nhiều AZ là đủ. Mất cả vùng thì phải có một vùng khác nhận khách.": "If you lose one zone, having machines in several AZs is enough. If you lose the whole region, another region has to take the customers.",
-  "x300 trong 1 s": "×300 in 1 s"
+  "x300 trong 1 s": "×300 in 1 s",
+  "Ghi": "Writes"
  },
  "same": [
   "Query",
   "Database",
   "92% CPU",
-  "Ghi",
   "JOIN",
   "Server",
   "CPU",

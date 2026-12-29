@@ -14,7 +14,7 @@ export default {
   ],
   when: ['Disks, backups and snapshots can leave the building', 'Holding ID papers, phone numbers, health data', 'Erasing one customer in every copy by destroying their own key'],
   cost: ['No help if the app is taken over, since it still may decrypt', 'Columns encrypted in the app are hard to search, sort and index', 'Lose the master key, lose the data. If KMS is down the app stalls once cached data keys run out'],
-  numbers: [['AES-256 data key', '32 byte'], ['AWS KMS encrypts directly, at most', '4 KB'], ['AWS waits before destroying a master key', '7 to 30 days']],
+  numbers: [['AES-256 data key', '32 bytes'], ['AWS KMS encrypts directly, at most', '4 KB'], ['AWS waits before destroying a master key', '7 to 30 days']],
   say: 'Encryption at rest guards against lost disks and backups. Each chunk of data has its own AES-256-GCM key, locked by a master key in KMS and stored beside it. Anyone who can query the database still reads it, so I encrypt sensitive columns in the app. A hijacked app still leaks, so tighten rights and log every KMS call.',
   deep: [
     ['How does disk encryption differ from column encryption?', 'Disk encryption only stops whoever holds the disk: on a running database anyone who can query sees plain text, and so do dumps. Encrypting columns in the app keeps even database admins out. The price is searching by HMAC with its own key: exact matches only, and it reveals which rows are equal.'],

@@ -108,10 +108,10 @@
   "Ai cần gì thì phát chìa đó. Cho Tú nghỉ việc xem.": "Everyone gets the keys they need. Let Tu quit and watch.",
   "Chìa gắn vào áo, áo phát theo việc. Cho Tú nghỉ lại xem.": "Keys hang on vests, given by job. Let Tu quit again.",
   "Đúng áo rồi vẫn hỏi thêm tòa nào, giờ nào. Thử sang tòa B.": "Even the right vest is asked which building and time. Try going to B.",
-  "Theo vai": "By role"
+  "Theo vai": "By role",
+  "Vai (role)": "Role"
  },
  "same": [
-  "Vai (role)",
   "Vy"
  ]
 }

@@ -27,7 +27,7 @@ A new concept touches all of these. The standard fails when one is missing.
 
 - `concepts/index.js`: a line in `CONCEPTS` in teaching order, and search words in `ALSO`
 - `concepts/<id>.js`: the lesson and `demo(k)`
-- `journey/`: a step whose `c` is the concept. The steps after it still follow from its `after`
+- `journey/`: a step whose `c` is the concept. The steps after it still follow from its `after`. A patch changes only what it names, and `null` removes a block or a link. Blocks stay where they are for the rest of the chapter, so pick a free spot: the test refuses two in one place
 - `teach/roots.js`: its root facts in `ROOT`; every new technical word in `HARD` with an easy way to say it
 - `review/incidents.js`: a case where it is the answer, and a case where it is a wrong option
 - `world/models.js`: only if a new kind of block is needed
@@ -51,8 +51,16 @@ npm test -- vi <course>
 npm test -- en <course>
 ```
 
-With `npm start` running, take the thumbnails (`node tools/shots.mjs <course> <vi|en> 8080 <concept>`), run `tools/qa.mjs` for `concepts` and `journey` on phone and desktop in both languages, and **look at the pictures**: is the trouble visible, is the meaning clear without the text, does a label cover anything?
+With `npm start` running (any static server on another port works too), for both languages and both sizes:
+
+```bash
+node tools/shots.mjs <course> <vi|en> 8080 <concept>
+node tools/qa.mjs concepts <course> <vi|en> <phone|desktop> 8080 <folder for pictures> <concept>
+node tools/qa.mjs journey <course> <vi|en> <phone|desktop> 8080 <folder for pictures> <concept>
+```
+
+**Look at the pictures**: is the trouble visible, is the meaning clear without the text, does a label cover anything, is the English really this sentence? The tools need Google Chrome, `cwebp` and Playwright (`PLAYWRIGHT=<path>` if it is not installed here).
 
 Then run the skill `review-lesson` on what you added. Fix what it finds and repeat until a round finds nothing. Finish with the full `npm test`.
 
-Report: what was added, what the reviewers found and you fixed, what was not checked. If the course has a film, say whether the change makes it wrong.
+Report: what was added, what the reviewers found and you fixed, what was not checked. The film draws its own scenes from `tools/video/<course>/script.js`, so a new lesson does not break it. It is wrong only if it says or shows something you changed: search the script, and report what you find.

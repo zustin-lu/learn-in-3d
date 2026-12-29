@@ -99,11 +99,9 @@
   "Khay gRPC": "gRPC tray",
   "so_tu": "locker",
   "so_gio": "hours",
-  "gia": "fee"
- },
- "same": [
-  "File .proto",
-  "32 byte",
-  "6 byte"
- ]
+  "gia": "fee",
+  "File .proto": ".proto file",
+  "32 byte": "32 bytes",
+  "6 byte": "6 bytes"
+ }
 }

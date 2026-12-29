@@ -4,7 +4,7 @@ const STEPS = ['Oven: 180 degrees', 'Taste: 3 items', 'Boxing up'];
 
 export default {
   real: 'Buttons or a written sheet',
-  map: [['The button panel on the machine', 'The CI machine\'s settings page'], ['A sheet with the steps', 'File pipeline (YAML)'], ['Clipped into the recipe notebook', 'Kept in the repo with the code'], ['To change it, show someone', 'Change the pipeline by pull request']],
+  map: [['The button panel on the machine', 'The CI machine\'s settings page'], ['A sheet with the steps', 'Pipeline file (YAML)'], ['Clipped into the recipe notebook', 'Kept in the repo with the code'], ['To change it, show someone', 'Change the pipeline by pull request']],
   plain: 'The cake machine has a dozen buttons anyone can press, so cakes burn and nobody knows why. So write the steps on a sheet in the notebook, sign any change, and hand the sheet to a new machine if this one dies.',
   kid: ['Can\'t we just take a photo of the buttons to keep?',
     ['The photo is out of date once someone presses something else. And the machine can\'t read it.', '“Right, machines have no eyes!”'],

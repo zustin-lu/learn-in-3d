@@ -1,7 +1,7 @@
 // Thuê tủ trong thang máy: mất sóng, bấm lại, mỗi lần bấm khóa thêm một ngăn. Có mã trên phiếu thì cuộn sổ nhận ra.
 export default {
   real: 'Renting a locker in a lift',
-  map: [['Tapping again with no reply', 'Client retry'], ['A code printed on the slip', 'Header Idempotency-Key'], ['A roll logging codes and results', 'Stored key + response table'], ['Reading the old line on the roll', 'Returning the first response again']],
+  map: [['Tapping again with no reply', 'Client retry'], ['A code printed on the slip', 'Idempotency-Key header'], ['A roll logging codes and results', 'Stored key + response table'], ['Reading the old line on the roll', 'Returning the first response again']],
   plain: 'You ask me to hold a locker for you. The lift is noisy, you don\'t hear my answer and ask again. Your slip says number 7. I check the roll: number 7 already has a locker. I read the old answer out again and don\'t lock another.',
   kid: ['What if I really do want one more locker?',
     ['Take a new slip with a new number. When I see a number I don\'t know, I hold one more.', '“Oh, a new number means I want more!”'],
@@ -60,7 +60,7 @@ export default {
     k.explain(desk, 'Server', () => mode === 'no' ? 'locks one more locker for every slip it gets.' : 'checks the code on the roll first, and if it\'s there, just reads it back.', { y: -.25, z: 1.05 });
     const rl = k.explain(roll, 'Code roll', () => mode === 'no' ? 'doesn\'t exist yet, so nobody knows which slips are repeats.' : 'records each slip code with its first result, for about 24 hours.', { y: 3.2 });
     k.explain([DX + 2 * W, 3.55, DZ], 'Lockers', 'once a locker is locked, nobody else can rent it.', { y: 0 });
-    const stats = () => { k.stat('tap', taps); k.stat('box', own, own > 1 && mode === 'no' ? 'bad' : own ? 'good' : ''); k.stat('cut', `${paid * 20}k`, paid > 1 && mode === 'no' ? 'bad' : paid ? 'good' : ''); purse.text(`An's wallet $${100 - paid * 20}`); purse.cls(paid > 1 && mode === 'no' ? 'hot' : ''); };
+    const stats = () => { k.stat('tap', taps); k.stat('box', own, own > 1 && mode === 'no' ? 'bad' : own ? 'good' : ''); k.stat('cut', `$${paid * 20}`, paid > 1 && mode === 'no' ? 'bad' : paid ? 'good' : ''); purse.text(`An's wallet $${100 - paid * 20}`); purse.cls(paid > 1 && mode === 'no' ? 'hot' : ''); };
     const note = i => lines[i].set(`${['A7', 'B2'][i]}: locker ${plan[i] + 1}`, 'none');
     const settle = () => { paid = own; // dựng lại đúng theo số ngăn đang có, dù lần chạy trước bị ngắt giữa chừng
       for (let i = 0; i < N; i++) { const o = other.includes(i), m = plan.indexOf(i), mine = m >= 0 && m < own; door(i, o || mine ? 0 : 1); doors.color(i, o ? '#aab3aa' : mine ? C.pink : '#f3efe4'); lock(i, o || mine ? 1 : 0, o ? '#8d978f' : C.yellow); }
@@ -88,7 +88,7 @@ code ${code}`); await fly(slip, 0, 1, 800 * sp); slip.visible = false; };
         ans.set(mode === 'no' ? `An's locker ${plan[i] + 1}` : 'An\'s locker 2'); if (i < 2) { await fly(ans, 1, .22, 480 * sp); await drop(); }
       }
       wave(true); lost.show(false); await fly(ans, 1, 0, 700); ans.visible = false; scr.set(mode === 'no' ? 'Got locker 4' : 'Got locker 2');
-      if (mode === 'no') { k.note('An needed one locker, but three got locked and 60k is gone.', 'bad'); k.shake(cab, 500, .04); } else { k.note('Three sends, one locker, one charge.', 'good'); k.hop(an, { y: .12 }, .3, 420); }
+      if (mode === 'no') { k.note('An needed one locker, but three got locked and $60 is gone.', 'bad'); k.shake(cab, 500, .04); } else { k.note('Three sends, one locker, one charge.', 'good'); k.hop(an, { y: .12 }, .3, 420); }
     });
     const more = () => k.run(async () => {
       if (mode === 'no' || own !== 1) reset(); else settle(); const i = own; k.note(mode === 'no' ? 'Good signal, An rents one locker.' : i ? 'This time An really wants another, so the app prints a new slip coded B2.' : 'Good signal. The first slip has code A7.');

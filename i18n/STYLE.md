@@ -72,4 +72,4 @@ Only in the API and security course:
 | lượt gọi | call |
 | lỗ hở | open hole |
 
-People keep their names (An, Bình, Na).
+People keep their names, written without accents (An, Binh, Na).

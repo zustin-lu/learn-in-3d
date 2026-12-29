@@ -95,7 +95,9 @@
   "Mỗi đơn có một mã riêng. Trả tiền lại xem.": "Each order now has its own code. Pay again.",
   "Không có mã. Trả tiền xem bị trừ mấy lần.": "No code. Pay and see how often you're charged.",
   "16 byte": "16 bytes",
-  "Ai sinh ra key?": "Who creates the key?"
+  "Ai sinh ra key?": "Who creates the key?",
+  "{0}0k": "${0}",
+  "0k": "$0"
  },
  "same": [
   "Idempotency key",

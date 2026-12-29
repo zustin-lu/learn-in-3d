@@ -14,7 +14,7 @@ export default {
   ],
   when: ['Every API that takes an ID from outside: view, edit, delete', 'Downloads, invoices and photos are owned things too', 'IDs sent in the request body, or a whole list of IDs'],
   cost: ['Every query gets an owner condition, so index the right column', 'Easy to miss one spot, so put it in one shared layer', 'Test every API: A asking for B\'s things is refused'],
-  numbers: [['Rank in OWASP API Top 10', 'Number 1 (2023)'], ['Answer when not the owner', '404 or 403'], ['Random part of a UUIDv4', '122 bit']],
+  numbers: [['Rank in OWASP API Top 10', 'Number 1 (2023)'], ['Answer when not the owner', '404 or 403'], ['Random part of a UUIDv4', '122 bits']],
   say: 'Login only says who\'s calling. For every outside ID, I filter by owner right in the query (id and owner_id), and return 404 if no row comes back. I put this in one shared layer, with an “A asks for B\'s things” test. UUIDs only make guessing harder, they don\'t replace the check.',
   deep: [
     ['Return 403 or 404?', '404 also hides whether the item exists, good when that fact alone is information. 403 is clearer when the caller already knows it exists, like a colleague who can view but not edit. If you pick 404, the body and timing must match a truly missing item, or it can still be probed.'],

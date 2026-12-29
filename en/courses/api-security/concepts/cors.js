@@ -1,13 +1,13 @@
 export default {
   real: 'The fussy mail carrier',
-  map: [['Mail carrier', 'The customer\'s browser'], ['The page\'s name on the request slip', 'Header Origin'], ['The desk\'s list of known pages', 'Server allowlist, sent back in Allow-Origin'], ['Ask first before delivering an odd slip', 'Preflight (OPTIONS)']],
+  map: [['Mail carrier', 'The customer\'s browser'], ['The page\'s name on the request slip', 'Origin header'], ['The desk\'s list of known pages', 'Server allowlist, sent back in Allow-Origin'], ['Ask first before delivering an odd slip', 'Preflight (OPTIONS)']],
   plain: 'You ask the mail carrier to ask the locker keeper something. He brings the answer back, but first checks who asked. If the name is on the keeper\'s list, he hands it over. If it\'s a stranger, he keeps it and won\'t let them read.',
   kid: ['Why not turn strangers away at the start and save the trip?',
     ['Because he doesn\'t know yet if she knows them. She tells him once he gets there.', '“Oh, so the list is with her!”'],
     ['Because only the server says which origins are valid, in a header, so you must call first.', '“What\'s origin?” Correct, but too hard. Say: the list of friends is kept with her.'],
     ['Because he feels sorry for strangers, so he goes for them and lets them read it once too.', '“Then why hold the letter?” He still goes, but a stranger doesn\'t get to see the reply.']],
   gaps: [
-    ['So if a stranger asks, does the slip still reach her?', 'An ordinary slip does. She does the job, then he holds the answer. So holding it doesn\'t stop harm.', 'Press “Both pages ask” and watch “Slips reaching server”.'],
+    ['So if a stranger asks, does the slip still reach her?', 'An ordinary slip does. She does the job, then he holds the answer. So holding it doesn\'t stop harm.', 'Press “Both pages ask” and watch “Reached server”.'],
     ['Which slips must he ask about first?', 'Unusual ones, like asking to delete things. Until she nods, the slip stays home and goes nowhere.', 'Press “Delete slip”.'],
     ['What if a stranger walks up to her on their own?', 'Then the mail carrier never knows. She has to check everyone\'s card herself before answering.', 'Press “Another machine calls”.'],
   ],
@@ -107,7 +107,7 @@ Delete 12`, COL[i], '#ffffff'); take(i, Object.values(pageAt(i))); } await k.wai
 
     return {
       fit: { center: [0, 1.2, .1], box: [8.4, 2.7, 4.1], az: .06, pol: 1.08, tall: { box: [8.1, 2.7, 3.9], az: .02, pol: 1.05 } },
-      stats: [['hit', 'Slips reaching server'], ['a', 'Lockers can read'], ['b', 'Stranger can read']],
+      stats: [['hit', 'Reached server'], ['a', 'Lockers can read'], ['b', 'Stranger can read']],
       controls: [
         { type: 'seg', id: 'mode', options: [['none', 'None listed'], ['list', 'Set known pages'], ['any', 'Open to all']], value: 'none' },
         { type: 'btn', id: 'ask', label: 'Both pages ask', main: true },

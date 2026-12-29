@@ -109,10 +109,10 @@
   "Có người muốn đổi độ lò.": "Someone wants to change the oven heat.",
   "Các bước viết ra file, nằm chung kho với code.": "The steps are written in a file, in the same repo as the code.",
   "Các bước là mấy ô bấm chọn, nằm trong máy CI.": "The steps are boxes you tick, inside the CI machine.",
-  "File pipeline": "Pipeline file"
+  "File pipeline": "Pipeline file",
+  "File pipeline (YAML)": "Pipeline file (YAML)"
  },
  "same": [
-  "File pipeline (YAML)",
   "Build",
   "Test",
   "An",
