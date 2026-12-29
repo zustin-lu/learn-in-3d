@@ -112,4 +112,4 @@ js/review/        spaced repetition and incident cases
 vendor/           Preact and htm
 ```
 
-To stay smooth, the app uses one shared renderer, draws repeated objects in batches and lowers the resolution when a device cannot keep up. In headless Chrome on a Mac, 99% of frames took under 4 ms, with the CPU slowed down four times for the phone-sized run. A 120 fps screen allows 8.3 ms.
+To stay smooth, the app uses one shared renderer, draws repeated objects in batches and lowers the resolution when a device cannot keep up. In headless Chrome on a Mac, 99% of frames took 6 ms or less on the heaviest screen and about 2 ms elsewhere, with the CPU slowed down four times for the phone-sized run. A 120 fps screen allows 8.3 ms.
