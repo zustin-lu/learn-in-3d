@@ -54,7 +54,7 @@ Then:
 
 1. Add one entry to [courses/list.js](courses/list.js). Pick `key` once and keep it: it is where the visitor's progress is stored.
 2. Import shared code as `app/...` (for example `app/three/kit.js`) and the course's own files with relative paths. The engine imports the open course as `course/...`, so a course never imports another one.
-3. Reuse what is there. Models come from `js/three/kit.js` and `world/models.js`; every screen (journey, handbook, lab, interview, review, video) is shared. Add to the engine only what a second course could use too.
+3. Reuse what is there. Models are built from `js/three/kit.js` (primitives) and `js/three/parts.js` (light parts, the coloured base and the models several courses share), then listed in `world/models.js`. A model should show what its item does at a glance: `node tools/models.mjs <id> <folder>` photographs each one from the desktop and the phone angle. Every screen (journey, handbook, lab, interview, review, video) is shared. Add to the engine only what a second course could use too.
 4. Translate, build and test as above.
 5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails and the link preview. It needs Playwright, Google Chrome and cwebp.
 6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save.

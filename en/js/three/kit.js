@@ -9,7 +9,8 @@ const memo = (key, make) => { let v = cache.get(key); if (!v) { v = make(); v.sh
 
 // ── Hình khối (đơn vị ~ 1 ô lưới). Đều dùng chung, đừng sửa trực tiếp.
 export const G = {
-  box: (w, h, d, r = .06) => memo(`b${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2, h / 2, d / 2))),
+  // Góc bo nhỏ hơn 2 phần trăm ô thì mắt không thấy: dùng hộp thường (12 tam giác thay vì 300)
+  box: (w, h, d, r = .06) => memo(`b${w},${h},${d},${r}`, () => { const q = Math.min(r, w / 2, h / 2, d / 2); return q <= .02 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, q < .05 ? 1 : 2, q); }),
   cyl: (rt, rb, h, n = 28) => memo(`c${rt},${rb},${h},${n}`, () => new THREE.CylinderGeometry(rt, rb, h, n)),
   sph: (r, n = 18) => memo(`s${r},${n}`, () => new THREE.SphereGeometry(r, n, Math.round(n * .7))),
   dome: (r, n = 18) => memo(`d${r},${n}`, () => new THREE.SphereGeometry(r, n, 8, 0, Math.PI * 2, 0, Math.PI / 2)),

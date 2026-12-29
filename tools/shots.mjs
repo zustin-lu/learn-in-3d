@@ -19,7 +19,9 @@ if (course !== 'home') {
     for (const id of list.filter((_, i) => i % 3 === n)) {
       await p.goto(at + '#c-' + id); await p.reload(); await p.addStyleTag({ content: '.top,.panel,.hud,.nav,.labels,.other{display:none!important}.work,.view,.slot{position:fixed!important;inset:0;padding:0!important;border-radius:0!important}' });
       await p.waitForFunction(() => window.__stage?.view); await p.evaluate(() => window.__stage.resize()); await p.waitForTimeout(900);
-      await p.evaluate(() => (document.querySelector('.ctrls .btn') || document.querySelectorAll('.ctrls .seg button')[1])?.click()); await p.waitForTimeout(3200); // bấm nút đầu tiên để mô hình có chuyện mà chụp
+      // Chụp lúc đã có lời giải: chọn mục thứ hai của công tắc (thường là "Có …"), rồi bấm nút đầu tiên để mô hình có chuyện mà chụp
+      await p.evaluate(() => document.querySelectorAll('.ctrls .seg button')[1]?.click()); await p.waitForTimeout(900);
+      await p.evaluate(() => document.querySelector('.ctrls .btn')?.click()); await p.waitForTimeout(3200);
       const f = `${out}/${id}.png`; await p.screenshot({ path: f }); execFileSync('cwebp', ['-quiet', '-q', '82', '-resize', '480', '300', f, '-o', `${out}/${id}.webp`]); rmSync(f);
     }
   }));

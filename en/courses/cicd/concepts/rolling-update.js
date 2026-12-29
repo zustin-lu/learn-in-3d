@@ -39,7 +39,7 @@ export default {
     const neu = SX.map(x => { const s = k.server({ h: 1.75, w: 1.15, color: C.yellow }); s.position.set(x, Y + .1, Z); return s; });
     const lamp = SX.map(x => { const m = k.mesh(G.sph(.15), C.steel, { emissive: '#000' }); m.position.set(x, Y + 2.25, Z); return m; }), light = (i, c) => { lamp[i].material.color.set(c || C.steel); lamp[i].material.emissive.set(c || '#000'); lamp[i].material.emissiveIntensity = c ? .55 : 0; };
     k.build(SX.map(x => [G.cyl(.035, .035, .4, 8), C.steel, x, Y + 2.02, Z]));
-    const lb = makeNode(k, { k: 'lb' }); lb.position.set(0, Y, 1.35); lb.scale.setScalar(.9);
+    const lb = makeNode(k, { k: 'lb', bare: 1 }); lb.position.set(0, Y, 1.35); lb.scale.setScalar(.9);
     k.explain(lb, 'Traffic splitter', 'only sends customers to healthy machines. It skips one that\'s installing.', { y: -.12, z: 1.15 });
     const crowd = k.crowd(8), CC = [C.pink, C.sky, C.mint, C.orange, C.purple, C.yellow]; for (let i = 0; i < 8; i++) { const s = i < 4 ? -1 : 1, j = i % 4; crowd.set(i, s * (2.35 + (j % 2) * .72 + (j / 2 | 0) * .3), 2.05 + (j / 2 | 0) * .7, Math.PI * .5 * s * -1, .85, Y); }
     const mood = k.label([-2.9, 1.5, 2.3], 'Customers', {}), say = (t, c = '') => mood.text(t).cls(c);
