@@ -45,6 +45,7 @@ const stateMat = (finish, st) => memo(`m:${finish}:${st}`, () => {
   return m;
 });
 
+const seen = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 const col = new THREE.Color(), mtx = new THREE.Matrix4(), quat = new THREE.Quaternion(), eul = new THREE.Euler(), pos = new THREE.Vector3(), scl = new THREE.Vector3(), tmp = new THREE.Vector3();
 
 // parts: [ [geometry, màu, x, y, z, {rx,ry,rz,s,sx,sy,sz,f:'soft|metal|glow|glass'}], … ] → một lưới cho mỗi chất liệu
@@ -288,6 +289,7 @@ export class Kit {
     for (const l of this.labels) {
       if (!l.on) continue;
       const t = l.target;
+      if (t.isObject3D && !seen(t)) { if (l.k) { l.k = ''; l.el.style.display = 'none'; } continue; } // khối ẩn thì nhãn ẩn theo
       if (t.isObject3D) { t.updateWorldMatrix(true, false); tmp.setFromMatrixPosition(t.matrixWorld); } else tmp.set(t[0], t[1], t[2]);
       tmp.x += l.x; tmp.y += l.y; tmp.z += l.z; tmp.project(st.camera);
       const px = Math.round((tmp.x * .5 + .5) * st.w * 2) / 2, py = Math.round((-tmp.y * .5 + .5) * st.h * 2) / 2, k = px + ',' + py;

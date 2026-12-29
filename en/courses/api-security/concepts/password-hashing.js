@@ -15,7 +15,7 @@ export default {
   ],
   when: ['Apps that keep customers\' passwords themselves', 'PINs and recovery codes (with try limits)', 'Old tables with plain MD5 or SHA-256 needing upgrade'],
   cost: ['Each login costs CPU and RAM, and floods can jam it', 'As hardware gets faster you must raise the cost', 'For very easy passwords, slow hashing only buys time'],
-  numbers: [['Argon2id per OWASP', '19 MiB, 2 rounds'], ['bcrypt only takes', '72 byte'], ['Minimum length with no second factor', '15 characters']],
+  numbers: [['Argon2id per OWASP', '19 MiB, 2 rounds'], ['bcrypt only takes', '72 bytes'], ['Minimum length with no second factor', '15 characters']],
   say: 'I assume the database will leak one day, so I keep no passwords, only Argon2id hashes with a salt per person. It\'s slow and RAM-hungry on purpose so every guess is costly. The cost is heavier logins, so I limit attempts and block known leaked passwords.',
   deep: [
     ['Why not just use SHA-256?', 'SHA-256 is built to run really fast, and a graphics card does billions a second. A password function must be slow and RAM-hungry. But for long random API keys SHA-256 is fine, since nobody can guess them.'],

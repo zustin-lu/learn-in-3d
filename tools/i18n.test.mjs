@@ -8,3 +8,6 @@ assert.deepEqual(ask("const s = [['Khách', '3'], ['Kết quả', 'xanh']]", { t
 assert.deepEqual(ask("k.stat('main', 'xanh')", { t: { xanh: 'green' } }), []);
 assert.deepEqual(ask("k.stat('main', 'latest')", { same: ['latest'] }), []);
 assert.deepEqual(ask("go('xanh'); const a = ['xanh', 'kho']"), []);
+assert.deepEqual(ask("k.stat('n', n * 2 + 'k')"), ['k']); // viết `${n * 2}k` để bản Anh đổi được thành $
+assert.deepEqual(ask('const a = `${n * 2}k`'), ['{0}k']);
+assert.deepEqual(ask("k.stat('n', 'CPU cho JSON')", { same: ['CPU cho JSON'] }), ['CPU cho JSON']);

@@ -103,10 +103,10 @@
   "Giờ lần nào mở cũng tra sổ. Đổi số lại xem.": "Now every opening checks the book. Change the number again.",
   "Chỉ cần đăng nhập là mở. Đổi số trên phiếu xem.": "Logging in is enough to open. Change the number on the slip.",
   "Số tủ giờ là mã ngẫu nhiên (vẽ rút gọn), đoán mò rất khó.": "Numbers are now random codes (shortened here), very hard to guess.",
-  "Số tủ đánh theo thứ tự, ai cũng đoán được số bên cạnh.": "Lockers are numbered in order, so anyone can guess the next one."
+  "Số tủ đánh theo thứ tự, ai cũng đoán được số bên cạnh.": "Lockers are numbered in order, so anyone can guess the next one.",
+  "122 bit": "122 bits"
  },
  "same": [
-  "122 bit",
   "An",
   "Chi"
  ]

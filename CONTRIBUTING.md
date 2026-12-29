@@ -11,7 +11,7 @@ The app is one shared engine (`js/`, `css/`) and a folder per course (`courses/<
 You need Node 22.15 or later and `npm install` once (for `acorn`, which reads the source files).
 
 ```bash
-npm start            # http://localhost:8080
+npm start            # http://localhost:8080 (any static server works; give its port to the tools)
 npm run build        # regenerate en/, vi/, index.html and sitemap.xml
 npm test             # every course against the lesson standard, and all tests, in both languages
 npm test -- vi cicd  # one language, one course
@@ -26,7 +26,7 @@ Run `npm run build` after any change to a source file or a translation, and comm
 1. Edit the Vietnamese in `js/` or `courses/`.
 2. `npm run missing` writes the new sentences to `i18n/todo/<file>.txt`, one per line: number, tab, sentence. A `?` after the number marks a word that may only be a name.
 3. Write `i18n/todo/<file>.en.txt` next to it: the same number, tab, the English. `=` keeps a line as it is (names, code).
-4. `node tools/i18n.mjs take` checks the lines and puts them in `i18n/en/`.
+4. `node tools/i18n.mjs take` checks the lines and puts them in `i18n/en/`. Lines it refuses stay in the file with the same number: correct them and run it again. To change an English sentence later, edit it in `i18n/en/`.
 5. `npm run build && npm test`.
 
 The voice, the fixed wording and the length limits are in [i18n/STYLE.md](i18n/STYLE.md).
@@ -60,7 +60,7 @@ Then:
 3. Reuse what is there. Models are built from `js/three/kit.js` (primitives) and `js/three/parts.js` (light parts, the coloured base and the models several courses share), then listed in `world/models.js`. A model should show what its item does at a glance: `node tools/models.mjs <id> <folder>` photographs each one from the desktop and the phone angle. Every screen (journey, handbook, lab, interview, review, video) is shared. Add to the engine only what a second course could use too.
 4. Translate, build and test as above.
 5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails and the link preview. It needs Playwright, Google Chrome and cwebp.
-6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save.
+6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save. After the port and a folder for pictures you can name concepts, to check only those.
 
 ## Make a course film
 

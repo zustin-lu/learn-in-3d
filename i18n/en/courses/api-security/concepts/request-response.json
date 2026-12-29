@@ -81,7 +81,6 @@
   "Quầy đọc giá trên phiếu và tin luôn.": "The counter reads the price on the slip and just believes it.",
   "Quầy đọc phiếu, thấy 20k thì thu 20k.": "The counter reads the slip, sees $20 and charges $20.",
   "Quầy không đọc giá của khách, tự tra bảng: 20k.": "The counter ignores the customer's price and checks its list: $20.",
-  "201 Đã thuê\nthu ": "201 Rented\ncharged ",
   "Tủ mở, mà hãng chỉ thu được 2k thay vì 20k.": "The locker opens, but the company got only $2 instead of $20.",
   "An ghi gì cũng vậy, hãng vẫn thu đúng 20k.": "Whatever An writes, the company still charges exactly $20.",
   "Một phiếu đi, một câu trả lời về. Tủ 12 mở.": "One slip out, one reply back. Locker 12 opens.",
@@ -97,7 +96,9 @@
   "Dời bảng giá về quầy. Bấm “Sửa giá rồi gửi” lần nữa xem.": "Price list moved to the counter. Press “Change price, send” again.",
   "20k": "$20",
   "0k": "$0",
-  "2k": "$2"
+  "2k": "$2",
+  "{0}k": "${0}",
+  "201 Đã thuê\\nthu {0}k": "201 Rented\\ncharged ${0}"
  },
  "same": [
   "HTTP request",

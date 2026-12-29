@@ -1,6 +1,6 @@
 export default {
   real: 'Two factories side by side',
-  map: [['A mold both sides keep', 'File .proto'], ['A tray with numbered slots', 'Protocol Buffers, field numbers'], ['A multi-lane air tube', 'HTTP/2: many streams, one connection'], ['A word label on every item', 'Field names in JSON']],
+  map: [['A mold both sides keep', '.proto file'], ['A tray with numbered slots', 'Protocol Buffers, field numbers'], ['A multi-lane air tube', 'HTTP/2: many streams, one connection'], ['A word label on every item', 'Field names in JSON']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Two factories next door send things all day. Word labels on every item take too long. So both keep the same mold: slot 1 is the locker number, slot 2 the hours. Put it in the right slot and the other side gets it.',
   kid: ['Without labels, how do they know which is which?',
@@ -14,7 +14,7 @@ export default {
   ],
   when: ['Internal services that call each other a lot and need speed and size', 'Many languages, with code for both ends made from one mold', 'A steady stream of messages, one way or both'],
   cost: ['Browsers can\'t call it directly: needs gRPC-Web or a bridge', 'Binary messages: without the mold you see only slot numbers', 'Long-lived connections let a layer 4 load balancer pile onto one machine'],
-  numbers: [['The model\'s message, as JSON', '32 byte'], ['Same message, Protocol Buffers (without gRPC\'s 5-byte frame)', '6 byte'], ['Slot numbers that take just 1 byte', '1 to 15']],
+  numbers: [['The model\'s message, as JSON', '32 bytes'], ['Same message, Protocol Buffers (without gRPC\'s 5-byte frame)', '6 bytes'], ['Slot numbers that take just 1 byte', '1 to 15']],
   say: 'For chatty internal services, I use gRPC: a .proto file generates code for both ends, binary messages are compact, and many calls share one HTTP/2 connection. The cost: hard to read by eye, browsers need a bridge, removed field numbers can\'t be reused, and load must be balanced per call. Outside APIs stay REST.',
   deep: [
     ['How do you change the schema without breaking the other side?', 'New fields get new numbers: old code skips them, new code uses defaults when missing. Never change a number or type, and mark removed fields reserved so nobody reuses the number. Renaming keeps binary readable but breaks generated code and JSON.'],
@@ -49,7 +49,7 @@ export default {
     let mode = 'json', got = 0, bad = 0, smoke = 0;
     const text = (a, b, c) => `Locker ${a}
 ${b} h
-$${c}`, stats = () => { k.stat('size', mode === 'json' ? '32 byte' : '6 byte', mode === 'json' ? '' : 'good'); k.stat('got', got); k.stat('bad', bad, bad ? 'bad' : ''); };
+$${c}`, stats = () => { k.stat('size', mode === 'json' ? '32 bytes' : '6 bytes', mode === 'json' ? '' : 'good'); k.stat('got', got); k.stat('bad', bad, bad ? 'bad' : ''); };
     k.explain(from, 'Booking service', 'the sender. The screen shows what it means to say.', { y: 3.75 });
     k.explain(to, 'Storage service', 'the receiver. The screen shows what it reads out.', { y: 3.75 });
     const ml = k.explain(mA, 'Mold', () => mode === 'json' ? 'none yet, so every item must carry its own label.' : '.proto file: what goes in each numbered slot, identical on both sides.', { y: -.95, z: 1.3 });

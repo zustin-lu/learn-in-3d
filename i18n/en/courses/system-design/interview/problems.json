@@ -901,7 +901,8 @@
   "Kho HTML": "HTML storage",
   "Frontier URL": "URL frontier",
   "Cache DNS": "DNS cache",
-  "Trang web": "Websites"
+  "Trang web": "Websites",
+  "posts(post_id, author_id, text, created_at), tra theo (author_id, created_at)": "posts(post_id, author_id, text, created_at), looked up by (author_id, created_at)"
  },
  "same": [
   "DNS",
@@ -924,7 +925,6 @@
   "POST /posts {text, media_ids} → {post_id}",
   "GET /feed?cursor=… → {items, next_cursor}",
   "POST /follows {user_id}",
-  "posts(post_id, author_id, text, created_at), tra theo (author_id, created_at)",
   "follows(follower_id, followee_id)",
   "OFFSET 20, OFFSET 40, OFFSET 60",
   "posts, follows",

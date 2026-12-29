@@ -22,7 +22,7 @@ Read `docs/LESSON.md` before writing any content, however small the change.
 2. **Feynman.** Everything can be explained to a 7-year-old in plain words, and says why, not only what.
 3. **Judgement, not syntax.** Trade-offs, failure modes, what to choose when.
 4. **The model carries the meaning.** Minimal text on screen, calm colours from `PAL`, every block can be tapped.
-5. **Both languages, always.** Vietnamese is written first in `courses/` and `js/`; English goes in `i18n/en/`. Never edit `en/`, `vi/`, `index.html`, `sitemap.xml` or `courses/*/video.js`: `npm run build` makes them.
+5. **Both languages, always.** Vietnamese is written first in `courses/` and `js/`; English goes in `i18n/en/`. Never edit the `en/` and `vi/` folders at the top, `index.html`, `sitemap.xml` or `courses/*/video.js`: `npm run build` makes them.
 6. **Facts have a primary source**, noted in `docs/courses/<id>.md`.
 7. **Never loosen a check to make it pass.** Fix the lesson. If the check itself is wrong, say why in the commit.
 8. **Shared code stays shared.** A course never imports another course, and the engine only grows for things two courses need.

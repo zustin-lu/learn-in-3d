@@ -27,7 +27,7 @@ await part('khóa', async () => {
   if (CHAPTERS.length !== 8) say('khóa', 'cần 8 chương, đang có', CHAPTERS.length); if (CONCEPTS.length < 36 || CONCEPTS.length > 40) say('khóa', 'cần 36 tới 40 khái niệm, đang có', CONCEPTS.length);
   const { VIDEO } = await import('course/video.js'); if (!VIDEO) say('khóa', 'chưa có video tiếng', TREE || 'vi');
   for (const f of globSync('video/**/*.*', { cwd: home })) if (statSync(path.join(home, f)).size > 25 * 2 ** 20) say('khóa', 'file quá 25 MiB, Cloudflare không nhận:', f);
-  for (const f of ['og.jpg', ...CONCEPTS.map(c => c.id + '.webp')]) if (!existsSync(path.join(home, 'img', TREE || 'vi', f))) say('khóa', 'thiếu ảnh', f);
+  for (const f of ['og.jpg', ...CONCEPTS.map(c => c.id + '.webp')]) if (!existsSync(path.join(home, 'img', TREE || 'vi', f))) say('khóa', 'thiếu ảnh', f + `, chụp bằng: node tools/shots.mjs ${id} ${TREE || 'vi'}` + (f === 'og.jpg' ? '' : ` 8080 ${f.slice(0, -5)}`));
   const others = COURSES.map(c => c.id).filter(c => c !== id).join('|');
   for (const f of globSync('**/*.{js,css}', { cwd: home })) { const s = readFileSync(path.join(home, f), 'utf8');
     if (new RegExp(`(from|import\\()\\s*['"\`][^'"\`]*/(${others})/`).test(s)) say(f, 'gọi sang khóa khác');

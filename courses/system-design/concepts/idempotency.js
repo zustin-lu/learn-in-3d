@@ -57,7 +57,7 @@ export default {
     k.explain(ph, 'App của khách', 'mỗi lần bấm là một yêu cầu gửi lên máy chủ.', { y: 2.95 });
     k.explain(desk, 'Máy chủ', () => mode === 'no' ? 'nhận phiếu nào cũng trừ tiền phiếu đó.' : 'tra mã trong sổ trước, có rồi thì không trừ nữa.', { y: 2.15 });
     const bl = k.explain(board, 'Sổ mã', () => mode === 'no' ? 'chưa có, nên không nhận ra phiếu trùng.' : 'lưu mã phiếu kèm kết quả lần đầu.', { y: 2.6, x: -.25 });
-    const stats = () => { k.stat('tap', taps); k.stat('cut', taken * 50 + 'k', taken > 1 ? 'bad' : taken ? 'good' : ''); };
+    const stats = () => { k.stat('tap', taps); k.stat('cut', taken ? `${taken * 5}0k` : '0k', taken > 1 ? 'bad' : taken ? 'good' : ''); };
     const stack = () => { for (let i = 0; i < N; i++) if (i < N - taken) coins.set(i, ...home(i)); else coins.set(i, R[0], Y + .06 + (N - 1 - i) * .125, R[1]); };
     const reset = () => { taken = taps = 0; stack(); req.visible = res.visible = false; cut.show(false); scr.set('Trà đào\n50k'); page.set('Sổ mã\ntrống'); btn.scale.setScalar(1); stats(); };
     const charge = async () => { const i = N - 1 - taken, a = home(i), y = Y + .06 + taken * .125; await k.tween(620, t => coins.set(i, a[0] + (R[0] - a[0]) * t, a[1] + (y - a[1]) * t + Math.sin(t * Math.PI) * 1.1, a[2])); taken++; stats(); };

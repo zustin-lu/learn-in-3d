@@ -106,10 +106,10 @@
   "Bản sao lưu nằm im trong góc kho. Bấm “Trộm bê ổ đĩa”.": "The backup sits quietly in the store. Press “Thief takes disk”.",
   "Hộp nào cũng khóa, chìa mẹ để nhà khác. Trộm thử lại.": "Every box is locked and the master key is elsewhere. Try again.",
   "Hộp chỉ đậy nắp. Ai bê được là đọc được.": "Boxes just have lids. Whoever carries one off can read it.",
-  "trong kho": "in storage"
+  "trong kho": "in storage",
+  "32 byte": "32 bytes"
  },
  "same": [
-  "32 byte",
   "4 KB",
   "T8$hRc0^y",
   "An"

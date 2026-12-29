@@ -14,7 +14,7 @@ export default {
   ],
   when: ['Showing things others wrote: names, messages, file names', 'Letting customers write formatted text with links', 'Internal pages where staff view customer data'],
   cost: ['A nonce changes on every page load, so whole pages are hard to cache. Static pages use hashes', 'Inline code and third-party tracking tags need cleaning up', 'Customer HTML needs a sanitizing library, kept up to date'],
-  numbers: [['A nonce changes', 'on every page load'], ['A nonce should be', '≥ 128 bit'], ['HttpOnly only blocks', 'reading the cookie']],
+  numbers: [['A nonce changes', 'on every page load'], ['A nonce should be', '≥ 128 bits'], ['HttpOnly only blocks', 'reading the cookie']],
   say: 'XSS is when a browser runs someone else\'s text as code, with the viewer\'s rights. I let the framework encode by context on display, sanitize customer HTML with a library, and add a CSP with a nonce as a second layer. The cost is cleaning up inline code and harder HTML caching.',
   deep: [
     ['React already encodes, so where are the holes?', 'In the side doors: dangerouslySetInnerHTML, refs writing innerHTML, libraries that build DOM themselves. Check the scheme of customer links yourself and allow only http and https: React 19 finally blocks script ones, older versions don\'t. Data put into a script tag during server rendering needs its own encoding too.'],

@@ -1,6 +1,6 @@
 export default {
   real: 'Uniforms and key rings',
-  map: [['Maintenance and support vests', 'Vai (role)'], ['The key ring goes with the vest', 'Permissions given to roles'], ['With no vest, every door is shut', 'Deny by default'], ['Right building, right shift', 'ABAC: check attributes too']],
+  map: [['Maintenance and support vests', 'Role'], ['The key ring goes with the vest', 'Permissions given to roles'], ['With no vest, every door is shut', 'Deny by default'], ['Right building, right shift', 'ABAC: check attributes too']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'I used to hand each of you a fistful of keys, then forget to get them back when you left. Now the keys hang on a vest: the cleaning vest opens the broom cupboard, the library vest opens the books. No vest, nothing opens.',
   kid: ['Why not just give each child keys? Isn\'t that faster?',

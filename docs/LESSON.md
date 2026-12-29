@@ -11,7 +11,7 @@ The app teaches judgement: when to use something, what it costs, how it fails, w
 1. An engineer still has to decide it when AI writes the code.
 2. It can go wrong in a way you can **see** on a model.
 3. It has a real trade-off, so "it depends" can be answered with "on what".
-4. No other course teaches it. If one does, mention it in one line and move on.
+4. No other lesson in the app teaches it. If one does, mention it in one line and move on. A one-line mention somewhere else does not count as teaching it.
 
 Not here: syntax, framework how-to, product tours, definitions with no decision behind them.
 
@@ -45,7 +45,7 @@ Sizes are characters of Vietnamese; English may be a quarter longer. "Aim" is wh
 
 ### Course ✔
 
-8 chapters, 36 to 40 concepts, 12 interview problems, one film per language. One story, one business, growing about tenfold every chapter or two. Each chapter opens with something breaking because of that growth. Chapters hold 3 to 6 steps; from chapter 2 on, the last step is a night shift.
+8 chapters, 36 to 40 concepts, 12 interview problems, one film per language. One story, one business, growing about tenfold every chapter or two. Each chapter opens with something breaking because of that growth. Chapters hold 3 to 6 steps; from chapter 2 on, a night shift comes after them.
 
 ### Concept: `concepts/<id>.js`
 
@@ -59,7 +59,7 @@ Sizes are characters of Vietnamese; English may be a quarter longer. "Aim" is wh
 | `gaps` | 3 follow-up questions, answer, where to see it | 20 words | 32 words |
 | `when` | 3 signs that you need it | 45 | 100 |
 | `cost` | 3 prices you pay. Never "none" | 45 | 100 |
-| `numbers` | 2 to 4 numbers worth remembering, marked as estimates when they are | | |
+| `numbers` | 2 to 4 numbers still worth knowing in five years: a size, a limit, a rule of thumb. Marked as estimates when they are. Not one product's default setting | | |
 | `say` | What you would say in an interview, in the first person | 150 | 330 |
 | `deep` | 3 harder questions a senior is asked, with answers | 85 / 180 | 85 / 350 |
 | `quiz` | 3 situations, 3 options each, why | 75 / 35 / 120 | 140 / 60 / 235 |
@@ -70,11 +70,13 @@ Sizes are characters of Vietnamese; English may be a quarter longer. "Aim" is wh
 
 It returns `{ fit, stats, controls, hello, on, tick? }` ✔ and must pass this: **with the sound off and the text hidden, you can still see what the thing does.**
 
+- The model is the comparison from `real`. If the text says tasting tables, there are tables on the stage.
 - Every control visibly changes something. One control lets the learner break it.
 - Two to four live numbers (`stats`), which move because of the learner.
 - Every block can be tapped and explains itself with `k.explain` in at most 90 characters ✔.
 - `hello` is one sentence that says what to press first.
 - `k.note` tells what just happened and why, not what the learner should feel.
+- The camera looks from the front: x goes right, z comes toward you. Spread things along x, because a row behind another row is hidden.
 - Move things with `k.run`, `k.send`, `k.stream`, `k.move`; pressing a button twice quickly must not break it.
 
 ### Journey step: `journey/`
@@ -126,7 +128,7 @@ The Vietnamese is the source. It sounds like a friend explaining over a drink: `
 - Check every claim against a primary source: the RFC, the standard, the vendor's documentation, the original paper. A blog post only leads you to the source.
 - Do the arithmetic again. Numbers in the text, on the model and in the lab must agree.
 - Say "about" for estimates. Where experts disagree, say so and say on what it depends.
-- Write the source of each number and of anything with a date (versions, limits, prices, law) in `docs/courses/<id>.md`, with the day you checked it.
+- Write the source of each number and of anything with a date (versions, limits, prices, law) in `docs/courses/<id>.md`: a heading per concept with the day you checked it, then a table `Claim | Source`, then what is your own judgement. The first three courses were published before this rule and have no such file: start it when you touch one of their lessons.
 
 ## 7. How it looks
 
@@ -155,6 +157,7 @@ All of it, in both languages, in one pass with no change after it:
 - Text painted on a 3D sign stayed in Vietnamese. Look at the English pictures, not only the word list.
 - Two concepts became the same word in English.
 - A label covered the block it named, and a floating button covered a control on the phone.
+- Everything `npm test` can see was right, and the lesson was still off: three shops hid behind each other, a label ran off the phone, the text spoke of tables and the model showed shops. Look at the pictures.
 - Correct but different designs scored badly in the interview.
 - Deep answers grew course after course until nobody would read them. Stay near the aim, not near the maximum.
 - The film voice was slowed down to give time to think. Speak at normal speed and leave silence instead.

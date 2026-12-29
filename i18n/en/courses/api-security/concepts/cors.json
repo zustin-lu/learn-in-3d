@@ -17,7 +17,7 @@
   "“Cho đọc thì giữ thư làm gì ạ?” Chú vẫn đi giùm, nhưng thư về thì người lạ không được xem.": "“Then why hold the letter?” He still goes, but a stranger doesn't get to see the reply.",
   "Vậy người lạ nhờ thì phiếu vẫn tới tay cô ạ?": "So if a stranger asks, does the slip still reach her?",
   "Phiếu thường thì vẫn tới, cô làm xong rồi chú mới giữ câu trả lời. Nên giữ thư thôi chưa chặn được việc xấu.": "An ordinary slip does. She does the job, then he holds the answer. So holding it doesn't stop harm.",
-  "Bấm “Hai trang cùng hỏi”, nhìn ô “Phiếu tới máy chủ”.": "Press “Both pages ask” and watch “Slips reaching server”.",
+  "Bấm “Hai trang cùng hỏi”, nhìn ô “Phiếu tới máy chủ”.": "Press “Both pages ask” and watch “Reached server”.",
   "Phiếu nào thì chú phải đi hỏi trước?": "Which slips must he ask about first?",
   "Phiếu khác thường, như đòi xóa đồ. Cô chưa gật thì phiếu đó nằm lại ở nhà, không đi đâu hết.": "Unusual ones, like asking to delete things. Until she nods, the slip stays home and goes nowhere.",
   "Bấm “Phiếu xóa”.": "Press “Delete slip”.",
@@ -112,7 +112,7 @@
   "Trang quen\n(chưa ghi ai)": "Known pages\n(none yet)",
   "Trang quen\nTủ Nhỏ": "Known pages\nLockers",
   "Trang quen\nai cũng được": "Known pages\nanyone",
-  "Phiếu tới máy chủ": "Slips reaching server",
+  "Phiếu tới máy chủ": "Reached server",
   "Tủ Nhỏ đọc": "Lockers can read",
   "Trang lạ đọc": "Stranger can read",
   "Chưa ghi ai": "None listed",
@@ -124,10 +124,10 @@
   "Quầy chưa ghi tên trang nào.": "The desk hasn't listed any page yet.",
   "Quầy ghi đúng một trang quen. Hỏi lại xem.": "The desk lists exactly one known page. Ask again.",
   "Lỗi hay gặp: bị chặn nên mở hết cho xong. Hỏi lại xem.": "A common mistake: blocked, so open everything. Ask again.",
-  "Ghi trang quen": "Set known pages"
+  "Ghi trang quen": "Set known pages",
+  "Header Origin": "Origin header"
  },
  "same": [
-  "Header Origin",
   "Preflight (OPTIONS)"
  ]
 }

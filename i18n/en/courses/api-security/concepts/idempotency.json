@@ -88,7 +88,7 @@
   "Ngăn 2 của An": "An's locker 2",
   "Có ngăn 4": "Got locker 4",
   "Có ngăn 2": "Got locker 2",
-  "An cần một ngăn, mà ba ngăn bị khóa và mất 60k.": "An needed one locker, but three got locked and 60k is gone.",
+  "An cần một ngăn, mà ba ngăn bị khóa và mất 60k.": "An needed one locker, but three got locked and $60 is gone.",
   "Ba lần gửi, một ngăn, một lần trừ tiền.": "Three sends, one locker, one charge.",
   "Sóng tốt, An thuê một ngăn.": "Good signal, An rents one locker.",
   "Lần này An muốn thêm thật, app in phiếu mới có mã B2.": "This time An really wants another, so the app prints a new slip coded B2.",
@@ -106,10 +106,10 @@
   "Thuê thêm ngăn": "Rent another",
   "An đang trong thang máy, sóng chập chờn. Bấm “Thuê ngăn” xem.": "An is in a lift with patchy signal. Press “Rent locker”.",
   "Phiếu in sẵn mã, gửi lại vẫn mã đó. Thuê lại xem.": "The slip has a printed code, and resends keep it. Rent again.",
-  "Phiếu không có mã. Thuê thử xem mấy ngăn bị khóa.": "The slip has no code. Try renting and count the locked lockers."
+  "Phiếu không có mã. Thuê thử xem mấy ngăn bị khóa.": "The slip has no code. Try renting and count the locked lockers.",
+  "Header Idempotency-Key": "Idempotency-Key header"
  },
  "same": [
-  "Header Idempotency-Key",
   "POST, PATCH",
   "An"
  ]

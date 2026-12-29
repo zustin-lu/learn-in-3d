@@ -67,7 +67,7 @@ export default {
     k.explain(desk, 'Counter (server)', () => mode === 'app' ? 'charges whatever price the slip says.' : 'reads only the action and locker number, and looks up the price itself.', { y: .28, z: .5 });
     k.explain(wall, 'Lockers', 'what the customer really wants. Locker 12 opens only when the counter says so.', { y: 3 });
     k.explain(an, 'An', 'a customer. An holds the phone, so An can change anything in it.', { y: 1.2 });
-    const stats = (p, bad) => { k.stat('p', p, bad ? 'bad' : ''); k.stat('real', '$20'); k.stat('got', paid ? paid * 2 + 'k' : '$0', paid === N ? 'good' : paid ? 'bad' : ''); };
+    const stats = (p, bad) => { k.stat('p', p, bad ? 'bad' : ''); k.stat('real', '$20'); k.stat('got', paid ? `$${paid * 2}` : '$0', paid === N ? 'good' : paid ? 'bad' : ''); };
     const price = (v, bad) => face.set('1 day\n' + v, bad ? C.red : '#fff6df', bad ? '#ffffff' : C.navy);
     const rest = () => { pen.position.set(1.62, .62, .3); pen.rotation.set(0, 0, -.12); };
     const reset = () => { paid = 0; rows[3].set(ROW[3], TINT[3]); price('$20'); rest(); k.state(board, null); board.position.set(...HOME[mode]); none.visible = mode === 'app'; for (let i = 0; i < N; i++) coins.hide(i); door.rotation.y = 0; slip.visible = rep.visible = false; stats('$20'); };
@@ -82,7 +82,7 @@ export default {
       if (mode === 'app') k.note(cheat ? 'The counter reads the price on the slip and just believes it.' : 'The counter reads the slip, sees $20 and charges $20.', cheat ? 'bad' : '');
       else { k.note('The counter ignores the customer\'s price and checks its list: $20.', 'good'); k.state(board, 'good'); k.puff([QX, Y + 2.7, -.8], { color: C.mint, n: 12 }); await k.wait(800); }
       await k.wait(300); await pay(n); stats(v, cheat); slip.visible = false;
-      k.move(door, { ry: -1.9 }, 600); k.stage.shadowFrames = 2; rep.set('201 Rented\ncharged ' + n * 2 + 'k', C.mint, '#ffffff'); await fly(rep, back, 1200); k.state(board, null);
+      k.move(door, { ry: -1.9 }, 600); k.stage.shadowFrames = 2; rep.set(`201 Rented\ncharged $${n * 2}`, C.mint, '#ffffff'); await fly(rep, back, 1200); k.state(board, null);
       if (n < N) k.note('The locker opens, but the company got only $2 instead of $20.', 'bad'); else k.note(cheat ? 'Whatever An writes, the company still charges exactly $20.' : 'One slip out, one reply back. Locker 12 opens.', 'good');
     });
     const setMode = m => { const from = HOME[mode]; mode = m; k.run(async () => { reset(); board.position.set(...from); await k.hop(board, { x: HOME[m][0], y: HOME[m][1], z: HOME[m][2] }, 1, 800); }); };

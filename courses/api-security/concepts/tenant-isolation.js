@@ -104,7 +104,7 @@ export default {
     const setMode = m => {
       const from = bays.map(b => b.position.x); mode = m; const cut = m !== 'mix';
       bays.forEach(g => { g.gate.visible = g.tag.visible = cut; g.glass.visible = m === 'rls'; g.wall.visible = m === 'room' || m === 'house'; g.roof.visible = m === 'house'; });
-      kl.text({ mix: 'Kho chung', rls: 'Kho chung, có vách', room: 'Ba phòng riêng', house: 'Ba nhà riêng' }[m]); k.stat('own', RUN[m][0] + ' kho', RUN[m][0] > 1 ? 'warn' : ''); k.stat('mig', RUN[m][1] + ' lần', RUN[m][1] > 1 ? 'warn' : '');
+      kl.text({ mix: 'Kho chung', rls: 'Kho chung, có vách', room: 'Ba phòng riêng', house: 'Ba nhà riêng' }[m]); k.stat('own', `${RUN[m][0]} kho`, RUN[m][0] > 1 ? 'warn' : ''); k.stat('mig', RUN[m][1] + ' lần', RUN[m][1] > 1 ? 'warn' : '');
       return k.run(async () => { const at = box.at.map(p => [...p]); reset(); const to = bays.map(b => b.position.x), fin = box.at.map(p => [...p]); if (!at[0][3]) return; await k.tween(800, t => { bays.forEach((g, b) => { g.position.x = from[b] + (to[b] - from[b]) * t; }); for (let i = 0; i < N; i++) { const a = at[i], f = fin[i]; box.set(i, a[0] + (f[0] - a[0]) * t, a[1] + (f[1] - a[1]) * t + Math.sin(t * Math.PI) * .25, a[2] + (f[2] - a[2]) * t); } }); });
     };
     k.tap(cart, fetch); setMode('mix');
