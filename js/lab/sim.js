@@ -33,7 +33,7 @@ export function simulate(c) {
   if (c.cache) { L.cache = nodes ? cr : 0; if (k.cache) dead.cache = true; }
   const cost = c.index ? 1 : 25, rq = read * okS * (1 - hit) * cost / c.shards, wq = write * okS * (c.index ? 2.3 : 2) / c.shards;
   const reps = c.replicas - (k.db && c.replicas ? 1 : 0), noPrimary = k.db && !c.replicas;
-  const primary = noPrimary ? 0 : (wq + (reps ? 0 : rq)) / CAP.db, replica = reps ? (rq / reps + wq / 2) / CAP.db : 0;
+  const primary = noPrimary && c.shards < 2 ? 0 : (wq + (reps ? 0 : rq)) / CAP.db, replica = reps ? (rq / reps + wq / 2) / CAP.db : 0;
   L.db = primary; if (c.replicas) L.replica = replica;
   if (k.db) dead.db = true;
 
@@ -65,14 +65,14 @@ function neck(c, k, r, x) {
   if (x.noPrimary) return N('db', 'Database chết', c.shards > 1 ? `Một shard chết, mất 1/${c.shards} dữ liệu.` : r.hit ? 'Mọi thứ không có trong cache và mọi lệnh ghi đều hỏng.' : 'Dữ liệu chỉ có một bản, giờ không ai đọc ghi được.', 'Nếu đã có một bản chép giống hệt thì sao?', 'Thêm bản sao. Bản chính chết thì bản sao được nâng lên thay.', 'failover');
   const cand = [['server', L.server], ['db', L.db], ['replica', L.replica || 0], ['cache', L.cache || 0], ['storage', L.storage || 0]].sort((a, b) => b[1] - a[1]);
   const [at, v] = cand[0];
-  if (r.shed > .01) return N('limiter', 'Đang chặn bớt khách', `Server được giữ ở mức 85%, phần vượt bị từ chối (load shedding): ${Math.round(r.shed * 100)}% yêu cầu.`, 'Chặn chỉ là cầm máu. Muốn phục vụ hết thì phải tăng gì?', 'Thêm server, hoặc cắt bớt việc của server: CDN, kho file, hàng đợi.', 'horizontal-scaling');
+  if (r.shed > .01) return N('limiter', 'Đang chặn bớt khách', `Server được giữ ở mức 85%, phần vượt bị từ chối (load shedding): ${Math.round(r.shed * 100)}% yêu cầu.`, 'Chặn chỉ là cầm máu. Muốn phục vụ hết thì phải tăng gì?', c.servers > 1 && !c.lb ? 'Bật load balancer trước, vì các máy còn lại đang ngồi chơi.' : 'Thêm server, hoặc cắt bớt việc của server: CDN, kho file, hàng đợi.', c.servers > 1 && !c.lb ? 'load-balancer' : 'horizontal-scaling');
   if (v >= .8) {
     const p = v > 1 ? `Nhận việc gấp ${(v >= 10 ? Math.round(v) : +v.toFixed(1)).toLocaleString('vi')} lần sức chịu` : `Đã dùng ${Math.round(v * 100)}% sức`;
     if (at === 'server') {
       if (c.servers > 1 && !c.lb) return N(at, 'Nghẽn ở một server', `Có ${c.servers} máy nhưng khách dồn hết vào một máy.`, 'Ai chia khách cho các máy còn lại?', 'Bật load balancer.', 'load-balancer');
       if (!c.storage && !c.cdn) return N(at, 'Nghẽn ở server', `${p}, một phần lớn chỉ để gửi ảnh.`, 'Việc gửi ảnh có cần tới server không?', 'Đưa ảnh sang kho file và CDN, server chỉ lo phần tính toán.', 'cdn');
       if (!c.workers) return N(at, 'Nghẽn ở server', `${p}, mỗi đơn hàng còn tự gửi email, làm hóa đơn.`, 'Việc nào khách không cần ngồi chờ?', 'Thêm hàng đợi và worker, đẩy việc nặng ra hậu trường.', 'message-queue');
-      return N(at, 'Nghẽn ở server', `${p}.`, 'Đổi máy to hơn hay thêm nhiều máy?', c.lb ? 'Thêm server. Đã có load balancer nên thêm bao nhiêu cũng được chia việc.' : 'Máy to hơn là cách nhanh nhất, nhưng có trần. Thêm máy thì cần load balancer.', c.lb ? 'horizontal-scaling' : 'vertical-scaling');
+      return N(at, 'Nghẽn ở server', `${p}.`, 'Đổi máy to hơn hay thêm nhiều máy?', c.lb ? 'Thêm server. Đã có load balancer nên thêm bao nhiêu cũng được chia việc.' : c.big ? 'Máy đã to hết cỡ. Bật load balancer rồi thêm máy.' : 'Máy to hơn là cách nhanh nhất, nhưng có trần. Thêm máy thì cần load balancer.', c.lb || c.big ? 'horizontal-scaling' : 'vertical-scaling');
     }
     if (at === 'cache') return N(at, 'Nghẽn ở cache', `${p}.`, 'Một máy Redis chịu ~100 nghìn lệnh mỗi giây, bạn đang cần bao nhiêu?', 'Thêm node cache, chia khóa cho các node.', 'caching');
     if (at === 'storage') return c.cdn ? N(at, 'Nghẽn ở kho file', `${p}, dù CDN đã đỡ 95%.`, 'Phần CDN chưa có thì ai đỡ thay kho?', 'Tăng tỉ lệ trúng ở CDN: giữ file lâu hơn, thêm một lớp cache trước kho.', 'cdn')

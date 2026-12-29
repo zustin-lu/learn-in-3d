@@ -2,7 +2,18 @@ const IPS = ['203.0.113.12', '203.0.113.47', '203.0.113.7', '203.0.113.88', '203
 export default {
   real: 'Danh bạ',
   map: [['Tên quán dễ nhớ', 'Tên miền (tiemtramay.vn)'], ['Số nhà', 'Địa chỉ IP'], ['Quầy danh bạ', 'DNS server'], ['Tờ giấy ghi số nhà', 'Cache DNS, hạn dùng là TTL']],
-  when: ['Mọi web có tên miền', 'Muốn đổi server mà khách không cần biết', 'Chỉ khách tới vùng gần nhất (GeoDNS)'],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Bé nhớ “nhà bà ngoại” chứ đâu nhớ số nhà. Máy tính thì chỉ tìm được theo số. Nên có một cuốn danh bạ: bé nói tên, danh bạ chỉ số.',
+  kid: ['Bà dọn nhà thì mình có phải nhớ lại từ đầu không ạ?',
+    ['Không. Mình vẫn gọi tên cũ, chỉ cần sửa số mới trong cuốn danh bạ.', '“Vậy chỉ phải sửa một chỗ thôi!”'],
+    ['Không. Chỉ cần cập nhật A record rồi chờ resolver hết TTL là xong.', '“Tê tê eo là ai ạ?” Đúng ý, nhưng nghe toàn tên. Thử thay bằng danh bạ và số nhà.'],
+    ['Có. Dọn nhà thì phải đổi luôn cả tên, rồi đi báo lại cho từng người.', '“Thế danh bạ để làm gì ạ?” Cái tên không đổi, chỉ con số phía sau đổi.']],
+  gaps: [
+    ['Lần nào đi cũng phải hỏi danh bạ ạ?', 'Không. Hỏi một lần rồi ghi ra giấy, dùng lại tới khi tờ giấy hết hạn.', 'Chọn “Có DNS”, bấm “Vào web” hai lần.'],
+    ['Bà dọn nhà mà tờ giấy vẫn ghi số cũ thì sao?', 'Thì đi nhầm tới nhà cũ một lúc, cho tới khi tờ giấy hết hạn và phải hỏi lại.', 'Bấm “Quán dọn nhà” rồi “Vào web”.'],
+    ['Mất cuốn danh bạ thì sao ạ?', 'Không ai tìm ra đường, dù nhà vẫn còn đó. Nên danh bạ được chép ra để ở rất nhiều nơi.'],
+  ],
+  when: ['Mọi web có tên miền', 'Muốn đổi server mà khách không cần biết', 'Dẫn khách tới vùng gần nhất (GeoDNS)'],
   cost: ['Lần đầu tốn thêm ~20–100 ms để hỏi', 'Đổi IP thì phải chờ hết TTL mới lan hết', 'DNS chết thì server còn sống cũng như mất'],
   numbers: [['Hỏi lần đầu', '~20–100 ms'], ['Đã có trong cache', '~0 ms'], ['TTL hay đặt', '1 phút–1 ngày']],
   say: 'Tên miền trỏ vào IP của load balancer chứ không trỏ thẳng server. Một ngày trước khi chuyển hạ tầng, tôi hạ TTL xuống 60 giây để phần lớn khách sang máy mới trong vài phút.',

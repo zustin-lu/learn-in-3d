@@ -1,6 +1,17 @@
 export default {
   real: 'Buồng lái máy bay',
   map: [['Cơ trưởng', 'Primary'], ['Cơ phó ngồi sẵn', 'Standby'], ['Hỏi thăm nhau mỗi giây', 'Heartbeat, health check'], ['Bản lưu sổ bay dưới đất', 'Backup']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Máy bay có hai người lái. Người chính ngất thì người phụ lái tiếp. Còn cuốn sổ bay thì chép thêm một bản cất dưới đất, lỡ ai xé nhầm thì còn bản đó.',
+  kid: ['Có người lái phụ rồi thì cần gì bản chép dưới đất ạ?',
+    ['Vì người phụ chép theo y hệt. Sổ bị xóa nhầm thì bên đó cũng mất theo.', '“Bắt chước cả lúc làm sai luôn!”'],
+    ['Vì replication chép cả lệnh DELETE, nên vẫn cần backup để khôi phục.', '“Bách-ấp là gì ạ?” Đúng, nhưng Na chưa thấy nguy ở đâu. Kể chuyện xóa nhầm cuốn sổ đi.'],
+    ['Không cần nữa. Có người phụ ngồi sẵn là an toàn trong mọi trường hợp.', '“Lỡ xóa nhầm cả hai cuốn thì sao ạ?” Đúng rồi, lúc đó người phụ không cứu được.']],
+  gaps: [
+    ['Sao biết cơ trưởng ngất thật hay chỉ hắt hơi?', 'Hỏi vài lần liền không đáp mới tính là ngất. Vội quá thì có lúc hai người giành lái.', 'Chọn “Có cơ phó”, bấm “Cơ trưởng ngất”.'],
+    ['Chép sổ mỗi đêm mà trưa mai mất sổ thì sao?', 'Mất phần từ đêm qua tới trưa. Chép càng dày thì mất càng ít.', 'Kéo “Chép mỗi”, bấm “Xóa nhầm sổ”.'],
+    ['Làm sao biết bản chép dùng được?', 'Phải lấy ra đọc thử. Chưa thử lần nào thì coi như chưa có.'],
+  ],
   when: ['Database chính, load balancer: chết là dừng hết', 'Cam kết chạy 99,9% trở lên', 'Dữ liệu không được phép mất'],
   cost: ['Trả tiền cho máy ngồi chờ', 'Chép trễ thì mất vài giây dữ liệu cuối', 'Hai máy cùng tưởng mình là chính (split-brain)'],
   numbers: [['Chuyển máy tự động', '~30–120 giây'], ['99,9% mỗi năm được chết', '~8,8 giờ'], ['99,99%', '~53 phút']],
@@ -46,7 +57,7 @@ export default {
       k.note('Cơ phó hỏi thăm ba lần không thấy trả lời…');
       for (let i = 0; i < 3; i++) { k.puff([1.6, plane.position.y + 1.9, -.4], { n: 3, color: C.red, up: 1.2 }); await k.wait(750); }
       const lost = n - copy; st = 'fly2'; k.state(co, 'good'); n = copy; tgt = PY; pitch = 0; dup.cls('good'); show(); main.text('Sổ chính: hỏng'); k.stat('rpo', `${lost} dòng`, lost ? 'warn' : 'good');
-      k.note(lost ? `Cơ phó lên thay sau vài giây. Mất ${lost} dòng chưa kịp chép.` : 'Cơ phó lên thay, không mất dòng nào.', 'good');
+      k.note(lost ? `Cơ phó lên thay, ngoài đời mất khoảng 30–120 giây. Mất ${lost} dòng chưa kịp chép.` : 'Cơ phó lên thay, không mất dòng nào.', 'good');
     });
     const wipe = () => k.run(async () => {
       reset(); await k.wait(300); k.note('Ai đó xóa nhầm cả sổ…'); st = 'wipe'; n = 0; show(); main.cls('hot'); k.stat('rpo', 'mất hết', 'bad'); await k.wait(1000);

@@ -1,6 +1,17 @@
 export default {
   real: 'Cổng công viên',
   map: [['Ống thẻ ở cổng', 'Token bucket'], ['Máy rót thẻ đều đều', 'Refill rate (lượt/giây)'], ['Ống chứa được mấy thẻ', 'Burst: số lượt dồn cho phép'], ['Hết thẻ, mời quay lại sau', 'HTTP 429 + Retry-After']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Vào chơi phải có thẻ. Cái ống cứ mỗi giây rót ra vài thẻ, ai lấy hết thì đứng chờ thẻ mới. Nhờ vậy một bạn không chiếm hết cầu trượt.',
+  kid: ['Bé ngoan mà sao cũng bị đếm thẻ ạ?',
+    ['Vì cổng không biết ai ngoan. Đếm đều thì không ai chiếm hết chỗ của ai.', '“Công bằng! Ai cũng được chơi.”'],
+    ['Vì mỗi client có một quota token riêng, vượt là bị từ chối request ngay.', '“Cô-ta là cô nào ạ?” Đúng, nhưng Na chưa hiểu vì sao phải đếm. Nói về cầu trượt đi.'],
+    ['Vì bé ngoan thì càng phải chờ lâu hơn, để nhường chỗ cho mấy bạn hư.', '“Sao kỳ vậy ạ?” Không phải nhường. Ai cũng được đếm như nhau.']],
+  gaps: [
+    ['Hết thẻ thì bị đuổi luôn ạ?', 'Không. Cổng chỉ bảo chờ mấy giây rồi quay lại.', 'Chọn “Có thẻ”, bấm “Dồn 20 lượt”.'],
+    ['Sao ống chứa được nhiều thẻ một lúc?', 'Để ai lâu lâu mới tới thì được đi liền vài lượt, khỏi chờ từng thẻ.', 'Kéo “Cỡ ống” rồi bấm “Dồn 20 lượt”.'],
+    ['Có mười cái cổng, mỗi cổng đếm riêng thì sao?', 'Một người đi vòng mười cổng là được gấp mười. Phải đếm chung một sổ.'],
+  ],
   when: ['API công khai, chặn spam và bot', 'Đăng nhập, gửi OTP: chống dò mật khẩu', 'Chia công bằng, không để một khách chiếm hết'],
   cost: ['Đặt thấp quá thì chặn nhầm khách thật', 'Nhiều máy phải đếm chung, thường ở Redis', 'Redis chậm hoặc chết thì phải chọn cho qua hay chặn'],
   numbers: [['Mã trả về khi quá lượt', '429'], ['Ví dụ hạn mức một user', '~10 lượt/giây'], ['Thêm trễ khi đếm ở Redis', '~1 ms']],
@@ -11,7 +22,7 @@ export default {
     ['20 máy chủ thì đếm sao cho đúng?', 'Đếm ở Redis bằng Lua script để đọc và trừ là một bước. Cần nhanh hơn thì chia hạn mức cho từng máy và chấp nhận lệch chút.'],
   ],
   quiz: [
-    { q: 'Xô 10 thẻ, rót 2 thẻ/giây, đang đầy. 15 lượt tới cùng lúc thì sao?', a: ['Cho qua 2, chặn 13', 'Cho qua 10, chặn 5', 'Cho qua cả 15 lượt'], ok: 1, why: 'Đang có 10 thẻ nên 10 lượt qua ngay. 5 lượt còn lại nhận 429 vì chưa kịp rót thêm.' },
+    { q: 'Khách được dồn tối đa 10 lượt, mỗi giây hồi 2, đang đủ 10. Gọi 15 lượt cùng lúc thì sao?', a: ['Cho qua 2, chặn 13', 'Cho qua 10, chặn 5', 'Cho qua cả 15 lượt'], ok: 1, why: 'Đang đủ 10 nên 10 lượt qua ngay. 5 lượt còn lại nhận 429 vì chưa kịp hồi thêm.' },
     { q: 'Mười máy chủ, mỗi máy tự đếm trong RAM với hạn 100 lượt/phút. Vấn đề?', a: ['Một khách có thể gọi tới 1.000 lượt', 'Khách nào cũng chỉ được 10 lượt', 'Các máy sẽ báo lỗi trùng bộ đếm'], ok: 0, why: 'Load balancer rải lượt ra 10 máy, mỗi máy cho 100. Cần bộ đếm chung.' },
     { q: 'API gửi OTP nên giới hạn theo gì?', a: ['Chỉ tổng lượt của toàn hệ thống', 'Chỉ theo giờ trong ngày', 'Theo số điện thoại và theo IP'], ok: 2, why: 'Theo số để không ai bị dội tin, theo IP để một máy không quét nhiều số.' },
   ],
@@ -57,10 +68,10 @@ export default {
       ],
       hello: 'Bấm “Dồn 20 lượt” khi chưa có giới hạn.',
       on(id, v) {
-        if (id === 'mode') setMode(v);
+        if (id === 'mode') { setMode(v); k.note(v === 'on' ? 'Giờ mỗi lượt tốn một thẻ. Dồn 20 lượt lần nữa xem.' : 'Không ai cản nữa. Dồn 20 lượt thử xem.'); }
         if (id === 'burst') { burst = Math.min(20, burst + 20); next = 0; k.note(mode === 'off' ? '20 lượt ùa vào cùng lúc, không ai cản.' : '20 lượt ùa tới. Có thẻ thì vào, hết thẻ thì quay về.'); }
         if (id === 'rate') { rate = v; k.note(`Trung bình lâu dài: tối đa ${v} lượt mỗi giây.`); }
-        if (id === 'size') { size = v; layout(); k.note(`Lúc vắng dành được ${v} thẻ, nên cho dồn tối đa ${v} lượt.`); }
+        if (id === 'size') { size = v; layout(); k.note(`Lúc vắng để dành được ${v} thẻ, nên cho dồn tối đa ${v} lượt.`); }
       },
       tick(dt, t) {
         if (mode === 'on') { tok = Math.min(size, tok + dt * rate); drawTok(); }

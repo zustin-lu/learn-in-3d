@@ -1,6 +1,17 @@
 export default {
   real: 'Sổ sách',
   map: [['Trí nhớ của nhân viên', 'RAM của server'], ['Sổ sách trong tủ', 'Database trên ổ đĩa'], ['Mất điện, quên sạch', 'Server khởi động lại'], ['Mở tủ đọc lại đơn', 'Query dữ liệu']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Cô bán hàng nhớ đơn trong đầu, ngủ một giấc là quên. Nên cô ghi hết vào cuốn sổ cất trong tủ. Cúp điện hay đổi người, mở sổ ra vẫn còn.',
+  kid: ['Cô nhớ giỏi thì cần gì ghi sổ ạ?',
+    ['Nhớ giỏi mấy, ngủ dậy cũng quên. Ghi ra sổ thì sáng mai vẫn còn.', '“Giống Na ghi bài tập về nhà!”'],
+    ['Vì RAM là bộ nhớ tạm, phải persist xuống đĩa mới có durability.', '“Bơ-xít là gì ạ?” Đúng, nhưng Na chỉ nghe được tên. Kể chuyện ngủ dậy là quên sẽ dễ hơn.'],
+    ['Vì ghi vào sổ thì nhanh hơn nhiều so với việc nhớ ở trong đầu.', '“Viết sao nhanh hơn nhớ được ạ?” Ngược lại: ghi sổ chậm hơn, bù lại giữ được lâu.']],
+  gaps: [
+    ['Đang ghi dở mà cúp điện thì sao?', 'Dòng dở dang bị bỏ, những dòng ghi xong vẫn còn nguyên.', 'Chọn “Có ghi tủ”, bấm “Nhận 3 đơn” rồi “Cúp điện”.'],
+    ['Sao không ghi sổ hết mọi thứ?', 'Mở tủ ra ghi lâu hơn nhớ trong đầu. Thứ nào mất cũng không sao thì khỏi ghi.'],
+    ['Cháy luôn cái tủ thì sao ạ?', 'Mất hết. Nên phải có một bản chép để ở chỗ khác.'],
+  ],
   when: ['Dữ liệu phải còn sau khi tắt máy', 'Nhiều server cần thấy chung một dữ liệu', 'Cần tìm, lọc, cộng theo điều kiện'],
   cost: ['Đọc ổ SSD chậm hơn RAM khoảng một nghìn lần', 'Thường là chỗ nghẽn đầu tiên khi đông khách', 'Phải lo sao lưu và nâng cấp cấu trúc bảng'],
   numbers: [['Đọc từ RAM', '~0,1 µs'], ['Đọc từ ổ SSD', '~100 µs'], ['Một query đơn giản', '~1–5 ms']],

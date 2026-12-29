@@ -4,6 +4,17 @@ const vnd = n => n.toLocaleString('vi') + ' tr';
 export default {
   real: 'Đặt tour du lịch',
   map: [['Quầy vé, khách sạn, xe', 'Ba dịch vụ, ba database'], ['Người dẫn tour', 'Orchestrator'], ['Đặt chỗ xong từng nơi', 'Local transaction'], ['Quay lại từng nơi xin hủy', 'Compensating action']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Đi chơi phải đặt vé, đặt phòng, thuê xe ở ba chỗ khác nhau. Hết xe thì mình quay lại hủy phòng, rồi hủy vé. Không ai mất tiền oan.',
+  kid: ['Sao không đặt cả ba chỗ trong một lần luôn ạ?',
+    ['Vì ba chỗ, ba cuốn sổ, không ai ghi giùm cả ba trong một lần được.', '“Mỗi chỗ một cô, không cô nào giữ hết sổ!”'],
+    ['Vì mỗi service có database riêng, không chung một transaction được.', '“Xơ-vít là dịch vụ gì ạ?” Đúng, nhưng Na chưa hình dung ra. Nói về ba quầy, ba cuốn sổ đi.'],
+    ['Vì đặt cùng một lúc thì bị tính giá gấp ba, đặt lần lượt thì rẻ hơn.', '“Sao lại mắc hơn ạ?” Không phải chuyện giá. Ba nơi giữ ba cuốn sổ riêng.']],
+  gaps: [
+    ['Hết xe mà quên hủy thì sao ạ?', 'Vé và phòng vẫn bị giữ, tiền vẫn mất mà không đi được.', 'Chọn “Không hoàn tác”, bấm “Đặt tour”.'],
+    ['Hủy lại theo thứ tự nào ạ?', 'Ngược lại: làm sau thì gỡ trước, như cởi giày rồi mới cởi vớ.', 'Chọn “Có saga”, đổi “Hỏng ở”, bấm “Đặt tour”.'],
+    ['Đang hủy mà cũng hỏng thì sao?', 'Thử hủy lại tới khi được. Vì vậy hủy hai lần cũng phải như một.'],
+  ],
   when: ['Một việc đi qua nhiều dịch vụ, nhiều database', 'Bước nào cũng có cách làm ngược lại', 'Chấp nhận dở dang trong vài giây'],
   cost: ['Phải viết thêm bước hoàn tác cho từng bước', 'Có lúc người khác thấy trạng thái dở dang', 'Có việc không hủy được, như email đã gửi'],
   numbers: [['Số bước hoàn tác', '= bước đã xong'], ['Mỗi bước cần', 'idempotent']],

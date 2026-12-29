@@ -1,6 +1,17 @@
 export default {
   real: 'Hai cây ATM nối nhau',
   map: [['Hai cây ATM', 'Hai node giữ cùng dữ liệu'], ['Cáp bị đứt', 'Network partition (P)'], ['“Tạm ngưng phục vụ”', 'Chọn C: đúng, nhưng từ chối'], ['Vẫn nhả tiền', 'Chọn A: trả lời, có thể sai']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Hai máy rút tiền cùng giữ sổ của bé, nối nhau bằng một sợi dây. Dây đứt thì chúng không hỏi nhau được. Hoặc ngưng cho rút, hoặc cứ cho rút rồi lỡ rút lố.',
+  kid: ['Sao không làm cho vừa đúng vừa luôn trả lời ạ?',
+    ['Dây còn nối thì được cả hai. Dây đứt thì không hỏi nhau được, đành chọn một.', '“Hai bạn giận nhau thì không hỏi bài được!”'],
+    ['Vì theo CAP theorem, lúc partition chỉ giữ được consistency hoặc availability.', '“Cáp là sợi dây hả ạ?” Đúng định lý, nhưng Na chưa hiểu vì sao. Kể chuyện hai máy không hỏi nhau được.'],
+    ['Được chứ, chỉ cần mua hai cái máy thật đắt tiền là lúc nào cũng có đủ cả hai.', '“Máy đắt thì dây không đứt ạ?” Dây vẫn đứt. Đứt rồi thì máy xịn mấy cũng không hỏi nhau được.']],
+  gaps: [
+    ['Khi nào thì nên ngưng cho rút?', 'Khi sai là mất tiền, như số dư ngân hàng hay bán ghế rạp.', 'Chọn “Cáp đứt” và “CP: từ chối”, bấm “Rút 80 hai nơi”.'],
+    ['Khi nào cứ trả lời cũng được?', 'Khi sai một chút không sao, như đếm lượt thích. Lát nữa nối dây rồi cộng lại.', 'Chọn “Cáp đứt” và “AP: cứ trả”, bấm “Rút 80 hai nơi”.'],
+    ['Nối dây lại thì hai sổ khác nhau, làm sao ạ?', 'Phải có luật gộp: cộng dồn, lấy bản ghi sau cùng, hoặc nhờ người xem lại.'],
+  ],
   when: ['Giải thích vì sao chọn database này, không chọn kia', 'Tiền, tồn kho, đặt chỗ: nghiêng về CP', 'Like, feed, giỏ hàng: nghiêng về AP'],
   cost: ['CP: mạng đứt thì một phần khách bị từ chối', 'AP: phải có cách hòa giải khi dữ liệu lệch', 'Mạng ổn vẫn phải chọn giữa nhanh và đúng (PACELC)'],
   numbers: [['Mạng chắc chắn sẽ đứt', 'P bắt buộc'], ['Còn lại để chọn', 'C hoặc A']],
@@ -11,7 +22,7 @@ export default {
     ['Dữ liệu lệch ở AP được gộp lại sao?', 'Bản ghi mới nhất thắng (dễ mất dữ liệu), version vector để phát hiện đụng nhau, hoặc CRDT tự cộng gộp được.'],
   ],
   quiz: [
-    { q: 'Nút Like của một mạng xã hội khi hai vùng mất kết nối. Chọn gì?', a: ['AP: cứ nhận, cộng dồn sau', 'CP: chặn Like tới khi nối lại', 'CA: vừa đúng vừa luôn chạy'], ok: 0, why: 'Lượt thích lệch vài phút không hại ai. Chặn khách mới là điều tệ.' },
+    { q: 'Nút Like của một mạng xã hội khi hai vùng mất kết nối. Chọn gì?', a: ['AP: cứ nhận, cộng dồn sau', 'CP: chặn Like tới khi nối lại', 'CA: vừa đúng vừa luôn chạy'], ok: 0, why: 'Lượt thích lệch vài phút không hại ai. Chặn khách lại còn tệ hơn.' },
     { q: 'Hệ thống bán ghế rạp phim, hai node mất liên lạc. Rủi ro khi chọn AP?', a: ['Trang web tải chậm hơn', 'Một ghế bán cho hai người', 'Không ai đặt được ghế'], ok: 1, why: 'Hai bên đều tưởng ghế còn trống. Muốn chắc thì chọn CP, hoặc có quy trình đền bù.' },
     { q: 'Mạng đang chạy tốt. CAP nói gì về lúc này?', a: ['Phải bỏ bớt tính sẵn sàng', 'Phải bỏ bớt tính nhất quán', 'Có thể có cả C lẫn A'], ok: 2, why: 'CAP chỉ ép chọn khi có partition. Lúc bình thường, đánh đổi là giữa độ trễ và nhất quán.' },
   ],
@@ -46,7 +57,7 @@ export default {
       }
       k.note('Cáp đứt. Hai nơi cùng đòi rút 80 từ tài khoản 100…');
       await pay(0); k.send(half0, { color: C.red, speed: 5, size: .15 }).then(() => k.puff([-1.2, .6, -.95], { color: C.red, n: 8 })); await k.wait(900);
-      if (pol === 'cp') { atm[1].v = null; show(); k.shake(ppl[1], 500, .06); k.note('Sài Gòn không hỏi được Hà Nội nên từ chối. Khách bực, nhưng sổ sách đúng.', 'good'); }
+      if (pol === 'cp') { atm[1].v = null; show(); k.shake(ppl[1], 500, .06); k.note('Hà Nội giữ sổ chính nên vẫn trả. Sài Gòn không hỏi được Hà Nội nên từ chối: khách bực, nhưng sổ sách đúng.', 'good'); }
       else { await pay(1); k.note('Cả hai nơi đều nhả tiền. Khách vui, nhưng thật ra đã âm 60.', 'bad'); }
     });
     const half0 = k.path([p0, [-1.9, 2.7, -1.1], [-1.25, 1.6, -1], [-1.2, .5, -.95]]);

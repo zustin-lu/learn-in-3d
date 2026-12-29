@@ -7,6 +7,17 @@ const fmt = n => n >= 1e9 ? '1 tỉ' : n >= 1e6 ? n / 1e6 + ' triệu' : n.toLoc
 export default {
   real: 'Cuốn sách dày',
   map: [['Từng trang sách', 'Document'], ['Bảng từ cuối sách', 'Inverted index'], ['Từ → các số trang', 'Posting list'], ['Xếp trang hợp nhất lên đầu', 'Ranking (BM25)']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Cuốn sách nghìn trang, tìm chữ “trà” mà đọc từng trang thì lâu lắm. Nên cuối sách có bảng ghi “trà: trang 4, 19, 52”. Mở bảng ra là biết liền.',
+  kid: ['Viết cái bảng đó cũng lâu mà ạ?',
+    ['Lâu, nhưng chỉ phải viết một lần. Sau đó cả nghìn người tìm đều nhanh.', '“Mệt một lần, sướng nghìn lần!”'],
+    ['Đúng, indexing tốn công lúc ghi nhưng đổi lại query cực kỳ nhanh chóng.', '“In-đếch là gì ạ?” Đúng, mà chưa rõ lợi ở đâu. Nói viết một lần, nghìn người dùng đi.'],
+    ['Không lâu đâu, cái bảng tự hiện ra trên giấy, không ai phải viết gì cả.', '“Giấy phép thuật ạ?” Không. Phải có máy đọc hết sách một lần để viết bảng.']],
+  gaps: [
+    ['Sửa một trang thì bảng có đúng nữa không?', 'Phải sửa cả bảng. Trong lúc chưa sửa kịp thì tìm ra kết quả hơi cũ.', 'Bấm “Sửa một trang”.'],
+    ['Tìm “trà sữa” có hai chữ thì sao?', 'Tra từng chữ, rồi lấy những trang có cả hai.', 'Chọn “Có bảng tra”, bấm “Tìm từ khóa”.'],
+    ['Ra một trăm trang thì xem trang nào trước?', 'Trang nào nhắc nhiều, mà chữ đó lại hiếm ở trang khác, thì xếp lên đầu.'],
+  ],
   when: ['Tìm chữ trong tên, mô tả, bài viết', 'Cần gõ sai vẫn ra, gợi ý, lọc theo nhóm', "LIKE '%từ khóa%' bắt đầu quét cả bảng"],
   cost: ['Thêm một hệ thống phải nuôi và đồng bộ', 'Dữ liệu mới hiện ra trễ khoảng một giây', 'Tốn ổ đĩa và RAM cho bảng từ'],
   numbers: [['Dữ liệu mới tìm ra sau', '~1 giây'], ['Thời gian mỗi lần tìm', '~10–100 ms']],

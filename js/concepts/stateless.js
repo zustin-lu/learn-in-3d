@@ -4,6 +4,17 @@ const N = ['A', 'B', 'C'];
 export default {
   real: 'Thẻ gửi đồ',
   map: [['Quầy nhớ mặt khách', 'Session trong RAM server'], ['Quầy khác không biết bạn', 'Bị bắt đăng nhập lại'], ['Tủ hồ sơ chung', 'Kho session (Redis)'], ['Số thẻ trong tay khách', 'Session ID trong cookie']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Bé gửi đồ ở quầy một, cô ở đó nhớ mặt bé. Qua quầy hai thì chẳng ai biết bé là ai. Nên phát cho bé cái thẻ có số, quầy nào tra sổ chung cũng ra.',
+  kid: ['Sao không để bé lúc nào cũng quay lại đúng quầy một ạ?',
+    ['Được, nhưng quầy một đóng cửa thì không còn ai biết bé là ai nữa.', '“Vậy phải ghi vào sổ chung mới chắc!”'],
+    ['Sticky session được, nhưng node chết là mất session, tải lại dễ lệch.', '“Sét-sần là gì ạ?” Đúng, nhưng Na chỉ nghe tên. Kể chuyện cô nhớ mặt khách sẽ rõ hơn.'],
+    ['Không được, vì mỗi quầy chỉ phục vụ mỗi người đúng một lần rồi thôi.', '“Vậy ngày mai Na không được gửi đồ nữa ạ?” Không phải. Chuyện là quầy khác không biết những gì quầy một nhớ.']],
+  gaps: [
+    ['Trên thẻ ghi gì ạ?', 'Chỉ một dãy số dài khó đoán. Còn chuyện của bé nằm trong sổ chung.', 'Chọn “Kho chung”, bấm “Gửi yêu cầu”.'],
+    ['Quầy đóng cửa giữa chừng thì sao?', 'Bé đưa thẻ cho quầy khác, tra sổ chung là ra.', 'Chọn “Kho chung”, bấm “Tắt / bật máy”.'],
+    ['Mất cuốn sổ chung thì sao ạ?', 'Ai cũng phải làm lại từ đầu. Nên sổ chung cũng cần một bản dự phòng.'],
+  ],
   when: ['Có từ 2 server trở lên', 'Muốn thêm, bớt, thay server lúc nào cũng được', 'Trước khi bật autoscaling'],
   cost: ['Mỗi yêu cầu thêm một lần hỏi kho, ~1 ms', 'Kho chung chết thì mọi người bị đăng xuất', 'Dùng JWT thì khó hủy phiên ngay lập tức'],
   numbers: [['Hỏi Redis một lần', '~0,5–1 ms'], ['Một phiên nặng', '~1 KB']],
@@ -11,7 +22,7 @@ export default {
   deep: [
     ['Sticky session là gì, có nên dùng?', 'Load balancer luôn gửi một khách về đúng máy cũ. Làm nhanh, nhưng máy đó chết là mất phiên, và tải dễ lệch. Chỉ nên dùng tạm.'],
     ['Session trong Redis hay JWT?', 'JWT tự chứa thông tin nên khỏi hỏi kho, hợp với nhiều dịch vụ. Đổi lại khó thu hồi. Thường dùng JWT sống ngắn kèm refresh token.'],
-    ['Ngoài session còn gì làm server thành stateful?', 'File upload, cache trong RAM, cron, WebSocket. File đưa ra object storage, cache ra Redis, cron ra hàng đợi. WebSocket vẫn nằm ở một máy, chỉ ghi ra Redis ai đang nối máy nào.'],
+    ['Ngoài session còn gì làm server thành stateful?', 'File upload, cache trong RAM, cron, WebSocket. File đưa ra object storage, cache ra Redis, cron giao cho một bộ hẹn giờ chung. WebSocket vẫn nằm ở một máy, chỉ ghi ra Redis ai đang nối máy nào.'],
   ],
   quiz: [
     { q: 'Thêm server thứ hai xong, khách cứ bị đăng xuất ngẫu nhiên. Vì sao?', a: ['Phiên nằm trong RAM của từng máy', 'Server mới có cấu hình yếu hơn', 'Cookie của khách bị quá dài'], ok: 0, why: 'Yêu cầu rơi vào máy chưa từng gặp khách nên bị coi là chưa đăng nhập. Đưa phiên ra kho chung.' },

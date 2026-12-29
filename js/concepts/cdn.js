@@ -21,6 +21,17 @@ const LAND = `-9 37,-9 43,-2 43,-1 46,-4 48,2 51,8 54,12 54,20 55,24 58,30 60,34
 export default {
   real: 'Kho hàng gần nhà',
   map: [['Kho tổng ở xa', 'Origin (máy gốc)'], ['Kho nhỏ gần nhà khách', 'Edge (điểm CDN)'], ['Kho nhỏ có sẵn hàng', 'Cache hit tại edge'], ['Báo kho nhỏ bỏ hàng cũ', 'Purge / đổi tên file']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Đồ chơi ở tận bên Mỹ, chờ chở về lâu lắm. Nên cửa hàng gần nhà bé nhập về để sẵn một ít. Bé ra đó lấy là có liền.',
+  kid: ['Sao không làm máy chạy nhanh hơn là được ạ?',
+    ['Vì chậm là do đường xa chứ không do máy. Muốn nhanh thì để gần lại.', '“Na chạy nhanh mấy cũng không tới Mỹ kịp!”'],
+    ['Vì latency phụ thuộc khoảng cách vật lý nên phải có edge gần khách.', '“Lấy-tần-xi là gì ạ?” Đúng, nhưng Na nghe chưa ra. Chỉ cần nói: đường xa thì đi lâu.'],
+    ['Vì máy chạy nhanh hơn thì nóng quá, nên người ta cố tình cho chạy chậm.', '“Vậy mua quạt cho máy ạ?” Không phải. Máy đã nhanh rồi, chỉ có quãng đường là dài.']],
+  gaps: [
+    ['Cửa hàng gần nhà chưa có món bé cần thì sao?', 'Cửa hàng gọi về kho tổng lấy một lần, rồi giữ lại cho người sau.', 'Chọn “Có CDN”, bấm “Tải ảnh” hai lần.'],
+    ['Kho tổng đổi mẫu mới thì sao ạ?', 'Cửa hàng vẫn còn mẫu cũ. Phải báo họ bỏ đi, hoặc đặt tên mới cho mẫu mới.', 'Bấm “Sửa ảnh gốc” rồi “Tải ảnh”.'],
+    ['Để giỏ hàng của bé ở đó được không?', 'Không nên. Giỏ hàng mỗi người một khác, để sẵn cũng không ai dùng chung.'],
+  ],
   when: ['Khách ở nhiều nước hoặc xa máy gốc', 'Ảnh, video, CSS, JS: thứ ai cũng nhận giống nhau', 'Lượt tải tăng vọt khi có sự kiện'],
   cost: ['Sửa file gốc thì edge vẫn phát bản cũ một lúc', 'Trang riêng từng người thì gần như không cache được', 'Tính tiền theo dung lượng tải ra'],
   numbers: [['Việt Nam sang Mỹ, đi về', '~200 ms'], ['Tới edge gần', '~20–40 ms']],
@@ -66,10 +77,10 @@ export default {
     const load = () => k.run(async () => {
       show(); const s = SITE[cur];
       if (!on) { k.note(`Khách ở ${s.n} hỏi ảnh tận bên Mỹ…`); clock(s.far, 3000, 'bad'); await trip(s.far$, 1500); hits++; show(); k.puff(org, { n: 8, color: C.white }); await trip(s.far$, 1500, true); k.note(`Mỗi file mất ~${s.far} ms đi về. Trang có 30 file thì chờ thấy rõ.`, 'bad'); return; }
-      if (s.has) { k.stat('edge', old ? 'bản cũ' : 'HIT', old ? 'bad' : 'good'); clock(s.near, 700, 'good'); await trip(s.near$, 350); await trip(s.near$, 350, true); k.puff(s.p, { n: 10, color: C.mint }); k.note(old ? 'Nhanh, nhưng là ảnh cũ. Cần purge hoặc đổi tên.' : `Có sẵn ở edge: ~${s.near} ms, máy gốc không hề hay biết.`, old ? 'bad' : 'good'); return; }
-      k.stat('edge', 'MISS', 'warn'); k.note('Edge chưa có, phải về máy gốc lấy một lần…'); clock(s.far + s.near, 2900, 'bad'); await trip(s.near$, 350); await trip(s.back$, 1100); hits++; show(); await trip(s.back$, 1100, true); s.has = true; k.stat('edge', 'đã lưu', 'good'); show(); await trip(s.near$, 350, true); k.note('Lượt đầu vẫn chậm, nhưng edge đã giữ lại bản sao. Bấm tải lần nữa.', 'good');
+      if (s.has) { k.stat('edge', s.old ? 'bản cũ' : 'HIT', s.old ? 'bad' : 'good'); clock(s.near, 700, 'good'); await trip(s.near$, 350); await trip(s.near$, 350, true); k.puff(s.p, { n: 10, color: C.mint }); k.note(s.old ? 'Nhanh, nhưng là ảnh cũ. Cần purge hoặc đổi tên.' : `Có sẵn ở edge: ~${s.near} ms, máy gốc không hề hay biết.`, s.old ? 'bad' : 'good'); return; }
+      k.stat('edge', 'MISS', 'warn'); k.note('Edge chưa có, phải về máy gốc lấy một lần…'); clock(s.far + s.near, 2900, 'bad'); await trip(s.near$, 350); await trip(s.back$, 1100); hits++; show(); await trip(s.back$, 1100, true); s.has = true; s.old = false; k.stat('edge', 'đã lưu', 'good'); show(); await trip(s.near$, 350, true); k.note('Lượt đầu vẫn chậm, nhưng edge đã giữ lại bản sao. Bấm tải lần nữa.', 'good');
     });
-    const edit = () => k.run(async () => { show(); k.puff(org, { n: 14, color: C.pink }); if (on && SITE.some(s => s.has)) { old = !old; if (old) k.note('Ảnh gốc đã đổi, edge vẫn giữ bản cũ tới khi hết hạn. Tải thử rồi bấm lại để purge.', 'bad'); else { SITE.forEach(s => { s.has = false; }); k.stat('edge', 'đã purge'); show(); k.note('Purge: mọi edge bỏ bản cũ, lượt sau lấy bản mới.', 'good'); } } else k.note(on ? 'Chưa edge nào giữ ảnh nên không ai thấy bản cũ. Tải ảnh trước đã.' : 'Không CDN: ai cũng thấy ảnh mới ngay, nhưng luôn phải chờ lâu.'); });
+    const edit = () => k.run(async () => { show(); k.puff(org, { n: 14, color: C.pink }); if (on && SITE.some(s => s.has)) { old = !old; if (old) SITE.forEach(s => { s.old = s.has; }); if (old) k.note('Ảnh gốc đã đổi, edge vẫn giữ bản cũ tới khi hết hạn. Tải thử rồi bấm lại để purge.', 'bad'); else { SITE.forEach(s => { s.has = false; }); k.stat('edge', 'đã purge'); show(); k.note('Purge: mọi edge bỏ bản cũ, lượt sau lấy bản mới.', 'good'); } } else k.note(on ? 'Chưa edge nào giữ ảnh nên không ai thấy bản cũ. Tải ảnh trước đã.' : 'Không CDN: ai cũng thấy ảnh mới ngay, nhưng luôn phải chờ lâu.'); });
     clear();
 
     return {

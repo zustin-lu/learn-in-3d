@@ -2,6 +2,17 @@
 export default {
   real: 'Sổ tra điểm thi',
   map: [['Cuốn sổ chính', 'Primary (nhận ghi)'], ['Các bản photo', 'Read replica (chỉ đọc)'], ['Chờ photo xong', 'Replication lag'], ['Đọc phải bản cũ', 'Stale read']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Cả trường chen nhau xem một cuốn sổ điểm. Cô photo ra mấy bản, mỗi góc một bản, ai cũng xem được. Sửa điểm thì cô chỉ sửa sổ gốc rồi photo lại.',
+  kid: ['Sao không cho sửa thẳng trên bản photo luôn ạ?',
+    ['Vì mỗi người sửa một bản thì điểm khác nhau, không biết bản nào mới đúng.', '“Lúc đó cãi nhau mệt lắm!”'],
+    ['Vì replica chỉ để đọc, cho ghi nhiều node thì consistency sẽ bị phá vỡ.', '“Rép-li-ca là gì ạ?” Đúng, nhưng Na không thấy chuyện gì sai. Kể hai bản điểm khác nhau xem.'],
+    ['Vì giấy photo mỏng lắm, viết lên là rách nên không ai dám sửa vào đó cả.', '“Vậy photo giấy dày là được ạ?” Không. Vấn đề là các bản sẽ khác nhau.']],
+  gaps: [
+    ['Cô vừa sửa điểm, bé xem bản photo thì thấy gì?', 'Có thể vẫn là điểm cũ, cho tới khi bản photo mới tới nơi.', 'Kéo “Độ trễ” lên, bấm “Sửa điểm” rồi “12 khách đọc”.'],
+    ['Đông người muốn sửa thì thêm bản photo có đỡ không?', 'Không. Sửa vẫn phải vào một cuốn gốc. Bản photo chỉ đỡ phần xem.'],
+    ['Mất cuốn gốc thì sao ạ?', 'Lấy một bản photo lên làm gốc. Dòng nào chưa kịp photo thì mất.'],
+  ],
   when: ['Đọc nhiều hơn ghi, CPU của bản chính gần đầy', 'Cần chạy báo cáo nặng mà không làm chậm khách', 'Muốn có sẵn máy dự phòng để lên thay'],
   cost: ['Bản sao luôn trễ một chút so với bản chính', 'Không giúp gì cho phần ghi', 'Thêm máy là thêm tiền và thêm thứ phải theo dõi'],
   numbers: [['Độ trễ thường gặp', '~10–100 ms'], ['Số bản sao hay dùng', '2–5']],

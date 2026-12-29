@@ -5,6 +5,17 @@ const fmt = n => n >= 1e6 ? (n / 1e6).toLocaleString('vi') + ' triệu' : Math.r
 export default {
   real: 'Thư viện',
   map: [['Cuốn sách', 'Một dòng dữ liệu'], ['Tủ thẻ mục lục', 'Index'], ['Đi dọc từng kệ', 'Full table scan'], ['Số kệ ghi trên thẻ', 'Con trỏ tới dòng']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Thư viện có cả nghìn cuốn, tìm từng kệ thì mất cả ngày. Nên có một tủ thẻ xếp theo tên. Tra thẻ, thẻ ghi kệ số mấy, mình đi thẳng tới đó.',
+  kid: ['Tra thẻ cũng phải tìm, sao lại nhanh hơn ạ?',
+    ['Vì thẻ xếp theo thứ tự. Mở ra giữa là biết phải tìm nửa trước hay nửa sau.', '“Giống Na tra từ điển!”'],
+    ['Vì index là B-tree nên chỉ tốn O(log n), khỏi phải full scan cả bảng.', '“Bi-tri là bạn nào ạ?” Đúng, nhưng Na chưa hiểu vì sao nhanh. Thử kể cách lật từ điển.'],
+    ['Vì tủ thẻ làm bằng gỗ nhẹ, kéo ra đẩy vào nhanh hơn nhiều so với kệ sách.', '“Vậy làm kệ sách bằng gỗ nhẹ là được ạ?” Không. Nhanh là nhờ thẻ được xếp thứ tự.']],
+  gaps: [
+    ['Mua thêm sách mới thì sao ạ?', 'Phải viết thêm thẻ và chèn đúng chỗ, nên cất sách chậm hơn một chút.', 'Chọn “Có index”, bấm “Thêm sách mới”.'],
+    ['Làm thật nhiều tủ thẻ có tốt hơn không?', 'Không. Mỗi cuốn mới lại phải viết thẻ cho mọi tủ. Chỉ làm tủ cho cách tìm hay dùng.'],
+    ['Thẻ xếp theo tên, mà bé chỉ nhớ màu bìa thì sao?', 'Thẻ đó thành vô ích, lại phải lục từng kệ. Muốn tìm theo màu thì phải có tủ thẻ theo màu.', 'Chọn “Không index”, bấm “Tìm sách”.'],
+  ],
   when: ['Cột hay nằm trong WHERE, JOIN, ORDER BY', 'Bảng lớn, đọc nhiều hơn ghi', 'Câu query chậm, EXPLAIN báo quét cả bảng'],
   cost: ['Mỗi lần ghi phải cập nhật thêm index', 'Tốn thêm ổ đĩa và RAM', 'Cột ít giá trị (nam/nữ) thì index gần như vô ích'],
   numbers: [['Quét 1 triệu dòng', '1 triệu lần so'], ['Tìm qua B-tree', '3–4 lần đọc']],
@@ -15,7 +26,7 @@ export default {
     ['Có index rồi sao vẫn chậm?', 'Query dùng hàm trên cột, LIKE bắt đầu bằng %, hoặc trả về quá nhiều dòng nên database chọn quét bảng.'],
   ],
   quiz: [
-    { q: 'Bảng log ghi 50.000 dòng/giây, gần như không ai đọc. Có nên thêm 6 index?', a: ['Không, mỗi lần ghi sẽ phải cập nhật cả 6', 'Có, càng nhiều index càng nhanh', 'Có, vì bảng rất lớn'], ok: 0, why: 'Index giúp đọc nhưng làm chậm ghi. Bảng ghi nhiều, đọc ít thì giữ index tối thiểu.' },
+    { q: 'Bảng log ghi 50.000 dòng/giây, gần như không ai đọc. Có nên thêm 6 index?', a: ['Không, vì mỗi lần ghi sẽ chậm đi', 'Có, vì mỗi lần ghi sẽ nhanh lên', 'Có, vì bảng rất lớn'], ok: 0, why: 'Index giúp đọc nhưng làm chậm ghi. Bảng ghi nhiều, đọc ít thì giữ index tối thiểu.' },
     { q: 'Index (city, age). Query nào dùng tốt nhất?', a: ['WHERE age > 20 AND age < 30', "WHERE city = 'Huế' AND age > 20", 'ORDER BY age, city'], ok: 1, why: 'Index nhiều cột dùng từ trái sang, nên lọc city trước rồi tới age là hợp nhất.' },
     { q: 'Không có index, tìm 1 email trong 1 triệu dòng, database làm gì?', a: ['Đoán vị trí của dòng', 'Báo lỗi thiếu index', 'Đọc lần lượt cả bảng'], ok: 2, why: 'Đó là full table scan, giống đi dọc hết các kệ sách.' },
   ],
@@ -29,7 +40,7 @@ export default {
       const x0 = -2.55 + s * 4.5, parts = [[G.box(4.2, 2.9, .1, .03), C.woodDark, x0, 1.55, -1.72], [G.box(.12, 2.95, .72, .03), C.wood, x0 - 2.1, 1.55, -1.4], [G.box(.12, 2.95, .72, .03), C.wood, x0 + 2.1, 1.55, -1.4]];
       for (let r = 0; r <= ROWS; r++) parts.push([G.box(4.3, .1, .74, .03), C.wood, x0, .2 + r * .92, -1.4]);
       k.build(parts);
-      const sg = k.sign(s ? 'Kệ N – Z' : 'Kệ A – M', 1.5, .34, { bg: C.navy, fg: '#fff' }); sg.position.set(x0, 3.22, -1.3);
+      const sg = k.sign(s ? 'Kệ 2' : 'Kệ 1', 1.5, .34, { bg: C.navy, fg: '#fff' }); sg.position.set(x0, 3.22, -1.3);
       for (let r = ROWS - 1; r >= 0; r--) for (let i = 0; i < PER; i++) at.push([x0 - 1.93 + i * .168, .26 + r * .92, -1.3]);
     }
     const books = k.many(G.box(.14, .66, .46, .02), N);
@@ -43,7 +54,7 @@ export default {
     const lib = k.person('#2f63f0', { hair: '#6b4a3a' }), home = [-4.6, .14, 1.6];
     const ray = k.mesh(G.box(.2, .8, .56, .04), '#fff', { emissive: '#ffcf33', glow: 1.6, opacity: .55 }); ray.visible = false;
     const book = k.mesh(G.box(.14, .66, .46, .02), '#ff4a36', { emissive: '#ff4a36', glow: .3 }); book.visible = false;
-    const card = k.sign('Kệ N–Z\nô 101', .9, .5, { bg: '#fff6df', fg: C.navy }); card.visible = false;
+    const card = k.sign('Kệ 2\nô 101', .9, .5, { bg: '#fff6df', fg: C.navy }); card.visible = false;
     const say = k.label(lib, 'Tìm “Hệ thống”', { y: 1.5 });
 
     let mode = 'scan', rows = 1e6;
@@ -73,7 +84,7 @@ export default {
         k.note('Có mục lục: mở đúng ngăn, đọc thẻ, đi thẳng tới kệ.');
         await walk(4.35, 2.35, 900); lib.rotation.y = Math.PI; await k.move(drawer, { z: 1.62 }, 300); k.stat('seen', 1);
         card.visible = true; card.position.set(4.35, 1.4, 1.75); await k.move(card, { y: 2.6 }, 450, k.ease.back); k.stat('seen', 2); await k.wait(650);
-        const p = at[target]; card.visible = false; say.text('Kệ N–Z, ô 101'); k.move(drawer, { z: 1.24 }, 300);
+        const p = at[target]; card.visible = false; say.text('Kệ 2, ô 101'); k.move(drawer, { z: 1.24 }, 300);
         await walk(p[0], -.4, 900); lib.rotation.y = Math.PI; ray.visible = true; ray.position.set(p[0], p[1] + .33, p[2]); k.stat('seen', 3); await k.wait(300); ray.visible = false; await grab();
         k.note(`Chỉ 3 lần xem. Bảng lớn gấp 100 lần cũng chỉ thêm 1 lần.`, 'good');
       }
@@ -97,7 +108,7 @@ export default {
         { type: 'range', id: 'rows', label: 'Số dòng', min: 3, max: 8, step: 1, value: 6, format: v => fmt(10 ** v) },
       ],
       hello: 'Bấm “Tìm sách”, rồi bật index và tìm lại.',
-      on(id, v) { if (id === 'mode') setMode(v); if (id === 'find') find(); if (id === 'add') add(); if (id === 'rows') { rows = 10 ** v; show(); } },
+      on(id, v) { if (id === 'mode') { setMode(v); k.note(v === 'index' ? 'Có mục lục rồi. Tìm lại, để ý số trang phải lật.' : 'Không có mục lục, phải lật từng cuốn.'); } if (id === 'find') find(); if (id === 'add') add(); if (id === 'rows') { rows = 10 ** v; show(); } },
       tick(dt, t) { lib.children[0].position.y = Math.abs(Math.sin(t * 2)) * .02; },
     };
   },

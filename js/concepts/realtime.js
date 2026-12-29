@@ -2,6 +2,17 @@
 export default {
   real: 'Chờ thư ở bưu điện',
   map: [['Chạy ra hỏi “có thư chưa?”', 'Polling'], ['Đứng chờ tới khi có thư', 'Long polling'], ['Ống thư nối thẳng vào nhà', 'WebSocket'], ['Loa báo một chiều', 'Server-Sent Events (SSE)']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Bé chờ thư. Cứ năm phút chạy ra bưu điện hỏi thì mỏi chân. Nên bưu điện nối một cái ống tới tận nhà, có thư là thả xuống liền.',
+  kid: ['Nối ống cho mọi nhà luôn được không ạ?',
+    ['Được, nhưng ống nào cũng phải có người giữ suốt, dù cả ngày không có thư.', '“Vậy ai ít thư thì khỏi nối ống!”'],
+    ['Được, nhưng mỗi websocket là một connection phải giữ, rất tốn RAM server.', '“Quép-xóc-két là gì ạ?” Đúng, nhưng Na không thấy tốn cái gì. Nói về người đứng giữ ống đi.'],
+    ['Được, ống nối xong rồi thì không tốn gì nữa, nối mấy triệu nhà cũng vậy.', '“Mấy triệu cái ống ai trông ạ?” Đúng vậy, ống nào cũng phải có người trông.']],
+  gaps: [
+    ['Chạy ra hỏi hoài thì hại gì?', 'Phần lớn lần hỏi là “chưa có”. Tốn công cả hai bên mà tin vẫn tới trễ.', 'Chọn “Polling”, xem vài vòng rồi bấm “Có thư mới”.'],
+    ['Ống bị đứt thì sao ạ?', 'Nối lại, rồi hỏi “từ lúc đứt tới giờ có gì không?” để khỏi sót thư.'],
+    ['Chỉ cần nghe báo tin, không cần gửi lên thì sao?', 'Thì gắn cái loa một chiều là đủ, đơn giản hơn ống hai chiều.'],
+  ],
   when: ['Chat, game, hai bên cùng gửi: WebSocket', 'Thông báo, bảng giá, xem vị trí shipper (một chiều): SSE', 'Vài phút mới đổi một lần: polling là đủ'],
   cost: ['Mỗi khách giữ một kết nối, tốn RAM máy chủ', 'Phải biết khách đang nối vào máy nào', 'Rớt mạng thì phải nối lại và gửi bù tin'],
   numbers: [['Kết nối mỗi máy', '~50–100 nghìn'], ['Tin tới sau', '~50–100 ms'], ['Nhịp ping giữ nối', '~30 giây']],

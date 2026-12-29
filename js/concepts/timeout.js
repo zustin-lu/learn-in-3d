@@ -1,9 +1,20 @@
 export default {
   real: 'Quầy điện thoại',
   map: [['Người đang giữ máy chờ', 'Thread, connection bị giữ'], ['Đồng hồ đếm giờ trên máy', 'Timeout'], ['Hàng người đứng sau', 'Request dồn lại'], ['Cúp máy, trả lời khác', 'Lỗi nhanh hoặc fallback']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Bé gọi điện mà không ai nghe. Cứ ôm máy thì người xếp hàng sau không gọi được. Nên đếm tới mười, không ai nghe thì cúp.',
+  kid: ['Lỡ người ta sắp nghe máy mà mình cúp mất thì sao ạ?',
+    ['Có thể vậy. Nên xem thường ngày bao lâu họ nghe, rồi chờ dư một chút.', '“Bà ngoại đi chậm, phải chờ lâu hơn!”'],
+    ['Nên đặt timeout dựa theo p99 latency bình thường, cộng thêm một khoảng dư.', '“Pê chín chín là số nhà ạ?” Đúng cách tính, nhưng Na không hiểu số ở đâu ra. Nói “thường ngày họ nghe trong bao lâu”.'],
+    ['Không bao giờ có chuyện đó, hễ quá giờ thì chắc chắn bên kia đã hỏng rồi.', '“Lỡ bà đang trong nhà tắm thì sao ạ?” Đúng, có thể họ chỉ chậm. Im lặng không nói lên điều gì.']],
+  gaps: [
+    ['Cúp máy rồi thì nói gì với khách đang chờ?', 'Nói thật là đang bận, hoặc đưa tạm thông tin cũ. Đừng bắt họ chờ trong im lặng.', 'Chọn “Có timeout”, bấm “Kho bị treo”.'],
+    ['Cúp rồi thì có chắc bên kia chưa làm việc mình nhờ không?', 'Không chắc. Họ có thể làm xong rồi mà mình chưa kịp nghe. Nhờ lại phải coi chừng thành làm hai lần.'],
+    ['Chờ mãi thì hại gì ạ?', 'Ai cũng ôm máy chờ thì không còn ai tiếp khách mới, cả tiệm đứng hình.', 'Chọn “Chờ mãi”, bấm “Kho bị treo”.'],
+  ],
   when: ['Mọi lời gọi qua mạng: API, database, Redis', 'Gọi bên thứ ba mà mình không kiểm soát', 'Chuỗi nhiều service gọi nhau'],
   cost: ['Ngắn quá thì cắt nhầm việc sắp xong', 'Dài quá thì kẹt vẫn lan ra', 'Đã cúp nhưng bên kia có thể vẫn làm xong'],
-  numbers: [['Kết nối (connect)', '~1 giây'], ['Chờ API nội bộ', '~p99 × 2'], ['Mặc định nhiều thư viện', 'vô hạn']],
+  numbers: [['Kết nối (connect)', '~1 giây'], ['Chờ API nội bộ (p99: 99% lượt nhanh hơn mức này)', '~p99 × 2'], ['Mặc định nhiều thư viện', 'vô hạn']],
   say: 'Mọi lời gọi ra ngoài đều phải có timeout, đặt khoảng gấp đôi p99 của service đó. Không có timeout thì một service chậm sẽ giữ hết thread và kéo sập luôn service của tôi.',
   deep: [
     ['Chọn số giây thế nào?', 'Nhìn p99 lúc bình thường rồi nhân khoảng 2. Lời gọi trong phải ngắn hơn lời gọi ngoài, để ngoài còn kịp trả lời.'],
@@ -11,7 +22,7 @@ export default {
     ['Deadline propagation là gì?', 'Truyền kèm hạn chót còn lại qua từng service. Khách đã bỏ đi thì các service sau dừng luôn, khỏi làm việc thừa.'],
   ],
   quiz: [
-    { q: 'Service Kho chậm từ 50 ms lên 30 giây, bạn không đặt timeout. Điều gì xảy ra trước?', a: ['Thread của bạn bị giữ hết', 'Database tự khởi động lại', 'Load balancer thêm máy mới'], ok: 0, why: 'Mỗi request giữ một thread suốt 30 giây. Hết thread thì cả trang không liên quan tới Kho cũng treo.' },
+    { q: 'Service Kho chậm từ 50 ms lên 30 giây, bạn không đặt timeout. Điều gì xảy ra trước?', a: ['Hết chỗ nhận request mới', 'Database tự khởi động lại', 'Load balancer thêm máy mới'], ok: 0, why: 'Mỗi request giữ một chỗ (một thread) suốt 30 giây. Hết chỗ thì cả trang không liên quan tới Kho cũng treo.' },
     { q: 'Khách chờ gateway tối đa 3 giây. Gateway gọi service A nên đặt hạn bao nhiêu?', a: ['Khoảng 10 giây cho chắc', 'Khoảng 2 giây', 'Không cần đặt hạn'], ok: 1, why: 'Bên trong phải ngắn hơn bên ngoài thì mới còn thời gian trả fallback cho khách.' },
     { q: 'Lệnh trừ tiền bị timeout. Kết luận nào đúng?', a: ['Chắc chắn chưa trừ tiền', 'Chắc chắn đã trừ tiền', 'Chưa biết đã trừ hay chưa'], ok: 2, why: 'Timeout chỉ nói mình thôi chờ. Bên kia có thể đã làm xong, nên cần idempotency key khi gửi lại.' },
   ],
@@ -56,7 +67,7 @@ export default {
         if (id === 'mode') { mode = v; said = 0; reset(); k.note(v === 'to' ? `Quá ${limit} giây không nghe gì thì cúp, trả lời khách: “thử lại sau nhé”.` : 'Không đặt hạn: giữ máy tới khi bên kia trả lời.'); }
         if (id === 'hang') { said = 0; reset(); setHung(true); k.note('Kho nhấc máy rồi im lặng…'); }
         if (id === 'fix') { setHung(false); k.note('Kho trả lời lại bình thường, hàng người vơi dần.', 'good'); }
-        if (id === 'limit') { limit = v; k.note(mode === 'to' ? (v > 3 ? `Chờ tới ${v} giây: 3 máy không kịp, hàng vẫn dài ra.` : `Chờ tối đa ${v} giây rồi cúp.`) : 'Bật “Có timeout” để dùng hạn chờ này.', mode === 'to' && v > 3 ? 'bad' : ''); }
+        if (id === 'limit') { limit = v; k.note(mode === 'to' ? (v > 2 ? `Chờ tới ${v} giây: 3 máy không kịp, hàng vẫn dài ra.` : `Chờ tối đa ${v} giây rồi cúp.`) : 'Bật “Có timeout” để dùng hạn chờ này.', mode === 'to' && v > 2 ? 'bad' : ''); }
       },
       tick(dt, t) {
         next -= dt; if (next <= 0) { add(); next = 1; }

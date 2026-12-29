@@ -39,18 +39,19 @@ async function build(k, now, done, pick) {
 }
 
 export function Home() {
-  const s = useStore(), at = Math.min(s.j.s, STEPS.length - 1), far = Math.max(s.j.max || 0, at), now = STEPS[at].ch - 1;
-  const done = CHAPTERS.map((_, i) => Math.max(0, Math.min(1, (far - FIRST[i]) / COUNT[i])));
-  const [open, setOpen] = useState(-1), show = useRef(null), list = useRef(null), begun = far > 0 || s.j.b > 0, due = Object.values(s.srs).filter(c => c.due <= Date.now()).length;
+  const s = useStore(), at = Math.min(s.j.s, STEPS.length - 1), now = STEPS[at].ch - 1;
+  const done = CHAPTERS.map((_, i) => STEPS.filter((x, n) => x.ch === i + 1 && s.j.done[n]).length / COUNT[i]);
+  const [open, setOpen] = useState(-1), show = useRef(null), list = useRef(null), begun = at > 0 || s.j.b > 0, due = Object.values(s.srs).filter(c => c.due <= Date.now()).length, tell = !due && CONCEPTS.find(c => s.seen[c.id] && !s.teach[c.id]);
   const pick = i => { sfx('pop'); setOpen(i); show.current?.(i); };
   useEffect(() => { let on = true, kit; newKit({ packets: 120 }).then(async k => { if (!on) return k.dispose(); kit = k; show.current = await build(k, now, done, pick); k.stage.show(k, true); }).catch(e => console.error(e)); return () => { on = false; kit?.dispose(); }; }, []);
   useEffect(() => { if (open >= 0) list.current?.children[open]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [open]);
-  const enter = i => { if (i !== now) update(x => { x.j = { ...x.j, s: FIRST[i], b: 0 }; }); go('hanh-trinh'); };
+  const enter = i => { if (i !== now) { const n = STEPS.findIndex((x, n) => x.ch === i + 1 && !s.j.done[n]); update(x => { x.j = { ...x.j, s: n < 0 ? FIRST[i] : n, b: 0 }; }); } go('hanh-trinh'); };
   return html`<${Frame} bottom=${html`<p class="note">Bấm một đảo để xem chương đó dạy gì.</p>`} cls="home">
     <div class="pbody"><div class="tab">
       <h1 class="ctitle">Dựng một hệ thống từ 10 tới 100 triệu khách</h1>
       <p class="gist">Bạn mở tiệm trà bán online. Khách đông dần, hệ thống hỏng dần, và mỗi lần hỏng bạn học một cách sửa.</p>
       ${due > 0 && html`<button class="opt due" onClick=${() => go('on-tap')}><span><b>${due} câu tới hạn ôn</b>, làm ngay kẻo quên</span><${Icon} n="next" /></button>`}
+      ${tell && html`<button class="opt due na" onClick=${() => go(`kn-${tell.id}/day`)}><span><b>${tell.vi}:</b> kể lại cho bé Na nghe được không?</span><${Icon} n="next" /></button>`}
       <ol class="chaps" ref=${list}>${CHAPTERS.map((c, i) => { const cs = CONCEPTS.filter(x => x.ch === c.n); return html`<li key=${c.n} class=${cx(open === i && 'open', i === now && 'now')}>
         <button class="chap" aria-expanded=${open === i} onClick=${() => (open === i ? setOpen(-1) : pick(i))}><i class=${cx('no', done[i] >= 1 && 'ok')}>${done[i] >= 1 ? html`<${Icon} n="check" s=${17} />` : c.n}</i><span><b>${c.name}</b><small>${c.users}</small></span><em style=${`--p:${done[i]}`} role="img" aria-label=${`Xong ${Math.round(done[i] * 100)}%`}></em></button>
         ${open === i && html`<div class="cin"><p>${GOAL[i]}</p><div class="tags">${cs.map(x => html`<button key=${x.id} class=${cx('tag', s.seen[x.id] && 'ok')} onClick=${() => go('kn-' + x.id)}>${s.seen[x.id] && html`<${Icon} n="check" s=${14} />`}${x.vi}</button>`)}</div><button class="btn soft" onClick=${() => enter(i)}><${Icon} n="play" s=${17} />${i === now && begun ? 'Học tiếp chương này' : 'Vào chương ' + c.n}</button></div>`}</li>`; })}</ol>

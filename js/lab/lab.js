@@ -29,8 +29,9 @@ function topo(c, r, small, C) {
     const off = kill && i === 0, on = c.lb || i === 0, id = 's' + (i + 1);
     add(id, c.big ? 'big' : 'server', sx, (i - (c.servers - 1) / 2) * 2.3, { name: c.servers > 1 ? `${nm} ${i + 1}` : nm, load: off ? undefined : on ? cap(L.server) : 0, st: off ? DEAD : on ? hotS : undefined }); srv.push(id);
   }
-  const busy = srv.filter(id => nodes[id].st !== DEAD && (c.lb || many || id === 's1'));
-  for (const id of srv) if (c.lb || id === 's1' || many) link(prev, id, busy.length ? r.rps / srv.length : r.rps);
+  const busy = srv.filter(id => nodes[id].st !== DEAD && (c.lb || (many ? !kill : id === 's1')));
+  for (const id of srv) if (c.lb || id === 's1' || many && !kill) link(prev, id, busy.length ? r.rps / srv.length : r.rps);
+  if (many && kill && !c.lb) link(prev, 's1', r.rps); // không ai chia việc: khách vẫn dồn vào máy đã chết
   const topZ = c.servers > 1 || c.cache ? -5 : -3.6;
   if (c.storage) add('storage', 'storage', c.cdn ? -1.8 : -3.4, topZ, { load: cap(L.storage), st: st('storage', L.storage) });
   if (c.cdn) { add('cdn', 'cdn', -5.2, topZ); link('users', 'cdn', r.rps / 2, { color: C.purple }); if (c.storage) link('cdn', 'storage', r.rps / 40, { color: C.purple }); else link('cdn', srv[0], r.rps / 40, { color: C.purple }); } else if (c.storage) link('users', 'storage', r.rps / 2, { color: C.purple });
@@ -109,7 +110,7 @@ export function Lab() {
     <div class="lab-top">
       ${m ? html`<div class="lab-goal"><div class="lab-gh"><b>${m.name}</b><button class="lab-link" onClick=${free}>Thoát nhiệm vụ</button></div>
         <ul>${[['p95', `p95 dưới ${m.goal.p95} ms`], ['err', `lỗi dưới ${m.goal.err * 100}%`], ['usd', `dưới ${usd(m.goal.usd)}/tháng`]].map(([k, t]) => html`<li key=${k} class=${ok[k] ? 'ok' : ''}><${Icon} n=${ok[k] ? 'check' : 'x'} s=${15} />${t}</li>`)}</ul></div>`
-      : html`<label class="lab-users" for="lab-users"><span>Khách đang online <b>${num(r.users)}</b></span><input id="lab-users" type="range" min="1" max="7" step="0.05" value=${Math.log10(c.users)} onInput=${e => setC(p => ({ ...p, users: Math.round(10 ** +e.target.value) }))} /></label>`}
+      : html`<label class="lab-users" for="lab-users"><span>Khách đang online <b>${num(r.users)}</b></span><input id="lab-users" type="range" min="1" max="7" step="0.05" value=${Math.log10(c.users)} onInput=${e => { setNote(''); setC(p => ({ ...p, users: Math.round(10 ** +e.target.value) })); }} /></label>`}
       <${Verdict} r=${r} kill=${c.kill} win=${flash && win} next=${flash && win && MISSIONS.find(x => !s.iv['lab:' + x.id])} start=${start} key=${(r.neck?.at || '') + (r.neck?.id || '') + (r.neck?.q || '') + (flash && win)} />
       <div class="tabs" role="tablist">${TABS.map(([t, n]) => html`<button role="tab" key=${t} aria-selected=${tab === t} onClick=${() => { sfx('tap'); setTab(t); }}>${n}${t === 'nv' ? ` ${doneN}/${MISSIONS.length}` : ''}</button>`)}</div>
     </div>

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../../vendor/RoundedBoxGeometry.js';
 import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
-import { PAL, ease } from './stage.js';
+import { PAL, ease, reduce } from './stage.js';
 
 const cache = new Map();
 const memo = (key, make) => { let v = cache.get(key); if (!v) { v = make(); v.shared = true; cache.set(key, v); } return v; };
@@ -249,8 +249,8 @@ export class Kit {
   }
   /** Nhảy theo hình vòng cung tới {x,y,z}. */
   hop(o, to, h = 1, ms = 600, delay = 0) { let a; return this.tween(ms, t => { a ||= o.position.clone(); o.position.set(a.x + ((to.x ?? a.x) - a.x) * t, a.y + ((to.y ?? a.y) - a.y) * t + Math.sin(t * Math.PI) * h, a.z + ((to.z ?? a.z) - a.z) * t); }, ease.io, delay); }
-  pop(o, delay = 0, s = 1) { o.scale.setScalar(1e-4); return this.move(o, { s }, 520, ease.back, delay, true); }
-  shake(o, ms = 500, amp = .06) { const x = o.position.x; return this.tween(ms, t => { o.position.x = x + Math.sin(t * 40) * amp * (1 - t); }, ease.lin); }
+  pop(o, delay = 0, s = 1) { o.userData.s0 ||= s; o.scale.setScalar(1e-4); return this.move(o, { s }, 520, ease.back, delay, true); }
+  shake(o, ms = 500, amp = .06) { if (reduce) return this.wait(ms); const x = o.position.x; return this.tween(ms, t => { o.position.x = x + Math.sin(t * 40) * amp * (1 - t); }, ease.lin); }
   /** Kịch bản bấm lại được: hủy mọi tween, wait, send đang chạy (trừ pop) rồi chạy fn. Chuyển động nền thì dùng tick/stream. */
   run(fn) { this.runId++; this.tw = this.tw.filter(t => t.keep); this.pk.a = this.pk.a.filter(p => !p.run); return Promise.resolve(fn()); }
 

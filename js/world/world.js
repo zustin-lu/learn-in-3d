@@ -1,7 +1,7 @@
 // Bản đồ hệ thống sống: nhận một sơ đồ {nodes, links}, tự thêm, bớt, di chuyển và cho gói tin chạy.
 import * as THREE from 'three';
 import { G } from '../three/kit.js';
-import { PAL as C, ease } from '../three/stage.js';
+import { PAL as C, ease, reduce } from '../three/stage.js';
 import { KINDS, makeNode } from './models.js';
 
 const MAX = 48, dummy = new THREE.Object3D(), col = new THREE.Color();
@@ -30,6 +30,7 @@ export class World {
         if (!instant) { const wait = i++ * 110; g.position.y = 2.6; g.scale.setScalar(1e-4); k.move(g, { s: 1 }, 380, ease.back, wait); k.move(g, { y: 0 }, 560, ease.bounce, wait).then(() => { if (this.nodes.get(id) === n && d.st !== 'ghost') k.puff([d.x, .2, d.z], { n: 12, up: .9, spread: 2.2, color: '#ffffff', size: .08 }); }); }
       } else if (n.d.x !== d.x || n.d.z !== d.z) { if (instant) n.g.position.set(d.x, 0, d.z); else k.move(n.g, { x: d.x, z: d.z }, 650); }
       if (n.d.st !== d.st) { k.state(n.g, d.st === 'warm' ? null : d.st || null); k.move(n.g, { rz: d.st === 'dead' ? .13 : 0 }, 350, ease.out); n.g.position.x = n.g.position.x; }
+      if (n.d.st === 'ghost' && d.st !== 'ghost') k.move(n.g, { y: 0 }, 300, ease.bounce);
       n.d = d; if (n.g.userData.belt) n.g.userData.count = d.n || 4;
       this.dress(id, n);
     }
@@ -75,7 +76,7 @@ export class World {
     n.label.w = 0;
     const d = n.d, el = n.label.el, ghost = d.st === 'ghost', load = d.load;
     if (d.cta) { el.textContent = '+ ' + d.cta; n.label.cls('build'); n.label.show(true); return; }
-    el.textContent = ghost ? '+ ' + (d.name || n.K.name) : (d.name || n.K.name) + (load != null ? ` ${Math.round(load * 100)}%` : '') + (d.st === 'dead' ? ' (chết)' : '');
+    el.textContent = ghost ? '+ ' + (d.name || n.K.name) : (d.name || n.K.name) + (load != null ? (load >= 9.99 ? ' >999%' : ` ${Math.round(load * 100)}%`) : '') + (d.st === 'dead' ? ' (chết)' : '');
     if (load != null && !ghost && d.st !== 'dead') { n.bar.style.cssText = `width:${Math.min(100, load * 100)}%;background:${load >= .9 ? '#fff' : load >= .7 ? '#dc9d3c' : '#3a765c'}`; const w = document.createElement('span'); w.className = 'load'; w.append(n.bar); el.append(w); }
     n.label.cls(ghost ? 'build' : d.st === 'hot' ? 'hot' : d.st === 'dead' ? 'off' : d.st === 'good' ? 'good' : '');
     n.label.show(d.label !== false);
@@ -102,7 +103,7 @@ export class World {
         const m = this.rings[r] ||= this.ring(), p = (t * (st === 'hot' && !n.d.cta ? 1.1 : .7) + r * .3) % 1; r++;
         m.visible = true; m.position.set(n.g.position.x, .09, n.g.position.z); m.scale.setScalar(n.K.r * (1 + p * .75)); m.material.opacity = (1 - p) * .85; m.material.color.set(st === 'hot' && !n.d.cta ? C.red : C.yellow);
       }
-      if (st === 'hot') { n.g.rotation.z = Math.sin(t * 46) * .014; if (Math.random() < dt * 5) this.k.puff([n.g.position.x, n.K.h - .3, n.g.position.z], { n: 1, color: ['#8b93ad', '#5c647e'][Math.random() * 2 | 0], up: 1.1, spread: .35, g: -.6, size: .2, life: 1.5, grow: true }); }
+      if (st === 'hot') { if (!reduce) n.g.rotation.z = Math.sin(t * 46) * .014; if (Math.random() < dt * 5) this.k.puff([n.g.position.x, n.K.h - .3, n.g.position.z], { n: 1, color: ['#8b93ad', '#5c647e'][Math.random() * 2 | 0], up: 1.1, spread: .35, g: -.6, size: .2, life: 1.5, grow: true }); }
       if (st === 'dead' && Math.random() < dt * 2.2) this.k.puff([n.g.position.x, n.K.h - .5, n.g.position.z], { n: 4, color: C.yellow, up: 1.4, spread: 1.4, size: .045, life: .5, g: 7 });
       if (st === 'ghost') n.g.position.y = .12 + Math.sin(t * 2.6) * .1;
     }

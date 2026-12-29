@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Xưởng hệ thống</title>
-<meta name="description" content="Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 50 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.">
+<meta name="description" content="Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 10 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.">
 <meta property="og:title" content="Xưởng hệ thống: học system design bằng mô hình 3D">
-<meta property="og:description" content="Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 50 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.">
+<meta property="og:description" content="Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 10 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://xuong-he-thong.pages.dev/">
@@ -29,6 +29,8 @@
 <link rel="modulepreload" href="js/store.js">
 <link rel="modulepreload" href="js/concepts/index.js">
 <link rel="modulepreload" href="js/ui/concept.js">
+<link rel="modulepreload" href="js/teach/teach.js">
+<link rel="modulepreload" href="js/teach/roots.js">
 <link rel="modulepreload" href="js/ui/scene.js">
 <link rel="modulepreload" href="js/three/stage.js">
 <link rel="modulepreload" href="vendor/RoomEnvironment.js">
@@ -41,6 +43,6 @@
 </head>
 <body>
 <div id="app"><p class="boot">Đang mở xưởng…</p></div>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" onerror="document.querySelector('.boot').textContent='Không tải được. Kiểm tra mạng rồi mở lại.'"></script>
 </body>
 </html>

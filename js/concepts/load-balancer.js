@@ -64,6 +64,17 @@ export function queueSim(k, { max = 36, lanes, entry, gate, pick, slot, out, cap
 export default {
   real: 'Nhà hàng',
   map: [['Lễ tân đứng cửa', 'Load balancer'], ['Từng quầy pha', 'Từng server'], ['Gõ cửa hỏi thăm quầy', 'Health check'], ['Cách chọn quầy', 'Thuật toán chia tải']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Nhà hàng có nhiều quầy. Cô lễ tân đứng ở cửa, thấy quầy nào rảnh thì dẫn khách tới. Quầy nào hỏng thì cô không dẫn tới nữa.',
+  kid: ['Sao khách không tự chọn quầy ạ?',
+    ['Vì khách đứng ngoài không thấy quầy nào đông, sẽ dồn hết vào một chỗ.', '“Na cũng hay chạy vào quầy đầu tiên!”'],
+    ['Vì client không biết trạng thái từng node nên cần routing hợp lý hơn.', '“Nốt nhạc hả chú?” Đúng, nhưng nghe chưa ra chuyện gì. Thử kể về người khách đứng ngoài cửa.'],
+    ['Vì khách không được phép tự đi vào quầy, vào là bị phạt tiền rất nặng.', '“Sao lại phạt ạ?” Không ai phạt cả. Khách chỉ không biết quầy nào đang rảnh.']],
+  gaps: [
+    ['Sao cô biết quầy nào hỏng?', 'Cứ vài giây cô gõ cửa hỏi thăm. Vài lần không ai đáp thì cô gạch tên quầy đó.', 'Bấm “Tắt / bật quầy” rồi “Khách ùa vào”.'],
+    ['Chia lần lượt mà gặp khách gọi cả mâm cỗ thì sao?', 'Quầy đó kẹt lâu mà vẫn bị giao thêm. Khi đó nên giao cho quầy ít việc nhất.', 'So “Lần lượt” với “Ít việc nhất”.'],
+    ['Cô lễ tân ốm thì sao ạ?', 'Không ai vào được. Nên phải có hai cô thay nhau.'],
+  ],
   when: ['Có từ 2 server trở lên', 'Muốn máy hỏng mà khách không biết', 'Muốn cập nhật từng máy, không phải dừng web'],
   cost: ['Thêm một chặng, trễ thêm ~1 ms', 'Chính nó cũng cần bản dự phòng', 'Server phải stateless thì chia mới thoải mái'],
   numbers: [['Trễ thêm mỗi yêu cầu', '~1 ms'], ['Health check thường mỗi', '~5–10 giây']],
@@ -74,7 +85,7 @@ export default {
     ['Khi nào round robin là đủ?', 'Khi các máy giống nhau và yêu cầu tốn công như nhau. Có yêu cầu lâu như upload, WebSocket thì chọn least connections.'],
   ],
   quiz: [
-    { q: 'Một server vẫn bật nhưng trả lỗi 500 liên tục. Load balancer nên biết bằng cách nào?', a: ['Health check gọi thử một đường dẫn', 'Kiểm tra máy có cắm điện không', 'Chờ khách gọi điện báo lỗi'], ok: 0, why: 'Health check gọi đều vào một đường dẫn như /health. Trả lỗi vài lần liền thì máy bị loại khỏi vòng chia.' },
+    { q: 'Một server vẫn bật nhưng trả lỗi 500 liên tục. Load balancer nên biết bằng cách nào?', a: ['Gọi thử một đường dẫn của app', 'Xem máy có còn bật không', 'Đếm số khách trên từng máy'], ok: 0, why: 'Health check gọi đều vào một đường dẫn như /health. Trả lỗi vài lần liền thì máy bị loại khỏi vòng chia.' },
     { q: 'Yêu cầu có cái mất 10 ms, có cái mất 30 giây. Chia kiểu nào hợp hơn?', a: ['Lần lượt từng máy một', 'Máy đang ít kết nối nhất', 'Luôn gửi vào máy đầu tiên'], ok: 1, why: 'Chia lần lượt chỉ đếm số lượt, nên máy dính nhiều việc nặng sẽ ùn. Least connections nhìn vào việc đang làm dở.' },
     { q: 'Vẽ 3 server và 1 load balancer. Người phỏng vấn hỏi điểm chết duy nhất nằm ở đâu?', a: ['Ở server thứ ba', 'Không có điểm nào', 'Ở load balancer'], ok: 2, why: 'Mất load balancer là mất hết đường vào. Cần thêm một bản dự phòng hoặc dùng loại có sẵn nhiều bản.' },
   ],

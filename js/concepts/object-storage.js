@@ -2,6 +2,17 @@
 export default {
   real: 'Kho gửi đồ',
   map: [['Kho khổng lồ, ô có số', 'Object storage (S3)'], ['Món đồ gửi', 'Ảnh, video, file'], ['Phiếu gửi đồ', 'Đường dẫn trong database'], ['Vé vào kho 5 phút', 'Presigned URL']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Tủ sổ sách nhỏ mà nhét cả cái tủ lạnh vào thì hết chỗ. Nên đồ to gửi ra kho rộng ngoài kia, trong sổ chỉ dán tờ phiếu ghi ô số mấy.',
+  kid: ['Sao không cất ảnh chung với sổ cho dễ tìm ạ?',
+    ['Vì ảnh nặng, nhét vào thì cuốn sổ phình to, lần nào mở ra cũng ì ạch.', '“Cuốn sổ mập quá mang không nổi!”'],
+    ['Vì lưu blob trong database thì tốn IOPS, backup với replication đều chậm.', '“Bờ-lóp là con gì ạ?” Đúng, nhưng Na không thấy cái gì nặng. Nói cuốn sổ phình to đi.'],
+    ['Vì để chung thì ảnh sẽ bị phai màu, lâu ngày mờ dần không xem được nữa.', '“Ảnh trong máy cũng phai màu ạ?” Không phai. Chỉ là ảnh quá nặng so với chữ.']],
+  gaps: [
+    ['Muốn xem lại ảnh thì làm sao?', 'Mở sổ xem số ô trên phiếu, rồi ra kho đúng ô đó lấy.', 'Chọn “Kho riêng”, bấm “Xem ảnh”.'],
+    ['Gửi cái tủ to thì phải khiêng qua quầy ạ?', 'Không. Quầy đưa một cái vé, bé khiêng thẳng ra kho, quầy khỏi mệt.', 'Bấm “Vé gửi thẳng”.'],
+    ['Vé bị người khác nhặt được thì sao?', 'Vé chỉ mở một ô và chỉ dùng được vài phút. Hết giờ thì thành tờ giấy lộn.'],
+  ],
   when: ['Ảnh, video, PDF, bản sao lưu, log', 'File đọc nguyên cả cục, ít khi sửa giữa chừng', 'Cần rẻ và lớn thêm không giới hạn'],
   cost: ['Chậm hơn đĩa gắn trong máy', 'Không query được bên trong file', 'Xóa dòng trong DB phải nhớ dọn file mồ côi'],
   numbers: [['Kho file, 1 TB mỗi tháng', '~23 $'], ['Đĩa database, 1 TB mỗi tháng', '~115 $'], ['Độ bền S3 công bố', '11 số 9']],

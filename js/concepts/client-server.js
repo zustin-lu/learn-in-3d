@@ -1,6 +1,17 @@
 export default {
   real: 'Quán trà',
   map: [['Khách đứng gọi món', 'Client (trình duyệt, app)'], ['Tờ order', 'Request'], ['Quầy pha', 'Server'], ['Ly trà đưa ra', 'Response']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Điện thoại của bé là người khách, nó chỉ biết gọi món. Ở xa có một cái quầy nhận phiếu, pha xong thì đưa lại. Không có quầy thì gọi mấy cũng không có trà.',
+  kid: ['Sao điện thoại không tự làm luôn mà phải hỏi chỗ khác ạ?',
+    ['Vì sổ đơn và giá tiền phải để chung một chỗ, ai cũng xem đúng một bản.', '“Để chung một chỗ thì không ai tự sửa được!”'],
+    ['Vì client gửi request lên server, server xử lý rồi trả response về.', '“Ri-quét là gì ạ?” Câu này đúng, nhưng chỉ là tên gọi. Na chưa biết thêm được gì.'],
+    ['Vì điện thoại quá yếu, không đủ sức tính nổi tiền của một ly trà đá.', '“Nhưng máy này chơi game được mà?” Điện thoại thừa sức tính. Cái cần là mọi người cùng xem một cuốn sổ.']],
+  gaps: [
+    ['Đông người gọi cùng lúc thì sao ạ?', 'Quầy làm được chừng ấy ly một lúc. Đông quá thì người sau phải chờ.', 'Bấm “3 khách cùng gọi”.'],
+    ['Khách tự ghi giá một đồng lên phiếu được không?', 'Ghi thì được, nên quầy không tin. Quầy luôn tự tra giá trong sổ của mình.'],
+    ['Khách ở xa thì có lâu hơn không?', 'Có. Phiếu phải đi tới quầy, trà phải đi ngược về, đường dài hơn thì lâu hơn.', 'Kéo “Khách ở” ra xa rồi bấm “Gọi món”.'],
+  ],
   when: ['Nhiều người dùng chung một nguồn dữ liệu', 'Cần giữ luật và dữ liệu ở nơi khách không sửa được', 'Hầu hết web và app đều bắt đầu từ đây'],
   cost: ['Server chết là mọi khách đều không dùng được', 'Mỗi lần hỏi đều tốn thời gian đi về trên mạng', 'Khách càng đông, server càng phải mạnh'],
   numbers: [['Đi về trong cùng thành phố', '~5 ms'], ['Đi về nửa vòng trái đất', '~200 ms']],
@@ -17,7 +28,7 @@ export default {
   ],
 
   demo(k) {
-    const { G, C } = k, X = 2.5, DIST = [{ x: -.9, ms: 5, fly: 420, t: 'cùng phố' }, { x: -2.5, ms: 40, fly: 750, t: 'khác tỉnh' }, { x: -4.1, ms: 200, fly: 1300, t: 'nước khác' }];
+    const { G, C } = k, X = 2.5, DIST = [{ x: -.9, ms: 5, fly: 420, t: 'cùng phố' }, { x: -2.5, ms: 40, fly: 750, t: 'khác tỉnh' }, { x: -4.1, ms: 200, fly: 1300, t: 'bên kia trái đất' }];
     k.platform(11.4, 6.2, '#f3dfe6', .14);
     // Quầy trà mở phía trước
     const p = [[G.box(3.7, 2.7, .14, .04), C.white, X, 1.48, -1.75], [G.box(3.7, .1, 2.4, .04), '#ffd9e4', X, .18, -.6], [G.box(3.2, .86, .62, .05), C.pink, X, .57, .3], [G.box(3.4, .1, .84, .04), C.wood, X, 1.04, .3], [G.box(.12, 2.7, .12, .03), C.white, X - 1.72, 1.48, .5], [G.box(.12, 2.7, .12, .03), C.white, X + 1.72, 1.48, .5],

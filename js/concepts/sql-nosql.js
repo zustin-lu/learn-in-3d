@@ -2,6 +2,17 @@
 export default {
   real: 'Sổ và thùng giấy',
   map: [['Bảng kẻ ô có tiêu đề cột', 'SQL, schema cố định'], ['Dây nối hai bảng', 'Khóa ngoại và JOIN'], ['Thùng giấy, tờ nào cũng được', 'NoSQL (document)'], ['Thêm thùng ở phòng khác', 'Chia ra nhiều máy']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Sổ kẻ ô thì dòng nào cũng đủ cột, cộng tổng dễ ợt. Thùng giấy thì tờ nào ghi gì cũng được, đầy thì thêm thùng, nhưng muốn cộng tổng phải mở hết các thùng.',
+  kid: ['Vậy cái nào xịn hơn ạ?',
+    ['Tùy việc. Cần tính tiền cho đúng thì dùng sổ, ghi thật nhiều thì dùng thùng.', '“Giống giày với dép, đi đâu mang đó!”'],
+    ['Tùy. SQL mạnh về ACID và JOIN, NoSQL thì schemaless và dễ scale hơn nhiều.', '“Xì-ki-ma là gì ạ?” Đúng, mà nghe xong Na vẫn không biết chọn. Nói việc nào hợp cái nào đi.'],
+    ['Thùng giấy luôn xịn hơn, vì nó mới hơn nên làm gì cũng nhanh hơn cuốn sổ.', '“Vậy sao ngân hàng vẫn dùng sổ ạ?” Vì sổ giữ tiền chắc hơn. Mới hơn không có nghĩa là hợp hơn.']],
+  gaps: [
+    ['Tự dưng muốn ghi thêm cỡ ly thì sao?', 'Sổ phải kẻ thêm một cột cho mọi dòng. Thùng thì tờ mới cứ ghi thêm vào.', 'Bấm “Thêm cột size”.'],
+    ['Muốn biết tháng này bán bao nhiêu thì sao?', 'Sổ cộng một cột là xong. Thùng thì phải mở hết ra rồi gộp lại.', 'Bấm “Báo cáo tổng”.'],
+    ['Giấy nhiều gấp mười thì sao ạ?', 'Thùng thì mua thêm thùng. Sổ thì phải đổi cuốn to hơn, hoặc vất vả tách ra.', 'Bấm “Tải gấp 10”.'],
+  ],
   when: ['SQL: tiền, đơn hàng, dữ liệu nhiều quan hệ', 'NoSQL: ghi cực nhiều, luôn truy cập theo khóa', 'NoSQL: mỗi bản ghi có hình dạng khác nhau'],
   cost: ['SQL: chia ra nhiều máy khó hơn', 'NoSQL: JOIN yếu, phải chép lặp dữ liệu', 'NoSQL: phải biết trước sẽ query kiểu gì'],
   numbers: [['Mặc định nên chọn', 'SQL'], ['SQL quen thuộc', 'PostgreSQL'], ['NoSQL quen thuộc', 'MongoDB']],
@@ -50,15 +61,15 @@ export default {
       k.note('SQL: thêm một cột cho cả bảng. NoSQL: chỉ tờ mới có size.');
       const g = crates[5]; g.visible = true; g.position.y = 2.6; const drop = k.move(g, { y: .14 }, 650, k.ease.bounce).then(() => { k.puff(g, { n: 12 }); k.stat('no', '1 tài liệu', 'good'); });
       heads[3].visible = true; heads[3].scale.setScalar(.01); await k.move(heads[3], { s: 1 }, 350, k.ease.back);
-      for (let r = 0; r < ROW; r++) { await k.tween(260, t => cell(r, 3, Math.max(.01, t)), k.ease.back); k.stat('sql', `${r + 1}/${ROW} dòng`, 'bad'); }
-      await drop; k.note('SQL phải ALTER TABLE, cả bảng cùng có cột mới. NoSQL chỉ tài liệu mới có size.');
+      for (let r = 0; r < ROW; r++) { await k.tween(260, t => cell(r, 3, Math.max(.01, t)), k.ease.back); k.stat('sql', 'sửa cả bảng', 'bad'); }
+      await drop; k.note('SQL phải ALTER TABLE, cả bảng cùng có cột mới, dòng cũ để trống. NoSQL chỉ tài liệu mới có size.');
     });
     const report = () => k.run(async () => {
       reset(); k.note('Mỗi khách đã mua bao nhiêu?'); await k.wait(700); let n = 0;
       const no = (async () => { for (let i = 0; i < 5; i++) { await k.move(crates[i].papers, { y: .5 }, 260, k.ease.back); k.stat('no', `mở ${i + 1} thùng`, 'bad'); await k.move(crates[i].papers, { y: 0 }, 200); } })();
       for (const w of wires) { w.visible = true; k.stat('sql', '1 câu JOIN', 'good'); await k.wait(280); }
       scan.visible = true; await k.tween(900, t => { n = Math.min(ROW - 1, Math.floor(t * ROW)); scan.position.set(TX - .35 - .23, ry(n), BZ + .06); }, k.ease.lin); scan.visible = false; await no;
-      k.note('SQL nối hai bảng trong một câu. NoSQL phải mở từng thùng rồi tự cộng.');
+      k.note('SQL nối hai bảng trong một câu. NoSQL cũng gom được, nhưng phải mở mọi thùng rồi gộp lại.');
     });
     const grow = () => k.run(async () => {
       reset(); k.note('Dữ liệu và lượt ghi tăng 10 lần…'); await k.wait(600);

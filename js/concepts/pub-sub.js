@@ -2,6 +2,17 @@
 export default {
   real: 'Đài phát thanh',
   map: [['Phát thanh viên', 'Publisher'], ['Kênh sóng', 'Topic'], ['Nhà có radio', 'Subscriber'], ['Mua thêm radio', 'Thêm bên nhận, bên phát không đổi']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Cô phát loa “Có đơn mới!” đúng một lần. Kho nghe thì đi lấy hàng, giao hàng nghe thì chuẩn bị xe. Cô không cần biết những ai đang nghe.',
+  kid: ['Sao cô không gọi điện cho từng người ạ?',
+    ['Vì thêm một người là thêm một cuộc gọi, ai bận máy là cô phải đứng chờ.', '“Nói một lần cho cả xóm nghe luôn!”'],
+    ['Vì publisher phải decouple với subscriber thì mới phát event rộng được.', '“Sấp-cờ-rai là bấm chuông hả ạ?” Đúng, nhưng Na chưa thấy vì sao gọi từng người lại dở.'],
+    ['Vì gọi điện thoại thì tốn tiền, còn phát loa thì không mất đồng nào cả.', '“Vậy gọi miễn phí thì gọi từng người ạ?” Vẫn không nên. Cái dở là cô phải nhớ và chờ từng người.']],
+  gaps: [
+    ['Nhà bé tắt radio lúc cô phát thì sao?', 'Nghe trực tiếp thì lỡ luôn. Có nơi ghi âm lại, bật lên là nghe tiếp từ chỗ dừng.', 'Bấm “Email hỏng” rồi “Có đơn mới”.'],
+    ['Thêm nhà nghe thì cô phải làm gì?', 'Không phải làm gì cả. Nhà đó tự mở radio đúng kênh.', 'Bấm “Thêm bên nhận”.'],
+    ['Khác gì dây treo phiếu trong bếp ạ?', 'Phiếu thì một người lấy là hết. Loa thì nhà nào cũng nghe được cùng một tin.'],
+  ],
   when: ['Một sự kiện mà nhiều dịch vụ cùng quan tâm', 'Hay có thêm bên nhận mới theo thời gian', 'Bên phát không cần biết ai đã xử lý xong'],
   cost: ['Khó lần theo một sự kiện đã đi qua những đâu', 'Mỗi bên xong một lúc: dữ liệu lệch nhau tạm thời', 'Đổi cấu trúc tin là đụng mọi bên nhận'],
   numbers: [['Phát 1 tin, 5 bên nhận', 'gửi 1 lần'], ['Công cụ quen thuộc', 'Kafka, SNS']],

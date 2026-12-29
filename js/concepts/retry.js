@@ -17,6 +17,17 @@ export function simulate(mode, rand = Math.random) {
 export default {
   real: 'Tổng đài bán vé',
   map: [['Máy bận, bấm gọi lại', 'Retry'], ['Mỗi lần chờ lâu gấp đôi', 'Exponential backoff'], ['Mỗi người chờ lệch nhau một chút', 'Jitter'], ['Gọi vài lần không được thì thôi', 'Max retries']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Gọi mua vé mà máy bận thì lát nữa gọi lại. Lần đầu chờ một chút, lần sau chờ lâu hơn. Mỗi người chờ lệch nhau, để đường dây khỏi nghẽn nữa.',
+  kid: ['Sao không gọi lại liên tục cho mau được ạ?',
+    ['Vì ai cũng gọi liên tục thì đường dây càng nghẽn, không ai gọi được.', '“Giống cả lớp cùng giơ tay la lên!”'],
+    ['Vì retry dồn dập làm tăng tải, phải có backoff kết hợp với jitter.', '“Dít-tơ là gì ạ?” Đúng, nhưng Na không thấy cảnh nghẽn. Kể chuyện cả nghìn người cùng gọi đi.'],
+    ['Vì gọi nhiều quá thì cái điện thoại của mình sẽ hết pin giữa chừng.', '“Cắm sạc rồi gọi tiếp được không ạ?” Không phải chuyện pin. Bên kia đang quá tải.']],
+  gaps: [
+    ['Sao phải chờ lệch nhau?', 'Cùng chờ đúng hai giây thì lại cùng gọi một lúc, nghẽn y như cũ.', 'So “Chờ dần” với “+ Lệch nhịp”.'],
+    ['Gọi mãi không được thì sao?', 'Vài lần thôi rồi dừng, báo cho người ta biết. Gọi hoài không giúp gì.', 'Bấm “Tổng đài sập”.'],
+    ['Người ta bảo “sai số rồi” thì có gọi lại không?', 'Không. Sai số thì gọi lại vẫn sai. Chỉ gọi lại khi máy bận.'],
+  ],
   when: ['Lỗi thoáng qua: rớt mạng, 503, 429', 'Việc gọi lại không gây hại (idempotent)', 'Còn thời gian trước khi khách bỏ đi'],
   cost: ['Retry dồn dập có thể đánh sập service vừa dậy', 'Khách chờ lâu hơn', 'Nhiều tầng cùng retry thì số lượt nhân lên'],
   numbers: [['Số lần thử thường dùng', '3 lần'], ['Chờ lần đầu', '~100 ms'], ['3 tầng, mỗi tầng gọi 3 lần', '27 lượt']],
@@ -67,7 +78,7 @@ export default {
         stats(); if (done === N) break;
       }
       await k.wait(300);
-      k.note(mode === 'now' ? 'Lúc nào cũng 12 cuộc dồn vào, tổng đài không ngóc đầu lên được.' : mode === 'back' ? 'Có khoảng nghỉ, nhưng cứ tới giờ là cả 12 người ùa vào cùng lúc.' : 'Sóng tan ra thành từng nhóm nhỏ, ai cũng gọi được.', mode === 'jit' ? 'good' : 'bad');
+      k.note(mode === 'now' ? 'Lúc nào cũng 12 cuộc dồn vào, tổng đài không ngóc đầu lên được.' : mode === 'back' ? 'Có khoảng nghỉ, nhưng cứ tới giờ là cả 12 người ùa vào cùng lúc.' : 'Sóng tan ra thành từng nhóm nhỏ, tổng đài nghe kịp.', mode === 'jit' ? 'good' : 'bad');
     });
     for (let i = 0; i < N * T; i++) cubes.color(i, C.red);
     k.run(async () => reset());

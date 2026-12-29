@@ -25,11 +25,12 @@ export class Board {
     on('pointerdown', e => this.down(e)); on('pointermove', e => this.move(e)); on('pointerup', e => this.up(e)); on('pointercancel', e => this.up(e, true));
     on('wheel', e => { e.preventDefault(); const [x, y] = this.loc(e); if (e.ctrlKey || e.metaKey) this.zoomAt(x, y, Math.exp(-clamp(e.deltaY, -50, 50) * .01)); else { this.v.x -= e.deltaX; this.v.y -= e.deltaY; this.tick(); } }, { passive: false });
     on('contextmenu', e => e.preventDefault());
+    on('mousedown', e => { if (this.commitName && !e.target.closest('input')) e.preventDefault(); }); // chạm đúp: chuột giả đến sau không được cướp focus của ô đổi tên
     on('focusin', e => { const id = e.target.dataset?.id; if (id && !this.g && this.sel?.id !== id) this.select({ t: 'n', id }); });
     if (!o.readonly) { this.key = e => this.keys(e); addEventListener('keydown', this.key); }
     this.ro = new ResizeObserver(() => { this.small = host.clientWidth < 600 || host.clientHeight < 420; host.classList.toggle('small', this.small); if (!this.fitted && host.clientWidth) { this.fitted = true; this.fit(); } this.tick(); }); this.ro.observe(host);
   }
-  destroy() { this.commitName?.(); removeEventListener('keydown', this.key); this.ro.disconnect(); cancelAnimationFrame(this.raf); this.host.textContent = ''; }
+  destroy() { this.commitName?.(); clearTimeout(this.kt); this.commit(); removeEventListener('keydown', this.key); this.ro.disconnect(); cancelAnimationFrame(this.raf); this.host.textContent = ''; }
 
   // ── Dữ liệu
   dump() { return { n: [...this.n.values()].map(n => [n.id, n.k, Math.round(n.x), Math.round(n.y), n.t]), e: this.e.map(e => [e.a, e.b]), p: this.p.map(p => p.d) }; }
@@ -43,7 +44,7 @@ export class Board {
     this.n.forEach(n => this.dirty.add(n.id)); this.select(null); this.tick();
   }
   commit() { const j = this.json(); if (j === this.hist[this.hi]) return; this.hist = [...this.hist.slice(Math.max(0, this.hi - 79), this.hi + 1), j]; this.hi = this.hist.length - 1; this.o.onChange?.(j); this.state(); }
-  undo(d = -1) { const i = this.hi + d; if (i < 0 || i >= this.hist.length) return; this.hi = i; this.load(this.hist[i]); this.o.onChange?.(this.hist[i]); this.state(); }
+  undo(d = -1) { clearTimeout(this.kt); this.commit(); const i = this.hi + d; if (i < 0 || i >= this.hist.length) return; this.hi = i; this.load(this.hist[i]); this.o.onChange?.(this.hist[i]); this.state(); }
   state() { this.o.onState?.({ mode: this.mode, sel: this.sel, undo: this.hi > 0, redo: this.hi < this.hist?.length - 1, count: this.n.size, from: this.from }); }
 
   makeNode(id, k, x, y, t) {
@@ -75,12 +76,12 @@ export class Board {
   link(a, b) { if (a === b || this.e.some(e => e.a === a && e.b === b)) return; this.makeEdge(a, b); this.dirty.add(b); this.tick(); this.commit(); }
   remove(s = this.sel) {
     if (!s) return;
-    if (s.t === 'n') { this.e = this.e.filter(e => { if (e.a !== s.id && e.b !== s.id) return true; e.g.remove(); return false; }); this.n.get(s.id)?.el.remove(); this.n.delete(s.id); }
+    if (s.t === 'n') { if (this.from === s.id) this.setFrom(null); this.e = this.e.filter(e => { if (e.a !== s.id && e.b !== s.id) return true; e.g.remove(); return false; }); this.n.get(s.id)?.el.remove(); this.n.delete(s.id); }
     if (s.t === 'e') { this.e = this.e.filter(e => e !== s.o); s.o.g.remove(); this.dirty.add(s.o.a); }
     if (s.t === 'p') { this.p = this.p.filter(p => p !== s.o); s.o.el.remove(); }
     this.select(null); this.commit(); this.tick();
   }
-  flip(e) { [e.a, e.b] = [e.b, e.a]; this.dirty.add(e.a); this.tick(); this.commit(); }
+  flip(e) { if (this.e.some(o => o.a === e.b && o.b === e.a)) return; [e.a, e.b] = [e.b, e.a]; this.dirty.add(e.a); this.tick(); this.commit(); }
   clear() { this.load(EMPTY); this.commit(); }
   rename(id) {
     const n = this.n.get(id); if (!n || this.commitName) return;
@@ -185,14 +186,14 @@ export class Board {
   }
 
   keys(e) {
-    if (e.target.closest?.('input,textarea,select,dialog,summary') || document.querySelector('dialog[open]')) return;
+    if (e.target.closest?.('input,textarea,select,dialog,summary') || document.querySelector('dialog[open], .iv-sample') || this.g) return;
     const cmd = e.metaKey || e.ctrlKey, k = e.key.toLowerCase(), node = this.sel?.t === 'n' && this.n.get(this.sel.id); let hit = true;
     if (cmd && k === 'z') this.undo(e.shiftKey ? 1 : -1); else if (cmd && k === 'y') this.undo(1); else if (cmd || e.altKey) hit = false;
     else if ((k === 'delete' || k === 'backspace') && this.sel) this.remove();
     else if (k === 'escape') { this.setMode('move'); this.select(null); } else if (k === 'v') this.setMode('move'); else if (k === 'p') this.setMode('pen'); else if (k === 'f') this.fit();
     else if (k === 'c') { if (node) this.setFrom(node.id); else this.setMode('link'); } else if (k === '+' || k === '=') this.zoom(1.2); else if (k === '-') this.zoom(1 / 1.2);
     else if (k === 'enter' && e.target.dataset?.id) { const id = e.target.dataset.id; if (this.from && this.from !== id) { const a = this.from; this.setFrom(null); this.link(a, id); } else if (!this.from) this.rename(id); }
-    else if (node && k.startsWith('arrow') && this.host.contains(document.activeElement)) { const s = e.shiftKey ? 40 : 8; if (k === 'arrowleft') node.x -= s; if (k === 'arrowright') node.x += s; if (k === 'arrowup') node.y -= s; if (k === 'arrowdown') node.y += s; this.dirty.add(node.id); this.tick(); this.commit(); } else hit = false;
+    else if (node && k.startsWith('arrow') && this.host.contains(document.activeElement)) { const s = e.shiftKey ? 40 : 8; if (k === 'arrowleft') node.x -= s; if (k === 'arrowright') node.x += s; if (k === 'arrowup') node.y -= s; if (k === 'arrowdown') node.y += s; this.dirty.add(node.id); this.tick(); clearTimeout(this.kt); this.kt = setTimeout(() => this.commit(), 400); } else hit = false;
     if (hit) e.preventDefault();
   }
 

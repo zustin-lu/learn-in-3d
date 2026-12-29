@@ -1,6 +1,17 @@
 export default {
   real: 'Cầu dao điện',
   map: [['Điện đang chạy', 'Closed: gọi bình thường'], ['Chập điện, cầu dao nhảy', 'Open: ngắt, trả lỗi ngay'], ['Gạt thử lại một lần', 'Half-open: thử vài lượt'], ['Đèn pin dự phòng', 'Fallback']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Trong nhà chập điện thì cầu dao tự nhảy, tắt điện để khỏi cháy nhà. Lát sau mình gạt thử, hết chập thì bật lại như thường.',
+  kid: ['Khác gì với cúp máy khi chờ lâu ạ?',
+    ['Cúp máy là sau khi đã chờ. Cầu dao thì biết bên kia hỏng nên khỏi gọi luôn.', '“Biết quán đóng cửa thì khỏi chạy ra!”'],
+    ['Timeout áp cho từng request, còn breaker đếm lỗi rồi fail fast cho cả cụm.', '“Phây-phát là gì ạ?” Đúng, nhưng Na chưa phân biệt được. Thử kể: một cái phải chờ, một cái thì không.'],
+    ['Giống hệt nhau, chỉ là hai cái tên khác nhau của cùng một việc mà thôi.', '“Vậy học một cái thôi ạ?” Khác nhau: cúp máy vẫn tốn công chờ mỗi lần, cầu dao thì không gọi nữa.']],
+  gaps: [
+    ['Sao biết lúc nào nối lại được?', 'Lát sau cho đi thử một hai lượt. Được thì nối, không được thì ngắt tiếp.', 'Bấm “Sửa xong” rồi chờ một chút.'],
+    ['Đang ngắt mà có khách cần thì sao?', 'Trả lời tạm bằng thứ có sẵn, như danh sách món bán chạy hôm qua.', 'Chọn “Có cầu dao”, bấm “Dịch vụ hỏng”.'],
+    ['Lỗi có một lần mà ngắt luôn ạ?', 'Không. Lỗi nhiều trong một lúc mới ngắt, không thì cứ chập chờn hoài.'],
+  ],
   when: ['Gọi service hoặc bên thứ ba hay chập chờn', 'Có câu trả lời thay thế chấp nhận được', 'Muốn service hỏng có thời gian hồi phục'],
   cost: ['Phải chọn ngưỡng ngắt và thời gian chờ', 'Ngưỡng quá nhạy thì ngắt oan', 'Fallback cũng phải được viết và kiểm thử'],
   numbers: [['Ngưỡng ngắt hay dùng', '~50% lỗi'], ['Chờ trước khi thử lại', '~30 giây']],
@@ -11,7 +22,7 @@ export default {
     ['20 máy thì trạng thái cầu dao để ở đâu?', 'Thường mỗi máy tự giữ, đơn giản và đủ tốt. Dùng chung qua Redis thì đồng bộ hơn nhưng thêm một chỗ có thể hỏng.'],
   ],
   quiz: [
-    { q: 'Cầu dao đang ở trạng thái open. Một request mới tới thì sao?', a: ['Gọi service kia như bình thường', 'Trả fallback ngay, không gọi', 'Xếp hàng chờ service hồi phục'], ok: 1, why: 'Open nghĩa là đã ngắt. Trả lời ngay để không giữ thread và để bên kia được nghỉ.' },
+    { q: 'Cầu dao đang ở trạng thái ngắt (open). Một request mới tới thì sao?', a: ['Gọi service kia như bình thường', 'Trả câu dự phòng ngay, không gọi', 'Xếp hàng chờ service hồi phục'], ok: 1, why: 'Open nghĩa là đã ngắt. Trả lời ngay để không giữ thread và để bên kia được nghỉ.' },
     { q: 'Ở half-open, lượt gọi thử bị lỗi. Cầu dao làm gì?', a: ['Quay về open, chờ thêm', 'Chuyển sang closed luôn', 'Thử liên tục tới khi được'], ok: 0, why: 'Bên kia chưa khỏe. Ngắt tiếp thêm một khoảng rồi mới thử lại.' },
     { q: 'Service gợi ý sản phẩm hỏng. Fallback nào hợp lý nhất?', a: ['Báo lỗi 500 cho cả trang', 'Bắt khách chờ tới khi khỏe', 'Hiện danh sách bán chạy lưu sẵn'], ok: 2, why: 'Gợi ý chỉ là phần phụ. Khách vẫn mua được hàng, chỉ thấy danh sách kém hợp gu hơn một chút.' },
   ],

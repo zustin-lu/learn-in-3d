@@ -1,6 +1,17 @@
 export default {
   real: 'Chuyển tiền giữa hai két',
   map: [['Trừ két A và cộng két B', 'Các lệnh trong một transaction'], ['Sổ ghi trước khi làm', 'Write-ahead log (WAL)'], ['Ký tên chốt sổ', 'COMMIT'], ['Trả tiền về két cũ', 'ROLLBACK']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Chuyển ba đồng từ két này sang két kia. Vừa lấy ra thì cúp điện, chưa kịp bỏ vào. May là mình có luật: chưa ký chốt sổ thì coi như chưa lấy, trả hết về chỗ cũ.',
+  kid: ['Cúp điện giữa chừng thì mấy đồng đó đi đâu ạ?',
+    ['Về lại két cũ. Chưa ký chốt sổ thì coi như chưa hề chuyển đồng nào.', '“Như chơi lại từ đầu ván!”'],
+    ['Được rollback nhờ write-ahead log, đúng như tính atomicity trong ACID.', '“Rôn-bách là bánh gì ạ?” Đúng, nhưng Na không biết tiền ở đâu. Trả lời thẳng: tiền về két cũ.'],
+    ['Mất luôn, đành chịu thôi, lần sau nhớ chờ có điện rồi hãy chuyển tiền.', '“Vậy ai đền ạ?” Mất tiền là khi làm rời từng bước. Gói chung một lần thì không mất đồng nào.']],
+  gaps: [
+    ['Làm từng bước riêng thì sao ạ?', 'Lấy ra rồi mà chưa kịp bỏ vào thì tiền biến mất khỏi cả hai két.', 'Chọn “Làm rời” và “Cúp điện”, bấm “Chuyển 3 đồng”.'],
+    ['Ký tên xong rồi mới cúp điện thì sao?', 'Không mất. Việc đã ghi vào sổ từ trước, có điện lại thì làm nốt theo sổ.'],
+    ['Hai người cùng lấy đồng cuối cùng thì sao?', 'Người tới trước khóa két lại. Người sau chờ, đếm lại rồi mới được lấy.'],
+  ],
   when: ['Tiền, tồn kho, đặt chỗ', 'Nhiều bảng phải đổi cùng nhau', 'Không được phép để dữ liệu dở dang'],
   cost: ['Giữ khóa nên lệnh khác sửa cùng dòng phải chờ', 'Transaction dài dễ gây deadlock', 'Khó làm khi dữ liệu nằm ở nhiều database'],
   numbers: [['Một transaction nên dài', '< 100 ms'], ['Mức mặc định Postgres', 'Read Committed']],
@@ -73,7 +84,7 @@ export default {
         { type: 'btn', id: 'go', label: 'Chuyển 3 đồng', main: true },
       ],
       hello: 'Bấm “Chuyển 3 đồng” và xem điện cúp giữa chừng.',
-      on(id, v) { if (id === 'tx') setTx(v === 'yes'); if (id === 'cut') { cut = v === 'yes'; k.run(async () => reset()); } if (id === 'go') go(); },
+      on(id, v) { if (id === 'tx') { setTx(v === 'yes'); k.note(v === 'yes' ? 'Hai bước buộc làm một. Chuyển lại xem tổng tiền.' : 'Hai bước làm rời. Chuyển thử xem tổng tiền.'); } if (id === 'cut') { cut = v === 'yes'; k.run(async () => reset()); } if (id === 'go') go(); },
     };
   },
 };

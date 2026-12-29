@@ -9,7 +9,7 @@ const MAX = { ask: 20, est: 10, data: 10, draw: 45, deep: 15 };
 const PART = [['ask', 'Hỏi rõ yêu cầu'], ['est', 'Ước lượng'], ['data', 'API và dữ liệu'], ['draw', 'Vẽ hệ thống'], ['deep', 'Đào sâu']];
 const LEVEL = ['', 'Dễ', 'Vừa', 'Khó'], COLOR = ['', KINDS.svc.c, KINDS.client.c, KINDS.cache.c], LIST = [...PROBLEMS].sort((a, b) => a.level - b.level);
 const FREE = 'tu-do';
-let opened = null; // giữ đề đang mở khi người học ghé Sổ tay rồi quay lại
+let opened = null, clock0 = 0; // giữ đề đang mở khi người học ghé Sổ tay rồi quay lại
 
 const total = r => Object.values(r?.parts || {}).reduce((a, b) => a + b, 0);
 const save = (id, fn) => update(s => { const r = s.iv[id] = { best: 0, step: 0, ...s.iv[id] }; r.parts ||= {}; fn(r); });
@@ -18,13 +18,13 @@ function score(id, part, ratio) {
   save(id, r => { r.parts[part] = Math.round(MAX[part] * ratio); r.best = Math.max(r.best, total(r)); });
   const gain = S.iv[id].best - before; if (gain > 0) award(Math.ceil(gain / 2));
 }
-const num = n => n >= 1e9 ? (n / 1e9).toLocaleString('vi', { maximumFractionDigits: 1 }) + ' tỷ' : n >= 1e6 ? (n / 1e6).toLocaleString('vi', { maximumFractionDigits: 1 }) + ' triệu' : n >= 1e4 ? Math.round(n / 1e3).toLocaleString('vi') + ' nghìn' : n >= 10 ? Math.round(n).toLocaleString('vi') : n.toLocaleString('vi', { maximumFractionDigits: 1 });
+const num = n => n >= 1e9 ? (n / 1e9).toLocaleString('vi', { maximumFractionDigits: 1 }) + ' tỷ' : n >= 1e6 ? (n / 1e6).toLocaleString('vi', { maximumFractionDigits: 1 }) + ' triệu' : n >= 1e4 ? Math.round(n / 1e3).toLocaleString('vi') + ' nghìn' : n >= 10 ? Math.round(n).toLocaleString('vi') : n > 0 && n < .1 ? 'dưới 0,1' : n.toLocaleString('vi', { maximumFractionDigits: 1 });
 const bytes = kb => { let i = 0; while (kb >= 1000 && i < 5) { kb /= 1000; i++; } return kb < 1 && !i ? Math.round(kb * 1000) + ' byte' : kb.toLocaleString('vi', { maximumFractionDigits: kb < 10 ? 1 : 0 }) + ' ' + ['KB', 'MB', 'GB', 'TB', 'PB', 'EB'][i]; };
 const Pic = ({ d, c, s = 20 }) => html`<i class="iv-ki" style=${`background:${c}`}><svg viewBox="0 0 24 24" width=${s} height=${s} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${d} /></svg></i>`;
 
 export function Interview() {
-  const s = useStore(), [id, set] = useState(opened), pick = x => { opened = x; set(x); };
-  if (id === FREE) return html`<main class="iv"><header class="iv-top"><button class="iconbtn" aria-label="Về danh sách đề" onClick=${() => pick(null)}><${Icon} n="back" /></button><b class="iv-name">Bảng trắng tự do</b><${Clock} step=${3} /></header><${Draw} id=${FREE} /></main>`;
+  const s = useStore(), [id, set] = useState(opened), pick = x => { opened = x; clock0 = 0; set(x); };
+  if (id === FREE) return html`<main class="iv"><header class="iv-top"><button class="iconbtn" aria-label="Về danh sách đề" onClick=${() => pick(null)}><${Icon} n="back" /></button><b class="iv-name">Bảng trắng tự do</b><${Clock} /></header><${Draw} id=${FREE} /></main>`;
   const p = PROBLEMS.find(x => x.id === id); if (p) return html`<${Session} key=${id} p=${p} r=${s.iv[id] || {}} close=${() => pick(null)} open=${pick} />`;
   const done = PROBLEMS.filter(x => (s.iv[x.id]?.best || 0) >= 70).length;
   return html`<main class="page"><h1>Phòng phỏng vấn</h1><p class="lead">Chọn một đề và làm như thật: hỏi, tính, vẽ, bảo vệ. ${done ? `Bạn đã vững ${done}/12 đề.` : 'Bắt đầu từ đề dễ.'}</p>
@@ -32,11 +32,11 @@ export function Interview() {
     <ul class="iv-grid">${LIST.map(x => { const b = s.iv[x.id]?.best || 0, going = s.iv[x.id]?.step > 0; return html`<li key=${x.id}><button class="iv-card" onClick=${() => pick(x.id)}><${Pic} d=${x.ic} c=${COLOR[x.level]} s=${26} /><span class="iv-cn">${x.name}</span><span class="iv-ct">${x.tests}</span><span class="iv-cf"><em class=${'iv-l' + x.level}>${LEVEL[x.level]}</em>${b ? html`<b>${b} điểm</b>` : going ? html`<b>Đang làm</b>` : null}</span></button></li>`; })}</ul></main>`;
 }
 function Clock({ step }) {
-  const [t0, setT0] = useState(0), [now, setNow] = useState(0);
+  const [t0, put] = useState(clock0), setT0 = v => { clock0 = v; put(v); }, [now, setNow] = useState(Date.now());
   useEffect(() => { if (!t0) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [t0]);
   if (!t0) return html`<button class="iv-clock" onClick=${() => { sfx('tap'); setT0(Date.now()); setNow(Date.now()); }}><${Icon} n="clock" s=${18} />Bấm giờ 45 phút</button>`;
-  const left = Math.max(0, 2700 - Math.floor((now - t0) / 1000)), plan = 60 * STEPS.slice(0, step + 1).reduce((a, b) => a + b[1], 0), late = 2700 - left > plan;
-  return html`<button class=${cx('iv-clock on', late && 'late')} onClick=${() => setT0(0)} aria-label="Tắt đồng hồ"><${Icon} n="clock" s=${18} /><b>${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</b><span>${!left ? 'Hết giờ' : late ? 'Nên sang bước sau' : `Xong bước này khi còn ${45 - plan / 60} phút`}</span></button>`;
+  const left = Math.max(0, 2700 - Math.floor((now - t0) / 1000)), plan = 60 * STEPS.slice(0, step + 1).reduce((a, b) => a + b[1], 0), late = step != null && 2700 - left > plan;
+  return html`<button class=${cx('iv-clock on', late && 'late')} onClick=${() => setT0(0)} aria-label="Tắt đồng hồ"><${Icon} n="clock" s=${18} /><b>${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</b><span>${!left ? 'Hết giờ' : step == null ? 'Còn lại' : late ? 'Nên sang bước sau' : `Xong bước này khi còn ${45 - plan / 60} phút`}</span></button>`;
 }
 
 function Session({ p, r, close, open }) {
@@ -78,7 +78,7 @@ function Est({ p, parts, next }) {
     <div class="iv-est"><div class="iv-rs">${R('iv-dau', e.dauL || 'Người dùng mỗi ngày (DAU)', num(dau), 3, 9, .05, d, setD)}${R('iv-per', e.perL, num(per), 1, e.perMax, Math.max(1, Math.round(e.perMax / 200)), per, setPer)}${R('iv-kb', e.kbL, bytes(kb), Math.log10(e.kb) - 1, Math.log10(e.kb) + 1, .05, k, setK)}</div>
       <dl class="iv-out2"><div><dt>Trung bình</dt><dd>${num(avg)}<small>/giây</small></dd><p>${num(dau)} × ${num(per)} ÷ 86.400</p></div>${!e.flat && html`<div class="hot"><dt>Giờ cao điểm</dt><dd>${num(avg * 3)}<small>/giây</small></dd><p>Lấy trung bình × 3</p></div>`}
         ${e.live ? html`<div><dt>Giữ trong RAM</dt><dd>${bytes(dau * kb)}</dd><p>Chỉ giữ bản mới nhất, ghi đè</p></div>` : html`<div><dt>Thêm mỗi năm</dt><dd>${bytes(w * kb * 365)}</dd><p>${e.ratio > 1 ? `Đọc:ghi = ${num(e.ratio)}:1, ghi ${num(w)}/ngày` : `Ghi ${num(w)} lần/ngày`}</p></div>`}</dl></div>
-    <h2>Con số này bảo bạn làm gì?</h2><${Quiz} q=${e.quiz} onDone=${ok => { if (parts.est == null) score(p.id, 'est', +ok); }} foot=${html`<div class="iv-next">${next}</div>`} />`;
+    <h2>Con số này bảo bạn làm gì?</h2><${Quiz} q=${e.quiz} onDone=${ok => { if (ok || parts.est == null) score(p.id, 'est', +ok); }} foot=${html`<div class="iv-next">${next}</div>`} />`;
 }
 
 // 3. API và dữ liệu
@@ -87,7 +87,7 @@ function Data({ p, parts, next }) {
   const box = (t, tip, on, set, list) => html`<section class="iv-rev"><h2>${t}</h2>${on ? html`<ul class="iv-code">${list.map(x => html`<li key=${x}><code>${x}</code></li>`)}</ul>` : html`<p>${tip}</p>${p.level === 1 && html`<p class="hint">Ví dụ một dòng, bạn nói tiếp phần còn lại:</p><ul class="iv-code"><li><code>${list[0]}</code></li></ul>`}<button class="btn soft" onClick=${() => { sfx('pop'); set(true); }}><${Icon} n="eye" s=${18} />Tôi nói xong, mở đáp án</button>`}</section>`;
   return html`<h1>Nói thành tiếng trước, mở sau</h1><p class="hint">Tự nói ra được mới nhớ lâu. Không cần trùng từng chữ với đáp án.</p>
     <div class="iv-two">${box('API chính', `“${p.scope.yes[0]}” gọi API nào, gửi gì, nhận gì? Kể 2 đến 3 cái.`, a, setA, p.api)}${box('Dữ liệu', 'Lưu những bảng nào? Khóa của từng bảng là gì?', b, setB, p.data)}</div>
-    <h2>Một lựa chọn phải bảo vệ được</h2><${Quiz} q=${p.dataQuiz} onDone=${ok => { if (parts.data == null) score(p.id, 'data', +ok); }} foot=${html`<div class="iv-next">${next}</div>`} />`;
+    <h2>Một lựa chọn phải bảo vệ được</h2><${Quiz} q=${p.dataQuiz} onDone=${ok => { if (ok || parts.data == null) score(p.id, 'data', +ok); }} foot=${html`<div class="iv-next">${next}</div>`} />`;
 }
 
 // 4. Vẽ

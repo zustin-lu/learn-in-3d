@@ -27,7 +27,7 @@ export const ease = {
   bounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; },
 };
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const v3 = new THREE.Vector3();
 
@@ -53,10 +53,9 @@ export class Stage {
 
     const s = this.scene = new THREE.Scene();
     s.background = new THREE.Color(PAL.bg);
-    const pm = new THREE.PMREMGenerator(r);
-    s.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+    const env = () => { const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); this.shadowFrames = 3; };
+    env(); r.domElement.addEventListener('webglcontextrestored', env);
     s.environmentIntensity = .55;
-    pm.dispose();
     this.camera = new THREE.PerspectiveCamera(28, 1, .5, 200);
     const sun = this.sun = new THREE.DirectionalLight('#fff1dc', 2.2);
     sun.castShadow = true;
@@ -181,7 +180,7 @@ export class Stage {
       for (const h of ray.intersectObjects(this.view.taps, true)) { let o = h.object; while (o && !o.userData.tap) o = o.parent; if (o && o.visible) return o; }
       return null;
     };
-    el.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) moved = 0; pinch = 0; try { el.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } });
+    el.addEventListener('pointerdown', e => { if (e.isPrimary) pts.clear(); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) moved = 0; pinch = 0; try { el.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } });
     el.addEventListener('pointermove', e => {
       const p = pts.get(e.pointerId);
       if (!p) { const now = performance.now(); if (e.pointerType === 'mouse' && now - hov > 60) { hov = now; el.style.cursor = pick(e) ? 'pointer' : 'grab'; } return; }

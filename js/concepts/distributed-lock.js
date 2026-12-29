@@ -2,6 +2,17 @@
 export default {
   real: 'Rạp chiếu phim',
   map: [['Hai quầy vé', 'Hai server'], ['Ghế G7', 'Dữ liệu dùng chung'], ['Chìa khóa trên bảng', 'Lock trong Redis'], ['Đồng hồ trả chìa', 'TTL của khóa']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Hai cô bán vé cùng nhìn một cái ghế. Luật là phải lấy chìa khóa trên bảng mới được bán, mà chìa chỉ có một. Cô nào cầm lâu quá thì chìa tự về lại bảng.',
+  kid: ['Sao không hỏi “ghế còn trống không” rồi bán luôn ạ?',
+    ['Vì hai cô hỏi cùng lúc thì cùng nghe “còn trống”, rồi bán trùng một ghế.', '“Hai người ngồi chung một ghế hả!”'],
+    ['Vì bước kiểm tra rồi ghi không atomic nên hai node dễ dính race condition.', '“A-tô-mích là gì ạ?” Đúng, nhưng Na chưa thấy sai chỗ nào. Kể hai cô hỏi cùng một lúc đi.'],
+    ['Vì cái ghế không biết trả lời, hỏi bao nhiêu lần thì nó cũng im re thôi.', '“Hỏi cuốn sổ chứ ai hỏi ghế ạ?” Hỏi sổ thì được, nhưng hai cô hỏi cùng lúc vẫn bán trùng.']],
+  gaps: [
+    ['Cô cầm chìa mà ngất thì sao?', 'Hết giờ thì chìa tự về bảng, cô kia lấy được.', 'Chọn “Có khóa”, bấm “A bị treo”.'],
+    ['Cô ngất rồi tỉnh dậy, tưởng vẫn còn chìa thì sao?', 'Nguy hiểm: hai cô cùng bán. Nên mỗi lần phát chìa có một số tăng dần, sổ chỉ nhận số mới nhất.', 'Kéo “TTL (giây)” xuống nhỏ, bấm “A bị treo”.'],
+    ['Cho chìa tự về thật nhanh cho chắc được không?', 'Không. Làm chưa xong mà chìa đã về thì người khác chen vào.'],
+  ],
   when: ['Nhiều server cùng sửa một thứ có hạn', 'Việc chỉ nên có một máy chạy cùng lúc (cron)', 'Khóa của một database không bao hết được'],
   cost: ['Người đến sau phải chờ, giảm tốc độ', 'Kho khóa hỏng thì ai cũng kẹt', 'TTL ngắn quá: khóa rơi khi việc chưa xong'],
   numbers: [['Lệnh Redis', 'SET k v NX PX'], ['Giữ ghế khi trả tiền', '~5–10 phút'], ['TTL cho việc ngắn', '~5–30 giây']],
@@ -12,7 +23,7 @@ export default {
     ['Có cách nào không cần khóa?', 'Có: UPDATE ghế SET chủ = A WHERE chủ IS NULL, hoặc unique constraint, hoặc so version (optimistic lock). Cùng một database thì ưu tiên cách này.'],
   ],
   quiz: [
-    { q: 'Vì sao khóa phải có TTL?', a: ['Để máy giữ khóa bị treo thì khóa vẫn tự nhả', 'Để Redis đọc khóa nhanh hơn', 'Để nhiều máy cùng giữ được khóa'], ok: 0, why: 'Không có hạn thì một máy chết là ghế bị khóa mãi mãi.' },
+    { q: 'Vì sao khóa phải có TTL?', a: ['Để khóa tự nhả khi máy bị treo', 'Để Redis đọc khóa nhanh hơn', 'Để nhiều máy cùng giữ được khóa'], ok: 0, why: 'Không có hạn thì một máy chết là ghế bị khóa mãi mãi.' },
     { q: 'Hai server cùng đọc “ghế trống” rồi cùng ghi. Lỗi này tên gì?', a: ['Deadlock', 'Race condition', 'Cache miss'], ok: 1, why: 'Kết quả phụ thuộc ai chạy trước. Kiểm tra và ghi phải là một thao tác liền nhau.' },
     { q: 'Việc xử lý mất ~8 giây, TTL đặt 3 giây. Chuyện gì dễ xảy ra?', a: ['Khóa hết hạn sớm, máy khác chen vào', 'Việc tự chạy nhanh hơn', 'Redis từ chối tạo khóa'], ok: 0, why: 'TTL phải dài hơn thời gian làm việc, hoặc phải gia hạn khóa giữa chừng.' },
   ],

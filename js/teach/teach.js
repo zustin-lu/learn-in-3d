@@ -1,0 +1,65 @@
+// Dạy lại (kỹ thuật Feynman): kể cho bé Na 7 tuổi, bé hỏi vặn để lộ chỗ hổng, vá, rồi kể gọn.
+import { html, useEffect, useRef, useState, Icon, Quiz, cx, sfx } from '../ui/bits.js';
+import { S, review, update } from '../store.js';
+import { FACTS, ROOT, hard, words } from './roots.js';
+
+const FACE = { hoi: 'M18.500 30.500q3.500 2.500 7 0', ngo: 'M19 31.500h6', vui: 'M17 29q5 6.500 10 0z' };
+/** mood: hoi | ngo | vui */
+export const Na = ({ mood = 'hoi', s = 56 }) => html`<svg class=${'na ' + mood} width=${s} height=${s} viewBox="0 0 44 44" aria-hidden="true"><circle cx="6.500" cy="19" r="5.500" fill="#5a4638"/><circle cx="37.500" cy="19" r="5.500" fill="#5a4638"/><path d="M11 13l-3.500 2.500M33 13l3.500 2.500" stroke="#d98a76" stroke-width="3.500" stroke-linecap="round"/><circle cx="22" cy="23" r="15" fill="#f3cfae"/><path d="M7 21.500C7.500 11 14 6 22 6s14.500 5 15 15.500C31 20 27 17 25 12.500 21.500 17.500 14 21 7 21.500z" fill="#5a4638"/><g fill="#2f3d37"><circle cx="16.500" cy="24.500" r="1.700"/><circle cx="27.500" cy="24.500" r="1.700"/></g><circle cx="12.500" cy="28.500" r="2.200" fill="#e9a78f" opacity=".7"/><circle cx="31.500" cy="28.500" r="2.200" fill="#e9a78f" opacity=".7"/>${mood === 'ngo' && html`<path d="M14.500 20.500l4-1.500M29.500 20.500l-4-1.500" stroke="#5a4638" stroke-width="1.500" stroke-linecap="round"/>`}<path d=${FACE[mood]} fill=${mood === 'vui' ? '#b5513e' : 'none'} stroke="#8a4a38" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+export const Says = ({ mood, children }) => html`<div class="says"><${Na} mood=${mood} /><p><span class="vh">Bé Na: </span>${children}</p></div>`;
+
+/** Vì sao phải có nó: đoán trước, rồi mở chuỗi suy luận từ sự thật gốc. */
+export const Why = ({ id }) => html`<details class="root" key=${id}><summary onClick=${() => sfx('tap')}>Vì sao phải có nó? Đoán thử rồi mở<${Icon} n="next" s=${16} /></summary><div>${ROOT[id][0].map(f => html`<p key=${f}><b>${FACTS[f][0]}</b>${FACTS[f][1]}</p>`)}<p class="so">${ROOT[id][1]}</p></div></details>`;
+
+/** Bé Na hỏi một câu, chọn cách trả lời: dễ hiểu, đúng mà toàn tên gọi, hoặc sai. */
+export function KidQuiz({ c, onDone, foot }) {
+  const [mood, setMood] = useState('hoi'), [q] = useState(() => { const [ask, ...o] = c.kid; return { q: ask, a: o.map(x => x[0]), r: o.map(x => x[1]), tag: ['Na hiểu rồi.', 'Đúng, mà Na chưa hiểu.', 'Na thấy lạ.'], ok: 0 }; });
+  return html`<${Quiz} q=${q} foot=${foot} head=${html`<${Says} mood=${mood}>${q.q}</${Says}>`} onDone=${ok => { setMood(ok ? 'vui' : 'ngo'); onDone(ok); }} />`;
+}
+
+/** Một câu hỏi vặn: trả lời thành tiếng, mở ra so, tự chấm. */
+export function Probe({ g, on }) {
+  const [open, setOpen] = useState(false);
+  return html`<${Says} mood="hoi">${g[0]}</${Says}>${open
+    ? html`<div class="why good" role="status">${g[1]}</div><p class="hint">Bạn nói được ý này không? Khác chữ cũng tính.</p><div class="row two"><button class="btn soft" onClick=${() => { sfx('bad'); on(false); }}>Còn vướng</button><button class="btn main" onClick=${() => { sfx('good'); on(true); }}>Nói được</button></div>`
+    : html`<p class="hint">Trả lời thành tiếng, dùng lời thường, rồi mở ra so.</p><button class="btn main wide" onClick=${() => { sfx('pop'); setOpen(true); }}><${Icon} n="eye" s=${18} />Trả lời xong, mở ra so</button>`}`;
+}
+
+const FEEL = ['Mơ hồ', 'Tạm ổn', 'Dạy được'];
+const Feel = ({ t, v, on }) => html`<fieldset class="feel"><legend>${t}</legend>${FEEL.map((f, i) => html`<button type="button" key=${i} aria-pressed=${v === i} onClick=${() => { sfx('tap'); on(i); }}>${f}</button>`)}</fieldset>`;
+const Gaps = ({ c, list }) => html`<ul class="fix">${list.map(i => c.gaps[i]).map(([q, a, see]) => html`<li key=${q}><b>${q}</b><span>${a}</span>${see && html`<small><${Icon} n="eye" s=${16} />${see}</small>`}</li>`)}</ul>`;
+
+const draft = {}; // giữ lời đang kể khi người học qua tab khác xem lại
+const START = { step: 0, txt: '', a: null, b: null, i: 0, gaps: [], model: false };
+const STEPS = ['Học', 'Kể', 'Chỗ hổng', 'Kể gọn'];
+export function Teach({ c, done }) {
+  const old = S.teach[c.id], [d, setD] = useState(() => draft[c.id] || { ...START, step: old ? 3 : 0 }), put = o => setD(draft[c.id] = { ...d, ...o });
+  const jar = hard(d.txt).slice(0, 4), n = words(d.txt), box = (ph, rows) => html`<textarea id="ke" rows=${rows} maxlength="700" aria-label="Lời kể của bạn" placeholder=${ph} value=${d.txt} onInput=${e => put({ txt: e.target.value })}></textarea>`;
+  // Sang bước mới thì kéo bước đó lên đầu bảng; lúc vừa mở chỉ làm vậy khi bảng thấp (điện thoại)
+  const top = useRef(null), first = useRef(true);
+  useEffect(() => { const b = top.current.closest('.pbody'), was = first.current; first.current = false; if (b && !(was && b.clientHeight > 420)) b.scrollTop += top.current.getBoundingClientRect().top - b.getBoundingClientRect().top - 4; }, [d.step, d.i]);
+  const save = () => { sfx('win'); update(s => { s.teach[c.id] = { t: Date.now(), txt: d.txt.trim(), gaps: d.gaps, a: d.a, b: d.b }; }); review(c.id + ':day', !d.gaps.length); delete draft[c.id]; setD({ ...START, step: 3 }); };
+  const again = () => { sfx('tap'); put({ ...START, txt: old.txt }); };
+  const body = [
+    () => html`<${Says} mood="hoi">“${c.vi}” là gì ạ?</${Says}>
+      <p class="hint">Bé Na 7 tuổi, chưa biết gì về máy tính. Chỗ nào bạn kể bị vấp, chỗ đó bạn chưa hiểu hẳn.</p>
+      <${Feel} t="Trước khi kể, bạn thấy mình hiểu tới đâu?" v=${d.a} on=${a => put({ a })} />
+      ${box('Giống như…', 4)}<p class="hint">Gõ vài câu, hoặc nói thành tiếng rồi bấm tiếp.</p>
+      <button class="btn main wide" onClick=${() => { sfx('pop'); put({ step: 1, i: 0, gaps: [] }); }}>Kể xong, Na hỏi đi<${Icon} n="next" s=${18} /></button>`,
+    () => html`${d.i === 0 && jar.length > 0 && html`<div class="hard"><${Says} mood="ngo">${jar.map(([w], i) => (i ? ', ' : '') + `“${w}”`).join('')} là gì ạ?</${Says}><dl>${jar.map(([w, e]) => html`<div key=${w}><dt>${w}</dt><dd>${e}</dd></div>`)}</dl><button class="btn soft" onClick=${() => put({ step: 0 })}><${Icon} n="undo" s=${17} />Sửa lời kể</button></div>`}
+      <p class="hint">Na hỏi vặn, câu ${d.i + 1} trên ${c.gaps.length}</p>
+      <${Probe} key=${d.i} g=${c.gaps[d.i]} on=${ok => { const gaps = ok ? d.gaps : [...d.gaps, d.i], end = d.i + 1 >= c.gaps.length; put({ gaps, i: end ? 0 : d.i + 1, step: end ? 2 : 1 }); }} />`,
+    () => html`${d.gaps.length ? html`<h2>Vá ${d.gaps.length} chỗ hổng trước</h2><${Gaps} c=${c} list=${d.gaps} />` : html`<${Says} mood="vui">Na gần hiểu hết rồi!</${Says}>`}
+      <h2>Giờ kể lại, ngắn hơn</h2>${box('Hai ba câu, không từ khó.', 4)}
+      <p class="hint">${n > 45 ? `${n} chữ. Thử bớt còn 45 chữ.` : jar.length ? `Còn từ khó: ${jar.map(x => x[0]).join(', ')}.` : 'Kể được trong hai ba câu là đã nắm được phần lõi.'}</p>
+      ${d.model ? html`<p class="hint">Một cách kể</p><blockquote class="say">${c.plain}</blockquote>` : html`<button class="btn soft" onClick=${() => { sfx('pop'); put({ model: true }); }}><${Icon} n="eye" s=${18} />Kể xong, xem một cách kể</button>`}
+      <${Feel} t="Giờ bạn thấy mình hiểu tới đâu?" v=${d.b} on=${b => put({ b })} />
+      <button class="btn main wide" onClick=${save}><${Icon} n="check" s=${18} />Lưu lời kể</button>`,
+    () => html`<${Says} mood="vui">${old.gaps.length ? 'Na hiểu rồi! Mấy chỗ kia mai Na hỏi lại nha.' : 'Na hiểu rồi! Na đi kể cho bạn Na nghe đây.'}</${Says}>
+      <p class="hint">${old.txt ? 'Lời kể của bạn' : 'Một cách kể'}</p><blockquote class="say">${old.txt || c.plain}</blockquote>
+      ${old.a !== null && old.b !== null && html`<p class="shift"><span>Trước khi kể: <b>${FEEL[old.a]}</b></span><${Icon} n="next" s=${16} /><span>Sau khi kể: <b>${FEEL[old.b]}</b></span></p>${old.b < old.a && html`<p class="hint">Tụt xuống là chuyện tốt: kể ra mới thấy chỗ mình tưởng đã hiểu.</p>`}`}
+      ${old.gaps.length > 0 && html`<h2>Còn ${old.gaps.length} chỗ hổng</h2><${Gaps} c=${c} list=${old.gaps} />`}
+      <div class="row two"><button class="btn soft" onClick=${again}>Kể lại</button><button class="btn main" onClick=${done}>Nói kiểu phỏng vấn<${Icon} n="next" s=${18} /></button></div>`,
+  ][d.step];
+  return html`<ol ref=${top} class="fey" aria-label="Bốn bước của Feynman">${STEPS.map((t, i) => html`<li key=${t} class=${cx(i < d.step + 1 && 'on', i === d.step + 1 && 'now')} aria-current=${i === d.step + 1 ? 'step' : null}>${t}</li>`)}</ol><div class="tab" key=${d.step + ':' + d.i}>${body()}</div>`;
+}

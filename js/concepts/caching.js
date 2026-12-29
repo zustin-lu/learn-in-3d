@@ -5,19 +5,30 @@ const ASK = [0, 1, 0, 2, 0, 1, 3, 0, 1, 4, 0, 5, 1, 0, 2, 0, 1, 3];
 export default {
   real: 'Quầy đồ uống',
   map: [['Quầy ngay trước mặt', 'Cache (Redis, trong RAM)'], ['Kho phía sau', 'Database (trên đĩa)'], ['Có sẵn trên quầy', 'Cache hit'], ['Phải chạy xuống kho', 'Cache miss']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Kho ở xa, mỗi lần lấy đồ phải chạy một quãng. Nên món nào nhiều người hỏi thì để sẵn vài ly trên quầy. Có sẵn thì đưa liền, không có mới chạy xuống kho.',
+  kid: ['Sao không để hết mọi món lên quầy luôn ạ?',
+    ['Vì quầy nhỏ, chỗ lại đắt. Để sẵn vài món nhiều người hỏi là đủ nhanh rồi.', '“Để trà đào thôi, ai cũng gọi trà đào mà!”'],
+    ['Vì RAM có hạn nên phải eviction theo LRU để giữ hit rate cao nhất có thể.', '“Eo-a-riu là món gì ạ?” Đúng, nhưng Na nghe như tiếng nước ngoài. Nói “quầy nhỏ” là đủ.'],
+    ['Vì để đồ lên quầy sẽ làm cái kho ở phía sau chạy chậm hơn trước rất nhiều.', '“Kho phải đỡ mệt hơn chứ ạ?” Đúng vậy, kho rảnh hơn. Lý do thật là quầy không đủ chỗ.']],
+  gaps: [
+    ['Không có sẵn trên quầy thì sao?', 'Chạy xuống kho lấy, rồi để một ly lên quầy cho người sau.', 'Chọn “Có cache”, bấm “6 khách liền”.'],
+    ['Quầy đầy rồi mà có món mới thì sao?', 'Bỏ món lâu nhất không ai hỏi để lấy chỗ.', 'Kéo “Số ô trên quầy” xuống 1, bấm “6 khách liền”.'],
+    ['Kho đổi công thức, ly trên quầy thì sao?', 'Ly trên quầy thành đồ cũ. Phải đặt giờ bỏ đi, hoặc bỏ ngay lúc đổi.'],
+  ],
   when: ['Đọc nhiều hơn ghi, cùng món được hỏi lặp lại', 'Kết quả tính tốn công: trang chủ, bảng xếp hạng', 'Chấp nhận dữ liệu cũ vài giây tới vài phút'],
   cost: ['Dữ liệu trên cache có thể đã cũ', 'RAM đắt hơn đĩa, phải chọn thứ đáng để', 'Cache chết thì mọi lượt hỏi dồn xuống database'],
   numbers: [['Đọc từ Redis', '~1 ms'], ['Query nặng dưới database', '~10–100 ms'], ['Tỉ lệ hit nên có', '~90%']],
-  say: 'Trang sản phẩm đọc nhiều hơn ghi khoảng 100 lần, nên tôi đặt Redis trước database theo kiểu cache-aside, TTL 5 phút, đầy thì bỏ theo LRU. Tôi sẽ theo dõi hit rate, dưới 80% là phải xem lại khóa cache.',
+  say: 'Trang sản phẩm đọc nhiều hơn ghi khoảng 100 lần, nên tôi đặt Redis trước database theo kiểu cache-aside, TTL 5 phút, đầy thì bỏ theo LRU. Tôi sẽ theo dõi hit rate, dưới 80% là phải xem lại cách đặt key.',
   deep: [
-    ['Cache-aside chạy thế nào?', 'Ứng dụng hỏi cache trước. Miss thì đọc database, ghi vào cache kèm TTL rồi trả về. Khi ghi: sửa database trước, sau đó xóa khóa trong cache.'],
+    ['Cache-aside chạy thế nào?', 'Ứng dụng hỏi cache trước. Miss thì đọc database, ghi vào cache kèm TTL rồi trả về. Khi ghi: sửa database trước, sau đó xóa key trong cache.'],
     ['Đầy bộ nhớ thì bỏ cái nào?', 'LRU bỏ món lâu nhất không ai hỏi, hợp với đa số trường hợp. LFU bỏ món ít được hỏi nhất, hợp khi có vài món luôn hot. Redis mặc định không bỏ gì mà báo lỗi khi ghi, phải tự bật.'],
     ['Write-through khác write-back?', 'Write-through ghi cả cache lẫn database cùng lúc: an toàn, ghi chậm hơn. Write-back ghi cache trước, đẩy xuống sau: nhanh nhưng cache chết là mất dữ liệu.'],
   ],
   quiz: [
-    { q: 'Hit rate của cache chỉ có 15%. Nên nghĩ tới điều gì trước?', a: ['Khóa cache quá riêng cho từng người, hoặc TTL quá ngắn', 'Database yếu quá, phải mua thêm vài máy cho đỡ tải', 'Redis chạy chậm, nên đổi sang một loại cache khác'], ok: 0, why: 'Hit thấp nghĩa là ít khi hỏi lại đúng khóa cũ. Xem lại cách đặt khóa, TTL và dung lượng trước.' },
+    { q: 'Cache chỉ trả lời được 15% lượt hỏi (hit rate). Nên nghĩ tới điều gì trước?', a: ['Mỗi người hỏi một câu khác nhau, hoặc hạn dùng quá ngắn', 'Database yếu quá, phải mua thêm vài máy cho đỡ tải', 'Redis chạy chậm, nên đổi sang một loại cache khác'], ok: 0, why: 'Cache chỉ có ích khi cùng một câu được hỏi lại trước lúc hết hạn. Xem lại cách đặt key, hạn dùng (TTL) và dung lượng.' },
     { q: 'Dữ liệu nào KHÔNG nên lấy từ cache khi ra quyết định?', a: ['Ảnh đại diện của người dùng', 'Số dư tài khoản lúc trừ tiền', 'Danh sách bài viết nổi bật'], ok: 1, why: 'Trừ tiền cần số đúng tại thời điểm đó, phải đọc từ database trong transaction.' },
-    { q: 'Redis đầy RAM và đang dùng LRU. Khóa mới vào thì sao?', a: ['Khóa mới bị từ chối, báo lỗi đầy', 'Khóa cũ nhất theo ngày tạo bị xóa', 'Khóa lâu nhất không ai đọc bị xóa'], ok: 2, why: 'LRU là least recently used: tính theo lần dùng gần nhất, không phải lúc tạo.' },
+    { q: 'Redis đầy RAM và đang dùng LRU. Key mới vào thì sao?', a: ['Key mới bị từ chối, báo lỗi đầy', 'Key cũ nhất theo ngày tạo bị xóa', 'Key lâu nhất không ai đọc bị xóa'], ok: 2, why: 'LRU là least recently used: tính theo lần dùng gần nhất, không phải lúc tạo.' },
   ],
 
   demo(k) {
@@ -43,7 +54,7 @@ export default {
     k.explain(store, 'Kho', 'có đủ mọi món nhưng xa. Đây là database.', { x: WX, y: 3.35, z: -1.6 });
     const caseL = k.explain(caseG, 'Quầy nhanh', () => on ? 'vài ô, lấy ngay. Đây là cache nằm trong RAM.' : 'đang để trống, món nào cũng phải xuống kho.', { x: -1.05, y: 2.1, z: .5 });
 
-    let on = false, cap = 3, slots = [], n = 0, hit = 0, db = 0, order = [...guests];
+    let on = false, cap = 3, slots = [], n = 0, hit = 0, db = 0, order = [...guests], left = 0, live = false;
     const stats = () => { k.stat('hit', n ? Math.round(hit / n * 100) + '%' : '–', !n ? '' : hit / n >= .5 ? 'good' : 'bad'); k.stat('db', db); };
     const draw = () => SX.forEach((x, i) => { const s = slots.find(q => q.at === i); if (s) shelf.set(i, x, 1.14, .55).color(i, ITEMS[s.id][1]); else shelf.hide(i); tags[i].set(i >= cap && on ? 'khóa' : s ? ITEMS[s.id][0] : 'trống', i >= cap && on ? '#93a39d' : C.navy, '#fff'); });
     const place = () => { order.forEach((g, i) => { g.position.set(LINE[i][0], .14, LINE[i][1]); g.rotation.y = 1.5; }); staff.position.set(home[0], .14, home[1]); staff.rotation.y = -.9; cup.visible = false; say.show(false); };
@@ -74,8 +85,9 @@ export default {
       k.move(g, { x: LINE[3][0] - .1, z: LINE[3][1] }, 420); await Promise.all(order.slice(0, 3).map((q, i) => k.move(q, { x: LINE[i][0], z: LINE[i][1] }, 360))); g.rotation.y = 1.5;
       if (staff.position.x !== home[0]) await run(home[0], home[1], 160); staff.rotation.y = -.9;
     };
-    const many = c => k.run(async () => { place(); draw(); for (let i = 0; i < c; i++) await serve(); if (c > 1) k.note(on ? `Hit ${Math.round(hit / n * 100)}%: chỉ ${db} trên ${n} lượt phải xuống kho.` : `${n} lượt hỏi là ${n} lần xuống kho, dù phần lớn hỏi cùng món.`, on ? 'good' : 'bad'); });
-    const reset = () => k.run(async () => { slots = []; n = hit = db = 0; place(); draw(); stats(); k.stat('ms', '–'); k.state(caseG, on ? null : 'ghost'); caseL.text(on ? 'Quầy nhanh' : 'Quầy còn trống'); });
+    // Bấm lúc đang phục vụ thì khách xếp hàng chờ, không hủy khách đang dở
+    const many = c => { left = Math.min(left + c, 6); if (live) return; live = true; k.run(async () => { let c = 0; place(); draw(); for (; left; c++) { left--; await serve(); } live = false; if (c > 1) k.note(on ? `Hit ${Math.round(hit / n * 100)}%: chỉ ${db} trên ${n} lượt phải xuống kho.` : `${n} lượt hỏi là ${n} lần xuống kho, dù phần lớn hỏi cùng món.`, on ? 'good' : 'bad'); }); };
+    const reset = () => k.run(async () => { live = false; left = 0; slots = []; n = hit = db = 0; place(); draw(); stats(); k.stat('ms', '–'); k.state(caseG, on ? null : 'ghost'); caseL.text(on ? 'Quầy nhanh' : 'Quầy còn trống'); });
     reset();
 
     return {

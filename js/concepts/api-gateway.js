@@ -1,6 +1,17 @@
 export default {
   real: 'Tòa nhà văn phòng',
   map: [['Quầy lễ tân', 'API gateway'], ['Kiểm thẻ ở cửa', 'Xác thực (JWT, API key)'], ['“Mời anh lên phòng Kho”', 'Định tuyến tới service'], ['Từng phòng ban', 'Microservice']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Tòa nhà có nhiều phòng. Ở cửa có cô lễ tân: xem thẻ, hỏi bé cần gặp ai rồi chỉ đúng phòng. Các phòng khỏi phải tự canh cửa.',
+  kid: ['Cô lễ tân xem thẻ rồi thì các phòng khỏi khóa tủ ạ?',
+    ['Vẫn khóa. Cô chỉ biết bé là ai, còn bé được mở tủ nào thì phòng đó mới biết.', '“Vào được nhà chưa chắc được lấy bánh!”'],
+    ['Không. Gateway lo authentication, còn authorization vẫn nằm ở từng service.', '“Ô-then gì mà có hai cái ạ?” Đúng, nhưng Na thấy hai từ giống nhau. Nói về thẻ và chìa tủ đi.'],
+    ['Đúng rồi. Qua được cửa chính thì muốn vào phòng nào, lấy gì cũng được hết.', '“Kẻ trộm qua cửa là lấy hết ạ?” Đó là lý do mỗi phòng vẫn phải giữ chìa của mình.']],
+  gaps: [
+    ['Không có cô lễ tân thì sao?', 'Khách phải tự nhớ từng phòng, và phòng nào cũng phải cử người xem thẻ.', 'Chọn “Không cổng”, bấm “Cho khách vào”.'],
+    ['Cô lễ tân nghỉ ốm thì sao ạ?', 'Cả tòa nhà không ai vào được. Nên luôn có vài cô trực cùng lúc.'],
+    ['Phòng Kho dọn lên tầng khác, bé có bị lạc không?', 'Không. Chỉ cô lễ tân cần biết chỗ mới.'],
+  ],
   when: ['Có nhiều service, app chỉ nên biết một địa chỉ', 'Cần kiểm thẻ, giới hạn lượt, ghi log ở một chỗ', 'Muốn đổi service bên trong mà app không hay'],
   cost: ['Thêm một chặng, chậm thêm vài mili giây', 'Gateway chết là chết hết: phải chạy nhiều bản', 'Dễ bị nhồi logic nghiệp vụ, thành nút thắt mới'],
   numbers: [['Độ trễ thêm mỗi lượt', '~1–10 ms'], ['Số bản chạy tối thiểu', '2 bản']],
@@ -77,7 +88,7 @@ export default {
         { type: 'btn', id: 'go', label: 'Cho khách vào', main: true },
       ],
       hello: 'Bấm “Cho khách vào” và để ý người áo xám.',
-      on(id, v) { if (id === 'mode') setMode(v); if (id === 'go') go(); },
+      on(id, v) { if (id === 'mode') { setMode(v); k.note(v === 'gw' ? 'Một cổng kiểm thẻ cho tất cả. Cho khách vào lại xem.' : 'Mỗi cửa tự kiểm. Để ý người áo xám.'); } if (id === 'go') go(); },
       tick(dt, t) { guards[1].rotation.z = .14 + Math.sin(t * 1.6) * .05; },
     };
   },

@@ -4,6 +4,17 @@ const N = 5, FOOT = { y: -.1, z: 1.35 };
 export default {
   real: '5 cuốn sổ giá',
   map: [['Người giữ sổ', 'Bản sao (replica)'], ['Báo cả 5 người, chờ W người gật', 'Ghi chờ W bản xác nhận'], ['Hỏi giá R người', 'Đọc từ R bản, lấy bản mới nhất'], ['Người đã gật và được hỏi', 'Phần giao, nhờ W + R > N']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Năm bạn giữ năm cuốn sổ giá. Đổi giá thì chờ ba bạn gật là xong. Lúc cần biết giá thì hỏi ba bạn bất kỳ, thế nào cũng có một bạn biết giá mới.',
+  kid: ['Sao báo ba, hỏi ba thì chắc chắn trúng ạ?',
+    ['Vì ba với ba là sáu, mà chỉ có năm bạn, nên phải có một bạn trùng.', '“Na đếm trên ngón tay, đúng thật!”'],
+    ['Vì W + R > N nên write quorum và read quorum luôn có phần giao nhau.', '“Vê-kép cộng rờ là toán lớp mấy ạ?” Đúng, nhưng Na cần con số thật. Thử đếm: ba, ba và năm.'],
+    ['Vì mấy bạn giữ sổ sẽ kể cho nhau nghe ngay lập tức nên ai cũng biết.', '“Có bạn đang ngủ thì sao ạ?” Tin luôn tới trễ một nhịp, nên không dựa vào chuyện kể nhau được.']],
+  gaps: [
+    ['Báo ba, mà chỉ hỏi hai thì sao?', 'Có thể gặp đúng hai bạn chưa biết, thế là nghe giá cũ.', 'Kéo “Ghi W =” về 3, “Đọc R =” về 2, bấm “Đổi giá, rồi hỏi”.'],
+    ['Hai bạn ngủ quên thì sao ạ?', 'Còn ba bạn, vẫn đủ để báo và hỏi. Ba bạn ngủ thì đành chờ.', 'Bấm “Thêm người ngủ”.'],
+    ['Nghe hai giá khác nhau thì tin ai?', 'Tin cuốn có số lần sửa lớn hơn. Mỗi lần đổi giá là đánh thêm một số.'],
+  ],
   when: ['Dữ liệu nhân nhiều bản mà phải đọc đúng', 'Muốn chịu được vài máy chết khi ghi', 'Cassandra: chọn W, R theo từng lệnh (DynamoDB thì không)'],
   cost: ['W hoặc R càng lớn thì càng chậm', 'Thiếu người thức là không ghi hay đọc được', 'Vẫn cần version để biết bản nào mới hơn'],
   numbers: [['Cấu hình hay gặp', 'N3 W2 R2'], ['N = 3 chịu được', '1 máy chết'], ['N = 5 chịu được', '2 máy chết']],

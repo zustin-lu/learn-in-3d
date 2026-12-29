@@ -2,6 +2,17 @@
 export default {
   real: 'Hai hòn đảo',
   map: [['Mỗi đảo một kho hàng', 'Một region đầy đủ'], ['Cáp nối hai đảo', 'Đồng bộ dữ liệu giữa vùng'], ['Biển chỉ đường cho khách', 'GeoDNS, anycast'], ['Đảo mất điện', 'Mất cả một region']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Tiệm mở trên hai đảo, đảo nào cũng bán đủ món. Nhà gần đảo nào thì qua đảo đó cho nhanh. Đảo này mất điện thì chèo qua đảo kia.',
+  kid: ['Vừa ghi đơn ở đảo này thì mất điện, đảo kia có biết không ạ?',
+    ['Có thể chưa kịp biết, vì tin nhắn còn đang trên đường qua bên kia biển.', '“Con tàu chở thư chưa tới nơi!”'],
+    ['Tùy replication đồng bộ hay không, nếu không thì RPO bằng độ trễ sao chép.', '“A-pê-ô là gì ạ?” Đúng, nhưng Na chỉ hỏi có biết hay không. Trả lời thẳng: có thể chưa.'],
+    ['Biết chứ, hai đảo lúc nào cũng giống hệt nhau, không sai lấy một giây.', '“Tin bay qua biển nhanh vậy ạ?” Không. Bản sao luôn trễ một nhịp.']],
+  gaps: [
+    ['Đảo kia chỉ ngồi chờ thì phí quá?', 'Đúng là tốn tiền. Đổi lại đỡ rối, vì chỉ một nơi được ghi sổ.', 'So “Dự phòng” với “Cùng chạy”.'],
+    ['Cả hai đảo cùng sửa một đơn thì sao?', 'Hai sổ khác nhau. Phải có luật chọn bản nào, hoặc mỗi đơn chỉ một đảo được sửa.'],
+    ['Mất điện thì bao lâu mới qua đảo kia được?', 'Phải biết chắc là mất điện, rồi đổi biển chỉ đường. Có tập trước thì mới nhanh.', 'Bấm “Cúp Singapore”.'],
+  ],
   when: ['Khách ở nhiều châu lục, cần nhanh', 'Không được chết dù mất cả một vùng', 'Luật bắt dữ liệu nằm trong nước'],
   cost: ['Tiền máy và băng thông gần gấp đôi', 'Dữ liệu sang vùng kia luôn trễ một chút', 'Hai nơi cùng sửa một dòng thì phải phân xử'],
   numbers: [['Trong một vùng', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Chuyển sang dự phòng', '~1–5 phút']],
@@ -12,7 +23,7 @@ export default {
     ['Sao không ghi đồng bộ qua hai châu lục?', 'Mỗi lần ghi phải chờ tín hiệu đi về, khoảng 160 ms. Đơn thanh toán có thể chấp nhận, lượt thích thì không đáng.'],
   ],
   quiz: [
-    { q: 'Mọi khách ở Việt Nam, app nội bộ, được phép dừng 1 giờ. Cần nhiều vùng không?', a: ['Cần active-active cho chắc', 'Không, một vùng nhiều zone là đủ', 'Cần ít nhất 3 vùng'], ok: 1, why: 'Nhiều zone trong một vùng đã chịu được mất một trung tâm dữ liệu, rẻ và đơn giản hơn nhiều.' },
+    { q: 'Mọi khách ở Việt Nam, app nội bộ, được phép dừng 1 giờ. Cần nhiều vùng không?', a: ['Cần active-active cho chắc', 'Không, một vùng là đủ', 'Cần ít nhất 3 vùng'], ok: 1, why: 'Một vùng có vài trung tâm dữ liệu tách nhau (zone), mất một cái vẫn chạy. Rẻ và đơn giản hơn nhiều.' },
     { q: 'Active-passive, sao chép bất đồng bộ trễ 5 giây. Vùng chính cháy. Mất gì?', a: ['Không mất gì, vì đã có bản sao', 'Tối đa khoảng 5 giây ghi cuối', 'Toàn bộ dữ liệu của ngày hôm đó'], ok: 1, why: 'Phần chưa kịp chép sang là mất. Đó chính là RPO.' },
     { q: 'Vì sao phải tập chuyển vùng định kỳ?', a: ['Để máy dự phòng đỡ rảnh, khỏi phí tiền thuê', 'Vì đường dự phòng không tập thường hỏng lúc cần', 'Để dữ liệu hai vùng luôn giống hệt nhau'], ok: 1, why: 'Cấu hình lệch, quyền thiếu, DNS cũ: chỉ lộ ra khi chuyển thật. Hãy tập trước.' },
   ],
@@ -49,7 +60,7 @@ export default {
     const rescue = async () => {
       if (mode === 'one') { route([-1, -1]); k.note('Chỉ có một vùng. Nó tắt là cả thế giới không vào được.', 'bad'); return; }
       if (mode === 'pas') { route([-1, -1]); k.note('Vùng chính tắt. Đang đưa Frankfurt lên thay, chờ DNS đổi hướng…', 'bad'); tag[1].text('Đang lên thay…').cls('yel'); await k.wait(2600); tag[1].text('Frankfurt, chính').cls('good'); route([1, 1]); k.note('Sống lại sau ~1–5 phút. Khách châu Á chậm hơn, nhưng vẫn mua được.', 'good'); return; }
-      route([-1, 1]); k.note('Khách châu Âu không hề hay biết. Khách châu Á đang được chuyển hướng.'); await k.wait(1200); route([1, 1]); k.note('Vài giây là xong, vì Frankfurt vốn đang chạy. Nhớ chừa sức gánh cả hai.', 'good');
+      route([-1, 1]); k.note('Khách châu Âu không hề hay biết. Khách châu Á đang được chuyển hướng.'); await k.wait(1200); route([1, 1]); k.note('Khoảng một phút là xong: Frankfurt vốn đang chạy, chỉ chờ DNS đổi hướng. Nhớ chừa sức gánh cả hai.', 'good');
     };
     const kill = () => k.run(async () => { if (down) { reset(); k.note('Có điện lại. Dữ liệu được chép bù rồi mọi thứ về như cũ.'); return; } reset(); boom(); await k.wait(600); await rescue(); });
     const write = () => k.run(async () => {

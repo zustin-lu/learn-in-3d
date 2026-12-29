@@ -4,6 +4,17 @@ const N = 20;
 export default {
   real: 'Quán đổi công thức',
   map: [['Quán cũ, quán mới', 'Bản v1 và bản v2'], ['Mời 1 khách nếm thử', 'Canary 5%'], ['Cần gạt đổi đường', 'Blue-green qua load balancer'], ['Mời khách về quán cũ', 'Rollback']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Quán đổi công thức trà. Đừng đổi hết một lượt, mời một bạn nếm trước. Bạn ấy nhăn mặt thì quay về công thức cũ, cả quán không ai phải uống dở.',
+  kid: ['Nếm trong bếp rồi thì cần gì mời khách nếm nữa ạ?',
+    ['Vì khách thật mỗi người một ý, có người dị ứng. Trong bếp không thử hết được.', '“Na ghét ngò mà trong bếp ai cũng thích!”'],
+    ['Vì staging khác production, phải canary để giới hạn blast radius khi có lỗi.', '“Ca-na-ry là con chim ạ?” Đúng, mà Na không biết thử để làm gì. Kể người khách dị ứng đi.'],
+    ['Vì bếp không bao giờ được nếm đồ của mình, chỉ có khách mới được phép nếm.', '“Vậy ai biết trà ngọt hay nhạt ạ?” Bếp phải nếm trước chứ. Chỉ là nếm trong bếp chưa đủ.']],
+  gaps: [
+    ['Mời bao nhiêu người nếm thì đủ?', 'Bắt đầu thật ít, ổn thì tăng dần. Nhưng ít quá thì cũng khó thấy lỗi.', 'Chọn “Canary” và “v2 có lỗi”, bấm “Ra bản mới”.'],
+    ['Giữ nguyên quán cũ để làm gì ạ?', 'Để quán mới mà dở thì gạt một cái là khách về quán cũ ngay.', 'Chọn “Blue-green”, bấm “Ra bản mới”.'],
+    ['Đổ nồi cũ đi rồi mới thấy bản mới dở thì sao?', 'Hết đường về. Nên bỏ đồ cũ sau cùng, khi bản mới đã chạy ổn.'],
+  ],
   when: ['Canary: thay đổi rủi ro, có đủ khách để đo', 'Blue-green: cần chuyển và lùi thật nhanh', 'Rolling: mặc định, đổi dần từng máy'],
   cost: ['Blue-green tốn gấp đôi máy lúc chuyển', 'Hai bản chạy song song nên API phải tương thích', 'Đổi cấu trúc database không gạt lùi được'],
   numbers: [['Nấc canary đầu', '~1–5%'], ['Mỗi nấc theo dõi', '~5–15 phút'], ['Blue-green lùi lại', '~vài giây']],

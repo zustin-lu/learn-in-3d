@@ -9,7 +9,7 @@ export function getStage() {
     host = document.createElement('div'); host.className = 'stage'; document.body.append(host);
     try { await Promise.race([document.fonts.load('700 20px "Be Vietnam Pro"', 'ế'), new Promise(r => setTimeout(r, 1500))]); } catch { /* dùng phông dự phòng */ }
     stage = new Stage(host); window.__stage = stage; return stage;
-  });
+  }).catch(e => { making = null; host?.remove(); throw e; });
 }
 export const newKit = async opt => { const [st, { Kit }] = await Promise.all([getStage(), import('../three/kit.js')]); return new Kit(st, opt); };
 
@@ -24,7 +24,7 @@ export function Frame({ top, bottom, children, cls }) {
   useEffect(() => { if (!ready) return; const f = () => { const v = slot.current.getBoundingClientRect(), p = slot.current.parentNode.nextSibling.getBoundingClientRect(); stage.right = p.top < v.top + 80 ? Math.max(0, v.right - p.left) : 0; stage.setInset(a.current.offsetHeight, b.current.offsetHeight); }, ro = new ResizeObserver(f); ro.observe(a.current); ro.observe(b.current); f(); return () => ro.disconnect(); }, [ready]);
   return html`<main class=${cx('work', cls, min && 'min')}><section class="view"><div class="slot" ref=${slot}></div>
     ${!ready && !err && html`<div class="wait">Đang dựng mô hình 3D…</div>`}
-    ${err && html`<div class="wait">Trình duyệt này không mở được 3D (WebGL). Phần chữ và câu hỏi vẫn dùng được.</div>`}
+    ${err && html`<div class="wait">${/WebGL/i.test(err.message) ? 'Trình duyệt này không mở được 3D (WebGL).' : 'Không tải được phần 3D. Kiểm tra mạng rồi mở lại mục này.'} Phần chữ và câu hỏi vẫn dùng được.</div>`}
     ${moved && html`<button class="recenter" onClick=${() => stage.rig.reset()}><${Icon} n="reset" s=${16} />Về góc chính</button>`}
     ${S.fps && html`<${Fps} />`}<div class="hud"><div class="htop" ref=${a}>${top}</div><div class="hbot" ref=${b}>${bottom}</div></div></section><aside class="panel"><button class="grip" onClick=${() => setMin(!min)} aria-expanded=${!min} aria-label=${min ? 'Mở bảng nội dung' : 'Thu gọn bảng để xem mô hình lớn hơn'}></button>${children}</aside></main>`;
 }

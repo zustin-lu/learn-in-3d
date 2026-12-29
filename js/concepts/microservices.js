@@ -2,6 +2,17 @@
 export default {
   real: 'Khu ẩm thực',
   map: [['Một bếp to làm mọi món', 'Monolith'], ['Mỗi quầy một món', 'Một microservice'], ['Tủ đồ riêng của quầy', 'Database riêng'], ['Nhân viên chạy qua lại', 'Gọi nhau qua mạng (API, event)']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Một cái bếp to nấu mọi món, cháy là nghỉ hết. Tách ra thành nhiều quầy, mỗi quầy một món. Quầy bánh cháy thì quầy trà vẫn bán.',
+  kid: ['Vậy quán nào cũng nên tách ra ạ?',
+    ['Không. Quán có ba người mà mở mười quầy thì chạy qua chạy lại hết ngày.', '“Ba người mà mười quầy, mệt xỉu!”'],
+    ['Không. Team nhỏ nên giữ monolith cho đỡ overhead và khỏi gọi qua mạng.', '“Mô-nô-lít là đồ chơi ạ?” Đúng, nhưng Na không thấy cái mệt. Kể ba người chạy mười quầy đi.'],
+    ['Đúng, tách càng nhiều quầy thì càng tốt, tách rồi thì chẳng tốn gì thêm.', '“Vậy ai bưng đồ qua lại ạ?” Đúng chỗ đó: các quầy phải chạy qua lại, tốn công hơn.']],
+  gaps: [
+    ['Khách gọi một ly trà với một cái bánh thì sao?', 'Hai quầy phải nhắn qua lại. Thêm một chỗ để chậm và để hỏng.', 'Chọn “Nhiều quầy”, bấm “Gọi một đơn”.'],
+    ['Quầy trà đông quá thì sao ạ?', 'Chỉ mở thêm quầy trà, quầy bánh để yên.', 'Bấm “Đông khách trà”.'],
+    ['Các quầy dùng chung một tủ đồ được không?', 'Không nên. Một quầy xếp lại tủ là quầy kia tìm không ra, coi như chưa tách.'],
+  ],
   when: ['Nhiều nhóm giẫm chân nhau trên một codebase', 'Có phần cần scale khác hẳn phần còn lại', 'Muốn hỏng một phần, còn lại vẫn bán'],
   cost: ['Gọi qua mạng: chậm hơn và có thể lỗi', 'Dữ liệu nằm nhiều nơi, khó giữ khớp', 'Thêm deploy, giám sát, trace cho từng cái'],
   numbers: [['Gọi hàm nội bộ', 'vài nano giây'], ['Gọi dịch vụ khác', '~1–5 ms'], ['Một nhóm lo', '~1–3 dịch vụ']],

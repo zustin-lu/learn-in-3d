@@ -33,3 +33,12 @@ for (const id of ['rut-gon-link', 'bang-tin', 'xem-video', 'thong-bao']) {
 const p = PROBLEMS[0], direct = grade(p, { n: [['a', 'client', 0, 0, 'x'], ['b', 'sql', 0, 0, 'y']], e: [['a', 'b']] });
 assert(direct.warn.some(w => /nối thẳng/.test(w.t)));
 console.log('ok: 12 bài mẫu đạt 100, bảng trống 0');
+// Các bảng từng bị chấm sai: đảo WebSocket không ai nối tới, hình sao quanh load balancer, worker vẽ bằng khối Service.
+{
+  const P = id => PROBLEMS.find(p => p.id === id), B = (n, e) => ({ n: n.split(' ').map((k, i) => ['n' + i, k.split(':')[0], 0, 0, k.split(':')[1] || k]), e: e.split(' ').map(x => x.split('>').map(i => 'n' + i)) });
+  const miss = (id, b) => grade(P(id), b).items.filter(i => !i.ok).map(i => i.label);
+  assert.ok(grade(P('chat'), B('client lb svc nosql ws cache queue ext', '0>1 1>2 2>3 4>5 4>6 6>7')).score < 95, 'WebSocket đứng riêng vẫn được trọn điểm');
+  assert.ok(grade(P('bang-tin'), B('client lb svc cache sql queue worker', '0>1 1>2 1>3 1>4 1>5 1>6')).score < 70, 'hình sao quanh LB');
+  assert.deepEqual(miss('web-crawler', B('queue svc:Downloader blob nosql', '0>1 1>2 1>3 1>0')).filter(t => /worker/i.test(t)), []);
+}
+console.log('ok chấm: ba bẫy cũ');

@@ -31,12 +31,19 @@ export function sfx(name) {
 export const order = (q, n) => { let h = 7; for (const c of q) h = (h * 31 + c.charCodeAt(0)) >>> 0; const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 8) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /** Một câu hỏi. onDone(đúng?) gọi đúng một lần, khi người dùng chọn. */
-export function Quiz({ q, onDone, foot }) {
-  const [pick, setPick] = useState(null);
+/** Kéo vừa đủ để thấy lời giải và nút tiếp vừa hiện ra dưới mép bảng. */
+export const reveal = el => requestAnimationFrame(() => {
+  const b = el?.closest('.pbody,.page,.iv-body'); if (!b) return;
+  const r = el.getBoundingClientRect(), v = b.getBoundingClientRect(), nav = document.querySelector('.nav').getBoundingClientRect().top, d = Math.min(r.bottom + 12 - (nav > v.top ? Math.min(v.bottom, nav) : v.bottom), r.top - 8 - v.top);
+  if (d > 0) b.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+});
+export function Quiz({ q, onDone, foot, head }) {
+  const [pick, setPick] = useState(null), end = useRef();
   useEffect(() => setPick(null), [q]);
+  useEffect(() => { if (pick !== null) reveal(end.current); }, [pick]);
   const choose = i => { if (pick !== null) return; setPick(i); const ok = i === q.ok; sfx(ok ? 'good' : 'bad'); onDone?.(ok); };
-  return html`<div class="quiz"><p class="q">${q.q}</p><div class="opts">${(q.keep ? q.a.map((_, i) => i) : order(q.q + (q.salt || ''), q.a.length)).map(i => html`<button key=${i} class=${cx('opt', pick !== null && i === q.ok && 'ok', pick === i && i !== q.ok && 'no')} aria-disabled=${pick !== null} onClick=${() => choose(i)}><span>${q.a[i]}</span>${pick !== null && i === q.ok ? html`<${Icon} n="check" />` : pick === i ? html`<${Icon} n="x" />` : null}</button>`)}</div>
-    ${pick !== null && html`<div class=${cx('why', pick === q.ok ? 'good' : 'bad')} role="status"><b>${pick === q.ok ? 'Đúng rồi.' : 'Chưa đúng.'}</b> ${q.why}</div>`}${pick !== null && foot}</div>`;
+  return html`<div class="quiz">${head || html`<p class="q">${q.q}</p>`}<div class="opts">${(q.keep ? q.a.map((_, i) => i) : order(q.q + (q.salt || ''), q.a.length)).map(i => html`<button key=${i} class=${cx('opt', pick !== null && i === q.ok && 'ok', pick === i && i !== q.ok && 'no')} aria-disabled=${pick !== null} onClick=${() => choose(i)}><span>${q.a[i]}</span>${pick !== null && i === q.ok ? html`<${Icon} n="check" />` : pick === i ? html`<${Icon} n="x" />` : null}</button>`)}</div>
+    <div ref=${end}>${pick !== null && html`<div class=${cx('why', pick === q.ok ? 'good' : 'bad')} role="status"><b>${q.tag?.[pick] || (pick === q.ok ? 'Đúng rồi.' : 'Chưa đúng.')}</b> ${q.r?.[pick] || q.why}</div>`}${pick !== null && foot}</div></div>`;
 }
 
 /** Hộp thoại nhỏ trong trang (thay cho confirm). */

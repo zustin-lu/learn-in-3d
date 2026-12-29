@@ -3,25 +3,36 @@ const NAME = ['Gateway', 'Đơn hàng', 'Thanh toán', 'Database'];
 // span: [bắt đầu, dài] theo tỉ lệ; own: phần thời gian tự khâu đó tốn
 const CASES = [
   { bad: 3, p95: '2.400 ms', err: '1%', heat: .72, span: [[0, 1], [.03, .94], [.07, .1], [.2, .74]], own: [.2, .74], log: 'WARN  chậm 1.780 ms\nSELECT * FROM don_hang\nWHERE khach_id = 42\nquét 9 triệu dòng', why: 'Query thiếu index. Thêm index cho khach_id là xong.' },
-  { bad: 2, p95: '5.100 ms', err: '18%', heat: .95, span: [[0, 1], [.02, .96], [.06, .84], [.92, .05]], own: [.06, .84], log: 'ERROR timeout 5.000 ms\ngọi cổng thẻ ngân hàng\nthử lại 3/3 thất bại\ntrace_id = a91f', why: 'Cổng thẻ bên ngoài treo. Cần timeout ngắn và circuit breaker.' },
-  { bad: 1, p95: '1.900 ms', err: '42%', heat: .85, span: [[0, 1], [.03, .94], [.06, .08], [.16, .06]], own: [.24, .72], log: 'ERROR hết bộ nhớ, tự khởi động\nphiên bản v2.3\ndeploy 6 phút trước\ntrace_id = c07b', why: 'Bản v2.3 vừa deploy bị rò bộ nhớ. Quay về v2.2 trước, sửa sau.' },
+  { bad: 2, p95: '5.100 ms', err: '18%', heat: .95, span: [[0, 1], [.02, .96], [.06, .84], [.92, .05]], own: [.06, .84], log: 'ERROR timeout 5.000 ms\ngọi cổng thẻ ngân hàng\nkhông có câu trả lời\ntrace_id = a91f', why: 'Cổng thẻ bên ngoài treo. Cần timeout ngắn và circuit breaker.' },
+  { bad: 1, p95: '1.900 ms', err: '42%', heat: .85, span: [[0, 1], [.03, .94], [.06, .08], [.16, .06]], own: [.24, .72], log: 'ERROR hết bộ nhớ, phải bật lại\nphiên bản v2.3\ndeploy 6 phút trước\ntrace_id = c07b', why: 'Bản v2.3 vừa deploy bị rò bộ nhớ. Quay về v2.2 trước, sửa sau.' },
 ];
 
 export default {
   real: 'Phòng điều khiển',
   map: [['Đồng hồ và đèn báo', 'Metrics: có chuyện không?'], ['Camera theo từng chặng', 'Traces: kẹt ở khâu nào?'], ['Sổ nhật ký của máy', 'Logs: vì sao hỏng?'], ['Chuông gọi người trực', 'Alert theo SLO']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Nhà máy có đồng hồ đo, camera theo từng chặng và cuốn nhật ký. Đèn đỏ sáng thì xem camera để biết kẹt ở đâu, rồi mở nhật ký xem vì sao.',
+  kid: ['Một cái thôi không được sao mà cần tới ba thứ ạ?',
+    ['Vì mỗi cái trả lời một câu: có hỏng không, hỏng ở đâu, và vì sao hỏng.', '“Như bác sĩ: đo sốt, khám, rồi hỏi chuyện!”'],
+    ['Vì metrics, traces và logs là ba trụ cột bắt buộc của observability.', '“Trụ cột nhà ạ?” Đúng tên, nhưng Na chưa biết mỗi cái để làm gì. Nói mỗi cái trả lời câu nào đi.'],
+    ['Vì ba cái giống hệt nhau, để dư ra phòng khi có một cái bị mất trộm.', '“Vậy mua ba cái đồng hồ là được ạ?” Không. Ba thứ khác nhau, mỗi thứ trả lời một câu.']],
+  gaps: [
+    ['Đèn đỏ sáng thì xem cái gì trước?', 'Xem đồng hồ biết có chuyện, rồi camera tìm khâu bị kẹt, cuối cùng mới đọc nhật ký.', 'Bấm “Gây sự cố”, rồi lần lượt “Metrics”, “Trace”, “Log”.'],
+    ['Trung bình vẫn ổn mà khách kêu chậm là sao?', 'Chín người nhanh che mất một người rất chậm. Phải nhìn riêng nhóm chậm nhất.'],
+    ['Cho chuông kêu mỗi khi có chuyện nhỏ được không?', 'Không. Kêu hoài thì không ai để ý nữa. Chỉ kêu khi khách bị ảnh hưởng.'],
+  ],
   when: ['Mọi hệ thống chạy thật đều cần', 'Một request đi qua nhiều dịch vụ', 'Muốn biết trước khi khách phàn nàn'],
   cost: ['Lưu log tốn tiền, phải lấy mẫu và có hạn xóa', 'Báo động nhiều quá thì không ai nghe nữa', 'Phải gắn trace_id xuyên suốt mọi dịch vụ'],
   numbers: [['99,9% một tháng', 'hỏng ~43 phút'], ['99,99% một tháng', 'hỏng ~4 phút'], ['Trace giữ lại', '~1–10%']],
   say: 'Tôi theo dõi bốn tín hiệu vàng: độ trễ p95, lưu lượng, tỉ lệ lỗi, độ bão hòa. Alert theo SLO, rồi lần theo trace_id tới đúng khâu và đọc log ở đó.',
   deep: [
-    ['Vì sao nhìn p95, p99 mà không nhìn trung bình?', 'Trung bình che mất người khổ. 94 người chờ 50 ms và 6 người chờ 5 giây thì trung bình chỉ khoảng 350 ms, nhìn tưởng ổn, còn p95 là 5 giây.'],
+    ['Vì sao nhìn p95, p99 mà không nhìn trung bình?', 'p95 là mức mà 95% lượt nhanh hơn. 94 người chờ 50 ms, 6 người chờ 5 giây: trung bình chỉ khoảng 350 ms, nhìn tưởng ổn, còn p95 là 5 giây.'],
     ['SLI, SLO, SLA khác nhau sao?', 'SLI là số đo được. SLO là mục tiêu nội bộ, ví dụ 99,9%. SLA là cam kết với khách, vỡ thì phải đền, nên đặt lỏng hơn SLO.'],
     ['Nên báo động theo gì?', 'Theo thứ khách cảm thấy: lỗi, chậm. CPU cao mà khách vẫn ổn thì xem trong giờ làm, đừng gọi người dậy lúc 3 giờ sáng.'],
   ],
   quiz: [
-    { q: 'p95 tăng từ 200 ms lên 3 giây. Request đi qua 6 dịch vụ. Xem gì tiếp?', a: ['Trace của vài request chậm', 'Đọc log của cả 6 dịch vụ', 'Khởi động lại tất cả'], ok: 0, why: 'Trace chỉ thẳng khâu nào chiếm thời gian. Sau đó mới đọc log của đúng khâu đó.' },
-    { q: 'Độ trễ trung bình 80 ms mà khách vẫn kêu chậm. Vì sao?', a: ['Mạng nhà khách yếu, không phải lỗi app', 'Trung bình che mất nhóm chậm nhất', 'Metrics hỏng, cần đo lại từ đầu'], ok: 1, why: 'Xem p95 và p99. Khách mua nhiều thường có nhiều dữ liệu nên hay rơi vào nhóm chậm.' },
+    { q: 'Nhóm 5% chậm nhất (p95) tăng từ 200 ms lên 3 giây. Request đi qua 6 dịch vụ. Xem gì tiếp?', a: ['Trace của vài request chậm', 'Đọc log của cả 6 dịch vụ', 'Khởi động lại tất cả'], ok: 0, why: 'Trace chỉ thẳng khâu nào chiếm thời gian. Sau đó mới đọc log của đúng khâu đó.' },
+    { q: 'Độ trễ trung bình 80 ms mà khách vẫn kêu chậm. Vì sao?', a: ['Khách quen kêu ca, số đẹp là ổn rồi', 'Trung bình che mất nhóm chậm nhất', 'Metrics hỏng, cần đo lại từ đầu'], ok: 1, why: 'Xem p95 và p99. Khách mua nhiều thường có nhiều dữ liệu nên hay rơi vào nhóm chậm.' },
     { q: 'Mỗi đêm có 40 báo động, phần lớn tự hết. Nên làm gì?', a: ['Tắt hết báo động ban đêm cho dễ ngủ', 'Chỉ báo khi sắp vỡ SLO và cần người xử lý', 'Thêm người trực để đọc hết báo động'], ok: 1, why: 'Báo động phải đáng để thức dậy. Quá nhiều báo giả thì báo thật cũng bị bỏ qua.' },
   ],
 

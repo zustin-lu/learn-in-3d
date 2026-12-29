@@ -7,6 +7,17 @@ const LV = [{ n: 1, cpu: 2, cap: 500, cost: 70, vis: .7, s: 1 }, { n: 2, cpu: 8,
 export default {
   real: 'Bếp một người',
   map: [['Đầu bếp khỏe hơn', 'CPU mạnh hơn'], ['Mặt bếp rộng hơn', 'Nhiều RAM hơn'], ['Đóng bếp để thay lò', 'Downtime khi nâng cấp'], ['Đầu bếp ốm là nghỉ bán', 'Một điểm chết duy nhất']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Một đầu bếp nấu không kịp thì mình đổi người khỏe hơn, bếp to hơn. Dễ lắm. Nhưng người khỏe nhất cũng chỉ có hai tay, và người đó ốm là quán nghỉ.',
+  kid: ['Cứ đổi người khỏe hơn mãi được không ạ?',
+    ['Không. Tới lúc không còn ai khỏe hơn nữa, mà giá lại đắt kinh khủng.', '“Giống siêu nhân, có mỗi một người!”'],
+    ['Không. Vertical scaling có giới hạn và là single point of failure.', '“Xinh-gồ gì ạ?” Đúng hết, nhưng Na không hình dung ra. Thử nói về một đầu bếp chỉ có hai tay.'],
+    ['Được. Cứ trả thêm tiền thì lúc nào cũng tìm được người khỏe hơn nữa.', '“Có ai nấu một lúc nghìn món không ạ?” Không có. Nhiều tiền mấy cũng chạm trần.']],
+  gaps: [
+    ['Đổi bếp thì quán có phải nghỉ không?', 'Thường phải đóng một lúc để thay, nên hay làm lúc vắng khách.', 'Bấm “Nâng cấp máy”.'],
+    ['Người đó ốm thì ai nấu?', 'Không ai cả. Chỉ có một người nên quán nghỉ luôn.', 'Bấm “Làm hỏng máy”.'],
+    ['Vậy sao không thuê nhiều người ngay từ đầu?', 'Vì đổi một người khỏe hơn thì nhanh, khỏi bày thêm việc chia khách. Quán còn nhỏ thì vậy là đủ.'],
+  ],
   when: ['Mới bắt đầu, cần cứu gấp trong hôm nay', 'Database: nâng máy dễ hơn sharding nhiều', 'Phần mềm chưa chạy được trên nhiều máy'],
   cost: ['Có trần, máy to nhất cũng có hạn', 'Càng to càng đắt, mà sức thật thường tăng ít hơn giá', 'Vẫn chỉ một máy, hỏng là sập cả web'],
   numbers: [['Giá máy 96 CPU so với 2 CPU (AWS m5)', '48 lần'], ['Sức thật trong mô hình này', '~24 lần']],
@@ -17,7 +28,7 @@ export default {
     ['Tăng CPU gấp đôi có nhanh gấp đôi?', 'Không chắc. Nếu nghẽn ở ổ đĩa, khóa, hay code chỉ chạy một luồng thì thêm CPU gần như vô ích. Đo trước rồi mới nâng.'],
   ],
   quiz: [
-    { q: 'Startup có 3.000 người dùng, web chậm vì CPU đầy, tối nay phải ổn. Làm gì trước?', a: ['Viết lại cả app từ đầu', 'Nâng lên máy mạnh hơn', 'Đổi sang tên miền khác'], ok: 1, why: 'Nâng máy mất vài phút, không sửa code. Mua được thời gian rồi mới tính chuyện scale ngang.' },
+    { q: 'Startup có 3.000 người dùng, web chậm vì CPU server đầy, tối nay phải ổn. Làm gì trước?', a: ['Viết lại code cho nhẹ hơn', 'Nâng lên máy mạnh hơn', 'Nâng cấp máy của database'], ok: 1, why: 'Nâng máy mất vài phút, viết lại code mất nhiều ngày, còn database không nghẽn. Qua tối nay rồi mới tính scale ngang.' },
     { q: 'Điều nào nâng cấp máy KHÔNG giải quyết được?', a: ['CPU đang chạy 100%', 'Thiếu RAM nên hay bị treo', 'Máy hỏng là cả web chết'], ok: 2, why: 'Dù to cỡ nào vẫn chỉ là một máy. Muốn chịu được hỏng máy thì phải có từ hai máy trở lên.' },
     { q: 'CPU mới dùng 15%, ổ đĩa 100%, web chậm. Mua thêm CPU thì sao?', a: ['Gần như không đổi gì', 'Nhanh lên khoảng gấp đôi', 'Nhanh hơn một chút xíu'], ok: 0, why: 'Phải nâng đúng chỗ nghẽn. Ở đây là ổ đĩa, nên thêm index, thêm cache hoặc đổi ổ nhanh hơn.' },
   ],

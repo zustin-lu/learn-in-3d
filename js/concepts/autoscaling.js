@@ -3,6 +3,17 @@ import { counter, queueSim, stagger } from './load-balancer.js';
 export default {
   real: 'Siêu thị',
   map: [['Quầy thu ngân', 'Một server'], ['Hàng dài thì gọi thêm quầy', 'Scale out theo ngưỡng'], ['Nhân viên thay áo, mở máy', 'Thời gian khởi động'], ['Vắng thì đóng bớt quầy', 'Scale in, đỡ tiền']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Siêu thị vắng thì mở hai quầy tính tiền. Hàng người dài ra thì gọi thêm người mở quầy mới. Hết đông thì đóng bớt cho đỡ tốn.',
+  kid: ['Sao không mở hết các quầy từ sáng cho chắc ạ?',
+    ['Vì buổi sáng vắng, nhiều người ngồi không mà vẫn phải trả đủ tiền công.', '“Ngồi chơi mà có lương, Na cũng thích!”'],
+    ['Vì over-provisioning làm utilization thấp, không tối ưu được chi phí.', '“Ô-vơ gì ạ?” Đúng, nhưng dài và khó. Nói “ngồi không mà vẫn trả lương” là Na hiểu.'],
+    ['Vì mở nhiều quầy cùng lúc thì khách tính tiền sẽ bị chậm đi rất nhiều.', '“Nhiều quầy phải nhanh hơn chứ ạ?” Đúng vậy, nhiều quầy thì nhanh. Chỉ là vắng khách thì phí.']],
+  gaps: [
+    ['Gọi thêm người thì họ tới liền không?', 'Không. Thay áo, mở máy mất vài phút, nên phải gọi trước khi hàng quá dài.', 'Chọn “Tự co giãn”, bấm “Giờ cao điểm”.'],
+    ['Biết trước tối nay đông thì sao?', 'Thì mở sẵn từ trước, đừng đợi đông rồi mới gọi.'],
+    ['Lúc đông lúc vắng từng phút thì sao?', 'Đừng đóng quầy ngay. Vắng một lúc cho chắc rồi mới bớt người.', 'Kéo “Lượng khách” lên rồi xuống thật nhanh.'],
+  ],
   when: ['Tải lên xuống theo giờ, theo mùa', 'Server stateless, bật lên là chạy được', 'Muốn trả tiền đúng bằng lượng khách'],
   cost: ['Máy mới mất vài phút, tải tăng sốc vẫn nghẽn', 'Đặt ngưỡng sai thì bật tắt liên tục', 'Phải có mức tối đa, không thì hóa đơn nổ'],
   numbers: [['Bật một máy ảo mới', '~1–3 phút'], ['Bật một container', '~vài giây'], ['Ngưỡng CPU hay đặt', '60–70%']],
@@ -14,7 +25,7 @@ export default {
   ],
   quiz: [
     { q: 'Mở bán vé lúc 20:00, tải tăng 30 lần trong vài giây. Chuẩn bị thế nào?', a: ['Bật sẵn thêm máy từ 19:45', 'Để autoscaling tự lo hết', 'Hạ ngưỡng CPU xuống 10%'], ok: 0, why: 'Máy mới cần vài phút để sẵn sàng, tải thì tới trong vài giây. Biết trước giờ thì bật trước.' },
-    { q: 'Worker đọc hàng đợi chỉ dùng 20% CPU nhưng việc tồn 1 triệu tin. Scale theo gì?', a: ['Theo CPU như bình thường', 'Theo số tin đang tồn', 'Theo dung lượng ổ đĩa'], ok: 1, why: 'CPU thấp vì worker chủ yếu ngồi chờ mạng. Độ dài hàng đợi mới cho biết đang thiếu người làm.' },
+    { q: 'Dàn máy chuyên gửi email (worker) chỉ dùng 20% CPU nhưng còn tồn 1 triệu email. Thêm máy theo gì?', a: ['Theo CPU như bình thường', 'Theo số việc đang tồn', 'Theo dung lượng ổ đĩa'], ok: 1, why: 'CPU thấp vì worker chủ yếu ngồi chờ mạng. Độ dài hàng đợi mới cho biết đang thiếu người làm.' },
     { q: 'Số máy cứ 4, 5, 4, 5 đổi mỗi phút. Sửa gì trước?', a: ['Mua máy to gấp đôi', 'Tắt hẳn autoscaling', 'Tăng cooldown, giãn hai ngưỡng'], ok: 2, why: 'Hai ngưỡng thêm và bớt quá gần nhau. Ví dụ thêm khi trên 65%, bớt khi dưới 35%, và bớt thì chờ lâu hơn.' },
   ],
 

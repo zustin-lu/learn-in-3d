@@ -2,6 +2,17 @@
 export default {
   real: 'Phiếu trong bếp',
   map: [['Thu ngân kẹp phiếu', 'Producer'], ['Băng chuyền phiếu', 'Message queue'], ['Đầu bếp', 'Consumer (worker)'], ['Khay phiếu hỏng', 'Dead letter queue']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Cô thu ngân không đứng chờ bếp nấu xong. Cô kẹp phiếu lên dây rồi tiếp khách sau. Bếp cứ gỡ từng phiếu mà nấu, đông mấy cũng không rối.',
+  kid: ['Vậy món ra có nhanh hơn không ạ?',
+    ['Món vẫn nấu lâu như cũ, nhưng khách được nhận đơn ngay, khỏi đứng chờ.', '“À, được đi chơi trong lúc chờ!”'],
+    ['Không, nhưng producer decouple với consumer nên response trả về sớm hơn.', '“Đi-cúp-bồ là gì ạ?” Đúng, mà Na không biết khách được lợi gì. Nói từ phía người khách đi.'],
+    ['Có, treo phiếu lên dây là đầu bếp tự nhiên nấu nhanh lên gấp mười lần.', '“Sợi dây có phép thuật ạ?” Không. Bếp nấu như cũ, chỉ có khách là khỏi đứng chờ.']],
+  gaps: [
+    ['Phiếu treo dài quá thì sao?', 'Khách cuối phải chờ lâu. Phải thêm đầu bếp, hoặc tạm ngưng nhận đơn.', 'Bấm “8 khách” rồi “Thêm đầu bếp”.'],
+    ['Phiếu viết sai, nấu mãi không được thì sao?', 'Thử vài lần rồi để sang khay riêng cho người xem lại, đừng để nó chặn cả dây.', 'Bấm “Phiếu lỗi”.'],
+    ['Đầu bếp đang nấu thì ngất, phiếu đó mất luôn ạ?', 'Không. Nấu xong mới được bỏ phiếu. Chưa xong thì người khác lấy làm lại.'],
+  ],
   when: ['Việc nặng khách không cần chờ: gửi mail, xử lý ảnh', 'Tải đến dồn dập, cần một chỗ hứng lại', 'Muốn một bên tắt thì bên kia vẫn chạy'],
   cost: ['Kết quả đến sau, giao diện phải biết “đang xử lý”', 'Tin có thể tới hai lần, worker phải idempotent', 'Thêm một hệ thống để theo dõi độ dài hàng'],
   numbers: [['Trả lời khách sau khi xếp hàng', '~10 ms'], ['Thử lại trước khi bỏ', '3–5 lần']],
@@ -13,7 +24,7 @@ export default {
   ],
   quiz: [
     { q: 'Khách tải video lên, chuyển định dạng mất 5 phút. Nên trả lời khách thế nào?', a: ['Giữ kết nối mở tới khi chuyển xong', 'Báo “đang xử lý” ngay, đẩy việc vào hàng đợi', 'Bắt khách tự chuyển trước khi tải'], ok: 1, why: 'Việc dài thì nhận trước, làm sau. Khi xong thì báo lại cho khách.' },
-    { q: 'Một message làm worker lỗi, cứ quay lại hàng mãi. Giải pháp?', a: ['Xóa cả hàng đợi rồi cho mọi việc chạy lại từ đầu', 'Tăng số worker lên thật nhiều để xử lý cho kịp', 'Sau vài lần thử thì chuyển vào dead letter queue'], ok: 2, why: 'Message hỏng được để riêng ra để xem sau, không chặn các việc khác.' },
+    { q: 'Một message làm worker lỗi, cứ quay lại hàng mãi. Giải pháp?', a: ['Xóa cả hàng đợi rồi cho mọi việc chạy lại từ đầu', 'Tăng số worker lên thật nhiều để xử lý cho kịp', 'Sau vài lần thử thì chuyển vào dead letter queue'], ok: 2, why: 'Message hỏng được cất riêng để xem sau, không chặn các việc khác.' },
     { q: 'Việc nào KHÔNG nên đẩy vào hàng đợi?', a: ['Kiểm tra mật khẩu lúc đăng nhập', 'Gửi email chào mừng khách mới', 'Tạo ảnh thu nhỏ cho bài đăng'], ok: 0, why: 'Khách cần kết quả ngay để đi tiếp, nên phải làm luôn trong request.' },
   ],
 

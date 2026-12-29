@@ -12,9 +12,20 @@ export const owner = (mode, h, n) => {
 export default {
   real: 'Tủ hồ sơ',
   map: [['Một ngăn tủ', 'Shard'], ['Chữ ghi trên bìa hồ sơ', 'Shard key'], ['Quy tắc chọn tủ', 'Hàm băm (hash)'], ['Khuân hồ sơ sang tủ mới', 'Rebalancing']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Hồ sơ nhiều quá, một tủ không nhét hết. Mình chia ra nhiều tủ theo số cuối của mã khách. Cần hồ sơ nào, nhìn mã là biết mở tủ nào, khỏi lục hết.',
+  kid: ['Mua thêm một tủ nữa thì có phải xếp lại hết không ạ?',
+    ['Chia khéo thì chỉ dời một ít sang tủ mới, phần còn lại vẫn nằm yên.', '“Đỡ mệt! Na ghét dọn phòng lắm.”'],
+    ['Dùng consistent hashing thì mỗi lần thêm node chỉ dời một ít key thôi.', '“Hát-sinh hả ạ?” Đúng cách làm, nhưng Na không biết cái gì được dời. Nói về tủ và hồ sơ đi.'],
+    ['Lúc nào cũng phải đổ hết ra xếp lại từ đầu, không có cách nào khác.', '“Mỗi lần mua tủ là dọn cả nhà ạ?” Chia kiểu vụng mới vậy. Có cách chỉ phải dời một ít.']],
+  gaps: [
+    ['Muốn đếm hết hồ sơ thì sao?', 'Phải mở tất cả các tủ rồi cộng lại, nên chậm hơn hẳn.'],
+    ['Có một người nổi tiếng, ai cũng tìm hồ sơ người đó thì sao?', 'Tủ đó đông nghẹt trong khi tủ khác vắng. Phải chia riêng cho người đó.', 'Bấm “Khách nổi tiếng”.'],
+    ['Thêm tủ thì phải khuân bao nhiêu ạ?', 'Chia theo phép chia lấy dư thì khuân gần hết. Xếp theo vòng tròn thì chỉ khuân một góc.', 'So “Chia dư % N” với “Vòng băm”, bấm “Thêm tủ”.'],
+  ],
   when: ['Dữ liệu hoặc lượng ghi vượt sức một máy', 'Đã thử index, cache, replica mà vẫn nghẽn', 'Có khóa chia đều tự nhiên, ví dụ user_id'],
   cost: ['Query chạm nhiều shard thì chậm và khó', 'JOIN và transaction giữa các shard rất vất vả', 'Chọn sai shard key thì sửa lại cực tốn công'],
-  numbers: [['% N, thêm tủ thứ 5: phải chuyển', '~80%'], ['Vòng băm, thêm tủ thứ 5: phải chuyển', '~20%'], ['Node ảo mỗi máy', '~100–200']],
+  numbers: [['% N, thêm tủ thứ 5: phải chuyển', '~80%'], ['Vòng băm có node ảo, thêm tủ thứ 5: phải chuyển', '~20%'], ['Node ảo mỗi máy', '~100–200']],
   say: 'Tôi chỉ shard khi một máy không còn ghi nổi. Tôi chọn user_id làm shard key vì query gần như luôn theo user, và dùng consistent hashing để thêm máy chỉ phải chuyển khoảng 1/N dữ liệu.',
   deep: [
     ['Chọn shard key thế nào?', 'Nhiều giá trị khác nhau, chia đều, và có mặt trong hầu hết query. Tránh ngày tháng: mọi lượt ghi hôm nay sẽ dồn vào một shard.'],
@@ -22,7 +33,7 @@ export default {
     ['Một người nổi tiếng làm nóng cả shard?', 'Đặt cache trước khóa đó, hoặc thêm hậu tố để tách khóa ra nhiều shard rồi gộp lại lúc đọc.'],
   ],
   quiz: [
-    { q: 'Chia dữ liệu bằng hash(id) % 4, giờ thêm máy thứ 5. Chuyện gì xảy ra?', a: ['Chỉ khoảng 1/5 dữ liệu phải chuyển', 'Không dữ liệu nào phải chuyển', 'Khoảng 80% dữ liệu phải chuyển'], ok: 2, why: 'Đổi số chia thì gần như mọi phép chia dư đều ra kết quả khác. Consistent hashing sinh ra để tránh việc này.' },
+    { q: 'Có 4 máy, chọn máy bằng số dư: mã khách % 4. Thêm máy thứ 5, đổi thành % 5. Chuyện gì xảy ra?', a: ['Chỉ khoảng 1/5 dữ liệu phải chuyển', 'Không dữ liệu nào phải chuyển', 'Khoảng 80% dữ liệu phải chuyển'], ok: 2, why: 'Đổi số chia thì số dư gần như đều khác. Consistent hashing xếp máy lên một vòng, máy mới chỉ nhận bớt phần của máy kế bên.' },
     { q: 'App chat, query luôn là “tin nhắn của phòng X”. Shard key nào hợp nhất?', a: ['Mã phòng chat', 'Ngày gửi tin nhắn', 'Loại tin nhắn'], ok: 0, why: 'Theo phòng thì mỗi query chỉ chạm một shard. Theo ngày thì mọi lượt ghi dồn vào shard của hôm nay.' },
     { q: 'Bảng 20 GB, query chậm vì thiếu index. Nên làm gì trước?', a: ['Chia ra 8 shard', 'Thêm index rồi đo lại', 'Chuyển hết sang NoSQL'], ok: 1, why: 'Sharding là cách cuối cùng. 20 GB còn rất nhỏ so với sức một máy.' },
   ],

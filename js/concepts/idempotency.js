@@ -1,6 +1,17 @@
 export default {
   real: 'Quầy thu ngân',
   map: [['Khách sốt ruột đưa phiếu lần nữa', 'Client gửi lại (retry)'], ['Mã in trên phiếu', 'Idempotency key'], ['Sổ của thu ngân', 'Bảng lưu key + kết quả'], ['Đưa lại hóa đơn cũ', 'Trả lại response cũ']],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Bé đưa tiền mua kẹo, chờ lâu quá nên đưa phiếu lần nữa. Cô nhìn số trên phiếu: “Số này cô tính rồi”, rồi đưa lại hóa đơn cũ, không lấy tiền hai lần.',
+  kid: ['Sao cô biết là phiếu cũ chứ không phải mua thêm ạ?',
+    ['Vì phiếu đưa lại có đúng số cũ. Mua thêm thì phiếu phải có số mới.', '“Nhìn số là biết liền!”'],
+    ['Vì request có cùng idempotency key nên trả lại response đã lưu trước.', '“Ai-đem gì ạ?” Đúng, nhưng dài quá. Chỉ cần nói tới con số in trên phiếu.'],
+    ['Vì cô nhớ mặt từng người khách, ai vừa mua xong là cô nhận ra ngay.', '“Na mua thêm kẹo nữa thì cô không bán ạ?” Đó là lý do không dựa vào mặt. Phải dựa vào số trên phiếu.']],
+  gaps: [
+    ['Phiếu không có số thì sao ạ?', 'Cô tưởng là lần mua mới, thế là lấy tiền hai lần.', 'Chọn “Không có mã”, bấm “Trả tiền” liền mấy lần.'],
+    ['Hai phiếu cùng số tới cùng một lúc thì sao?', 'Phiếu nào ghi được số vào sổ trước thì tính. Sổ không cho ghi trùng số.', 'Chọn “Có mã riêng”, bấm “Trả tiền” thật nhanh.'],
+    ['Số đó ai viết ạ?', 'Máy của bé viết, ngay lúc bấm mua. Gửi lại thì giữ nguyên số đó.'],
+  ],
   when: ['Thanh toán, đặt hàng, gửi tiền', 'Client có tự động gửi lại khi mạng lỗi', 'Đọc queue: một tin có thể tới hai lần'],
   cost: ['Phải lưu key và kết quả, thường giữ khoảng 24 giờ', 'Mỗi lần ghi tốn thêm một lần tra key', 'Ví ở cùng database: lưu key và trừ tiền chung transaction'],
   numbers: [['Thời gian giữ key', '~24 giờ'], ['Cỡ một key (UUID)', '16 byte'], ['Method HTTP cần kèm key', 'POST, PATCH']],
@@ -82,7 +93,7 @@ export default {
         { type: 'btn', id: 'new', label: 'Mua đơn khác' },
       ],
       hello: 'Mạng đang chập chờn. Bấm “Trả tiền” xem bị trừ mấy lần.',
-      on(id, v) { if (id === 'mode') setMode(v); if (id === 'pay') pay(); if (id === 'new') other(); },
+      on(id, v) { if (id === 'mode') { setMode(v); k.note(v === 'key' ? 'Mỗi đơn có một mã riêng. Trả tiền lại xem.' : 'Không có mã. Trả tiền xem bị trừ mấy lần.'); } if (id === 'pay') pay(); if (id === 'new') other(); },
       tick(dt, t) { me.children[0].position.y = Math.abs(Math.sin(t * 2.2)) * .03; },
     };
   },

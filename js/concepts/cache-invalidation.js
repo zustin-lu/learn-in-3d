@@ -2,19 +2,30 @@
 export default {
   real: 'Bảng giá quán',
   map: [['Bảng giá ngoài cửa', 'Cache'], ['Sổ giá ở quầy', 'Database'], ['Giờ lau bảng', 'TTL (hạn dùng)'], ['Cả đám ùa vào hỏi', 'Cache stampede']],
-  when: ['Dữ liệu cache có thể bị sửa', 'Khóa rất hot, nhiều request hỏi cùng lúc', 'Nhiều khóa được nạp cùng lúc nên hết hạn cùng lúc'],
+  // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
+  plain: 'Quán viết giá lên tấm bảng ngoài cửa cho mọi người xem. Đổi giá trong sổ mà quên lau bảng thì ai cũng thấy giá cũ. Nên đổi sổ là phải lau bảng.',
+  kid: ['Vừa lau bảng xong mà cả đám ùa vào hỏi thì sao ạ?',
+    ['Cho một bạn vào hỏi rồi viết lên bảng, mấy bạn còn lại đứng chờ xem bảng.', '“Vậy trong quán chỉ phải trả lời một lần!”'],
+    ['Dùng lock kiểu single-flight, để một request đi hỏi, còn lại chờ cache.', '“Phờ-lai là bay hả ạ?” Đúng cách làm, nhưng toàn tên. Kể chuyện một bạn đi hỏi giùm cả đám.'],
+    ['Cho cả đám cùng vào hỏi một lượt, càng nhiều người hỏi thì càng mau xong.', '“Hỏi cùng một câu một trăm lần ạ?” Đó mới là chuyện làm quán sập.']],
+  gaps: [
+    ['Quên lau bảng luôn thì sao?', 'Khách thấy giá cũ mãi. Nên ghi thêm giờ hết hạn, tới giờ thì tự lau.', 'So “Để mặc” với “Có TTL”, mỗi lần bấm “Đổi giá”.'],
+    ['Sao không lau bảng liên tục cho chắc?', 'Lau hoài thì ai cũng phải vào hỏi sổ, tấm bảng thành vô ích.'],
+    ['Trăm tấm bảng hết hạn cùng một lúc thì sao?', 'Cả trăm người chạy vào cùng lúc. Nên cho mỗi bảng hết hạn lệch nhau một chút.', 'So “Hết hạn” với “Hết hạn + khóa” để thấy cảnh ùa vào.'],
+  ],
+  when: ['Dữ liệu cache có thể bị sửa', 'Key rất hot, nhiều request hỏi cùng lúc', 'Nhiều key được nạp cùng lúc nên hết hạn cùng lúc'],
   cost: ['TTL ngắn thì tươi, nhưng miss nhiều hơn', 'Xóa khi ghi thì phải nhớ mọi chỗ có ghi', 'Dùng khóa thì người đến sau phải chờ chút'],
   numbers: [['TTL hay dùng', '~1–10 phút'], ['Lệch hạn (jitter)', '±10–20%'], ['Lượt xuống DB khi có khóa', '1']],
-  say: 'Khi ghi tôi sửa database rồi xóa khóa cache, và vẫn đặt TTL làm lưới an toàn. Với khóa hot, tôi cho một request đi lấy, các request khác chờ hoặc dùng tạm bản cũ, để không dồn vào database.',
+  say: 'Khi ghi tôi sửa database rồi xóa key trong cache, và vẫn đặt TTL làm lưới an toàn. Với key hot, tôi cho một request đi lấy, các request khác chờ hoặc dùng tạm bản cũ, để không dồn vào database.',
   deep: [
     ['Sao xóa cache mà không ghi đè giá mới?', 'Hai lần ghi gần nhau có thể tới cache ngược thứ tự, để lại giá cũ. Xóa thì lần đọc sau lấy lại từ database. Vẫn còn khe hở nhỏ khi vừa đọc vừa ghi, nên luôn kèm TTL.'],
-    ['Nhiều khóa hết hạn cùng lúc thì sao?', 'Cộng thêm thời gian ngẫu nhiên (jitter) vào TTL để hạn rải ra. Khóa thật hot thì làm mới sớm, trước khi hết hạn.'],
-    ['Khóa không tồn tại bị hỏi liên tục?', 'Đó là cache penetration. Lưu luôn kết quả “không có” với TTL ngắn, hoặc dùng bloom filter chặn trước.'],
+    ['Nhiều key hết hạn cùng lúc thì sao?', 'Cộng thêm thời gian ngẫu nhiên (jitter) vào TTL để hạn rải ra. Key thật hot thì làm mới sớm, trước khi hết hạn.'],
+    ['Key không tồn tại bị hỏi liên tục?', 'Đó là cache penetration. Lưu luôn kết quả “không có” với TTL ngắn, hoặc dùng bloom filter chặn trước.'],
   ],
   quiz: [
-    { q: 'Admin sửa giá, khách vẫn thấy giá cũ suốt 10 phút. Cách sửa gọn nhất?', a: ['Tăng RAM cho Redis để nó cập nhật nhanh hơn', 'Khi ghi database thì xóa khóa giá trong cache', 'Bỏ hẳn cache, trang nào cũng đọc database'], ok: 1, why: 'Xóa khi ghi làm lần đọc kế tiếp phải lấy bản mới. TTL chỉ còn là lưới an toàn.' },
-    { q: 'Đúng 0h, 10.000 khóa cùng hết hạn và database sập. Nên làm gì?', a: ['Cho mọi khóa sống mãi, không hết hạn', 'Đặt TTL bằng 0 để khỏi phải hết hạn', 'Cộng thêm thời gian ngẫu nhiên vào TTL'], ok: 2, why: 'Jitter rải thời điểm hết hạn ra, database không phải chịu tất cả trong một giây.' },
-    { q: 'Một khóa cực hot vừa hết hạn, 5.000 request tới cùng lúc. Cách nào giữ database an toàn?', a: ['Một request giữ khóa đi lấy, số còn lại chờ', 'Cho cả 5.000 xuống database cho công bằng', 'Khởi động lại cache để xóa hàng chờ'], ok: 0, why: 'Chỉ một lượt xuống database, các request khác dùng kết quả vừa lấy hoặc bản cũ tạm thời.' },
+    { q: 'Admin sửa giá, khách vẫn thấy giá cũ suốt 10 phút. Cách sửa gọn nhất?', a: ['Tăng RAM cho Redis để nó cập nhật nhanh hơn', 'Khi ghi database thì xóa key giá trong cache', 'Bỏ hẳn cache, trang nào cũng đọc database'], ok: 1, why: 'Xóa khi ghi làm lần đọc kế tiếp phải lấy bản mới. TTL chỉ còn là lưới an toàn.' },
+    { q: 'Đúng 0h, 10.000 key cùng hết hạn và database sập. Nên làm gì?', a: ['Cho mọi key sống mãi, không hết hạn', 'Đặt TTL bằng 0 để khỏi phải hết hạn', 'Cộng thêm thời gian ngẫu nhiên vào TTL'], ok: 2, why: 'Jitter rải thời điểm hết hạn ra, database không phải chịu tất cả trong một giây.' },
+    { q: 'Một key cực hot vừa hết hạn, 5.000 request tới cùng lúc. Cách nào giữ database an toàn?', a: ['Một request giữ khóa đi lấy, số còn lại chờ', 'Cho cả 5.000 xuống database cho công bằng', 'Khởi động lại cache để xóa hàng chờ'], ok: 0, why: 'Chỉ một lượt xuống database, các request khác dùng kết quả vừa lấy hoặc bản cũ tạm thời.' },
   ],
 
   demo(k) {
