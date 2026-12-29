@@ -28,4 +28,5 @@ if L == 'vi':
 else:
     from kokoro_onnx import Kokoro
     D = os.path.expanduser('~/.local/share/kokoro'); m = Kokoro(f'{D}/kokoro-v1.0.onnx', f'{D}/voices-v1.0.bin')
-    for k, q in S: a, sr = m.create(q, voice='af_heart', speed=1.0, lang='en-us'); a = trim(a, sr); sf.write(f'{W}/{k}.wav', a, sr); print(k, f'{len(q) / (len(a) / sr):.1f}', flush=True)
+    F = f'{H}/{C}/say.en.json'; N = {w: k for k, w in json.load(open(F, encoding='utf-8')).items()} if os.path.exists(F) else {}  # tên riêng: viết sao cho máy đọc đúng
+    for k, q in S: a, sr = m.create(re.sub(r"[A-Za-z]+", lambda x: N.get(x[0], x[0]), q), voice='af_heart', speed=1.0, lang='en-us'); a = trim(a, sr); sf.write(f'{W}/{k}.wav', a, sr); print(k, f'{len(q) / (len(a) / sr):.1f}', flush=True)

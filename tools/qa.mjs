@@ -1,13 +1,13 @@
 // Mở app thật bằng Chrome ẩn và bấm thử mọi thứ: lỗi JS, file thiếu, chữ bị cắt, tràn ngang, thời gian vẽ khung hình.
 //   python3 -m http.server 8080, rồi: PLAYWRIGHT=<đường dẫn playwright> node tools/qa.mjs <concepts|journey|pages|perf> <khóa> <vi|en> [phone|desktop] [cổng] [thư mục ảnh]
-// concepts: mọi khái niệm, bấm mọi nút. journey: mọi bước, trước và sau khi sửa. pages: các trang còn lại. perf: điện thoại được giả lập chậm bốn lần.
+// concepts: mọi khái niệm, bấm mọi nút. journey: mọi bước, trước và sau khi sửa. pages: các trang còn lại. perf: điện thoại được giả lập chậm bốn lần. SITE=https://… để kiểm bản trên mạng.
 import { readdirSync } from 'node:fs';
 import { COURSES } from '../courses/list.js';
 const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
 const [, , what, course, lang, size = 'desktop', port = 8080, shots] = process.argv, phone = size === 'phone', info = COURSES.find(c => c.id === course);
 if (!info || !/^(vi|en)$/.test(lang) || !/^(concepts|journey|pages|perf)$/.test(what)) { console.error('node tools/qa.mjs <concepts|journey|pages|perf> <khóa> <vi|en> [phone|desktop] [cổng] [thư mục ảnh]'); process.exit(2); }
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist', ...(what === 'perf' ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
-const bad = new Set(), base = `http://127.0.0.1:${port}/${lang}/${course}/`, store = lang === 'en' ? '../js/store.js' : '../../js/store.js';
+const bad = new Set(), base = `${process.env.SITE || `http://127.0.0.1:${port}`}/${lang}/${course}/`, store = lang === 'en' ? '../js/store.js' : '../../js/store.js';
 const open = async (o = {}) => {
   const c = await b.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, locale: lang === 'en' ? 'en-US' : 'vi-VN', isMobile: phone, hasTouch: phone, reducedMotion: 'reduce', ...o }), p = await c.newPage();
   await c.addInitScript(l => localStorage.setItem('xuong:lang', l), lang); p.at = 'mở trang';

@@ -65,7 +65,7 @@ What makes a step good: a problem the learner can see on the model, a guess befo
 
 Each film follows the journey and is drawn by the same 3D code as the app. The scripts are in `tools/video/`; each one starts with how to run it. They need ffmpeg, Google Chrome, Playwright and an offline voice ([Kokoro](https://github.com/hexgrad/kokoro) for English, VieNeu-TTS for Vietnamese).
 
-1. `tools/video/<id>/script.js`: the story, beat by beat. `vi.json` and `en.json`: the narration. In English a `|` marks the word where something happens on screen. `labels.en.json`: the English of on-screen words. `say.vi.json`: words that are spelled one way and spoken another.
+1. `tools/video/<id>/script.js`: the story, beat by beat. `vi.json` and `en.json`: the narration. In English a `|` marks the word where something happens on screen. `labels.en.json`: the English of on-screen words. `say.vi.json` and `say.en.json`: words the voice needs spelled another way, with the spelling to show.
 2. `voice.py <id> <lang>`, then `timing.py <id> <lang>`. The voice is never slowed down; thinking time is silence between sentences.
 3. `serve.mjs <id> <lang> <port>` plays the film in a browser. `drive.mjs <port> marks | scan | stills` saves the timing, finds labels that overlap or leave the frame, and takes pictures.
 4. `render.sh <port> <id>-<lang>` films it, and `pack.py <id> <lang>` cuts it into small segments with subtitles and chapters.
