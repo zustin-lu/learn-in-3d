@@ -42,7 +42,7 @@ Night shifts, `review/`, `teach/`, `lab/` with `sim.test.mjs`, `interview/` with
 
 ## 5. Pictures and film
 
-`tools/models.mjs` for the blocks, `tools/shots.mjs` for thumbnails and `og.jpg`. Then the skill `course-film`, once the text is final: a changed sentence means filming again.
+`tools/models.mjs` for the blocks, `tools/shots.mjs` for thumbnails, `tools/covers.mjs` for the link preview `cover.jpg` ("Make a link preview" in CONTRIBUTING.md). Then the skill `course-film`, once the text is final: a changed sentence means filming again.
 
 ## 6. Review and finish
 

@@ -1,0 +1,31 @@
+{
+  "name": "Xưởng hệ thống",
+  "short_name": "Xưởng hệ thống",
+  "description": "Có sự cố, bạn chọn cách sửa rồi thấy hậu quả trên mô hình. 3 khóa miễn phí, không cần tài khoản.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#c6d1c4",
+  "theme_color": "#c6d1c4",
+  "icons": [
+    {
+      "src": "../courses/home/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../courses/home/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../courses/home/img/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -23,11 +23,11 @@ await part('khóa', async () => {
   for (const f of ['course.js', 'home.js', 'island.js', 'video.js', 'world/models.js', 'journey/steps.js', 'journey/scenes.js', 'lab/lab.js', 'lab/sim.js', 'interview/problems.js', 'review/incidents.js', 'review/numbers.js', 'teach/roots.js']) if (!existsSync(path.join(dir, f))) say('khóa', 'thiếu file', f);
   for (const f of ['lab/sim.test.mjs', 'interview/grade.test.mjs']) if (!existsSync(path.join(home, f))) say('khóa', 'thiếu phép kiểm riêng', f);
   if (COURSES.filter(c => c.key === info.key).length > 1) say('khóa', 'key trùng với khóa khác, tiến độ sẽ ghi đè nhau');
-  if (info.learn.length !== 6) say('khóa', 'learn cần 6 ý'); fit('khóa', 'head', info.head, 62); fit('khóa', 'gist', info.gist, 150); fit('khóa', 'seo', info.seo, 200);
+  if (info.learn.length !== 6) say('khóa', 'learn cần 6 ý'); fit('khóa', 'head', info.head, 62); fit('khóa', 'gist', info.gist, 150); fit('khóa', 'seo', info.seo, 200); fit('khóa', 'share', info.share, 125); fit('khóa', 'alt', info.alt, 125); fit('khóa', 'cover', info.cover, 60);
   if (CHAPTERS.length !== 8) say('khóa', 'cần 8 chương, đang có', CHAPTERS.length); if (CONCEPTS.length < 36 || CONCEPTS.length > 40) say('khóa', 'cần 36 tới 40 khái niệm, đang có', CONCEPTS.length);
   const { VIDEO } = await import('course/video.js'); if (!VIDEO) say('khóa', 'chưa có video tiếng', TREE || 'vi');
   for (const f of globSync('video/**/*.*', { cwd: home })) if (statSync(path.join(home, f)).size > 25 * 2 ** 20) say('khóa', 'file quá 25 MiB, Cloudflare không nhận:', f);
-  for (const f of ['og.jpg', ...CONCEPTS.map(c => c.id + '.webp')]) if (!existsSync(path.join(home, 'img', TREE || 'vi', f))) say('khóa', 'thiếu ảnh', f);
+  for (const f of ['cover.jpg', ...CONCEPTS.map(c => c.id + '.webp')]) if (!existsSync(path.join(home, 'img', TREE || 'vi', f))) say('khóa', 'thiếu ảnh', f);
   const others = COURSES.map(c => c.id).filter(c => c !== id).join('|');
   for (const f of globSync('**/*.{js,css}', { cwd: home })) { const s = readFileSync(path.join(home, f), 'utf8');
     if (new RegExp(`(from|import\\()\\s*['"\`][^'"\`]*/(${others})/`).test(s)) say(f, 'gọi sang khóa khác');

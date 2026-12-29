@@ -1,12 +1,13 @@
-// Sinh những thứ không viết tay: en/ (bản dịch) và các trang vi/*, en/*, index.html, sitemap.xml.
+// Sinh những thứ không viết tay: en/ (bản dịch) và các trang vi/*, en/* (kèm app.webmanifest), index.html, sitemap.xml.
 //   node tools/build.mjs          sinh lại
 //   node tools/build.mjs --check  chỉ kiểm tra: thiếu bản dịch hay file sinh ra đã cũ thì báo lỗi
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'acorn';
 import { ROOT, sources, table, translate } from './i18n.mjs';
+import { ICON, SITE, T } from './site.mjs';
 
-const SITE = 'https://learn-in-3d.pages.dev', check = process.argv.includes('--check'), out = new Map(), missing = [];
+const check = process.argv.includes('--check'), out = new Map(), missing = [];
 const files = await sources(), code = new Map();
 for (const f of files) {
   const src = await readFile(path.join(ROOT, f), 'utf8'), r = translate(src, await table(f)); code.set(f, src);
@@ -22,10 +23,13 @@ function graph(entry, course) {
 }
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2347705d'/%3E%3Cpath d='M7 21l9 5 9-5M7 16l9 5 9-5M16 6l9 5-9 5-9-5z' fill='none' stroke='%23ecc472' stroke-width='2.500' stroke-linejoin='round'/%3E%3C/svg%3E`;
-const T = {
-  vi: { brand: 'Xưởng hệ thống', locale: 'vi_VN', boot: 'Đang mở xưởng…', fail: 'Không tải được. Kiểm tra mạng rồi mở lại.', title: 'Xưởng hệ thống: học làm hệ thống phần mềm bằng mô hình 3D', course: n => `Học ${n} bằng mô hình 3D`, about: 'Các khóa học 3D về system design, CI/CD, API và bảo mật. Mỗi khóa là một câu chuyện: gặp sự cố, chọn cách sửa, thấy ngay hậu quả. Miễn phí, có tiếng Việt và tiếng Anh.' },
-  en: { brand: 'Systems Workshop', locale: 'en_US', boot: 'Opening the workshop…', fail: 'Could not load. Check your connection and try again.', title: 'Systems Workshop: learn how software systems work in 3D', course: n => `Learn ${n} in 3D`, about: 'Interactive 3D courses on system design, CI/CD, APIs and security. Each course is a story: something breaks, you pick a fix, and you see what happens. Free, in English and Vietnamese.' },
+// Thẻ xem trước khi gửi liên kết. Ảnh: courses/<khóa>/img/<tiếng>/cover.jpg, do tools/covers.mjs vẽ
+const social = (lang, c, url, up) => {
+  const t = T[lang], s = c ? { title: t.course(c.name), desc: c.share, alt: c.alt } : t.share, og = (k, v) => `<meta property="og:${k}" content="${esc(v)}">`;
+  return [og('site_name', t.brand), og('type', 'website'), og('url', url), og('locale', t.locale), og('locale:alternate', T[lang === 'vi' ? 'en' : 'vi'].locale), og('title', s.title), og('description', s.desc),
+    og('image', `${SITE}/courses/${c ? c.id : 'home'}/img/${lang}/cover.jpg`), og('image:type', 'image/jpeg'), og('image:width', '1200'), og('image:height', '630'), og('image:alt', s.alt),
+    '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:image:alt" content="${esc(s.alt)}">`,
+    `<link rel="apple-touch-icon" href="${up}courses/home/img/icons/apple-touch-icon.png">`].join('\n');
 };
 function page(lang, c) {
   const t = T[lang], up = c ? '../../' : '../', tree = lang === 'en' ? 'en/' : '', dir = c ? `${lang}/${c.id}/` : `${lang}/`, id = c?.id || 'home', entry = c ? 'js/main.js' : 'js/pick.js';
@@ -42,13 +46,8 @@ function page(lang, c) {
 <link rel="alternate" hreflang="vi" href="${url('vi')}">
 <link rel="alternate" hreflang="en" href="${url('en')}">
 <link rel="alternate" hreflang="x-default" href="${c ? url('en') : SITE + '/'}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="${t.locale}">
-<meta property="og:url" content="${url(lang)}">
-<meta property="og:image" content="${SITE}/courses/${c ? c.id : 'home'}/img/${lang}/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
+${social(lang, c, url(lang), up)}
+<link rel="manifest" href="${c ? '../' : ''}app.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c6d1c4">
 <link rel="icon" href="${ICON}">
@@ -70,6 +69,10 @@ const listVi = (await import(path.join(ROOT, 'courses/list.js'))).COURSES;
 const enList = out.get('en/courses/list.js'), listEn = (await import('data:text/javascript,' + encodeURIComponent(enList))).COURSES;
 for (const [lang, list] of [['vi', listVi], ['en', listEn]]) for (const c of [null, ...list]) { const [f, html] = page(lang, c); out.set(f, html); }
 
+// Để người học lưu trang ra màn hình chính của điện thoại
+for (const [lang, t] of Object.entries(T)) { const icon = (f, size, purpose) => ({ src: `../courses/home/img/icons/${f}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose });
+  out.set(lang + '/app.webmanifest', JSON.stringify({ name: t.brand, short_name: t.brand, description: t.share.desc, lang, start_url: './', scope: '../', display: 'standalone', background_color: '#c6d1c4', theme_color: '#c6d1c4', icons: [icon('icon-192', 192, 'any'), icon('icon-512', 512, 'any'), icon('icon-maskable-512', 512, 'maskable')] }, null, 2) + '\n'); }
+
 // Trang gốc: chọn ngôn ngữ rồi chuyển đi. Liên kết cũ (/#hanh-trinh, /#kn-dns) vẫn tới đúng chỗ.
 out.set('index.html', `<!DOCTYPE html>
 <html lang="en">
@@ -81,10 +84,7 @@ out.set('index.html', `<!DOCTYPE html>
 <link rel="alternate" hreflang="vi" href="${SITE}/vi/">
 <link rel="alternate" hreflang="en" href="${SITE}/en/">
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
-<meta property="og:title" content="${esc(T.en.title)}">
-<meta property="og:description" content="${esc(T.en.about)}">
-<meta property="og:image" content="${SITE}/courses/home/img/en/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
+${social('en', null, SITE + '/', '')}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="${ICON}">
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;background:#c6d1c4;color:#2f3d37;font:600 18px/1.4 system-ui,sans-serif;text-align:center}a{color:inherit;padding:14px 26px;border-radius:14px;background:#f8f6ef;text-decoration:none}</style>

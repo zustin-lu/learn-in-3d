@@ -25,7 +25,16 @@
   "Chặn tấn công": "Stopping attacks",
   "Giữ bí mật": "Keeping secrets",
   "Nghĩ như kẻ xấu": "Thinking like an attacker",
-  "Học thiết kế API và bảo mật bằng cách tự dựng: tiệm tủ gửi đồ lớn dần từ 50 tới 1 triệu khách, gặp từng sự cố, chọn chốt chặn và thấy ngay hậu quả trên mô hình 3D.": "Learn API design and security by building it: a locker rental grows from 50 to 1 million customers. Hit each problem, choose a safeguard, and see what happens on a 3D model."
+  "Học thiết kế API và bảo mật bằng cách tự dựng: tiệm tủ gửi đồ lớn dần từ 50 tới 1 triệu khách, gặp từng sự cố, chọn chốt chặn và thấy ngay hậu quả trên mô hình 3D.": "Learn API design and security by building it: a locker rental grows from 50 to 1 million customers. Hit each problem, choose a safeguard, and see what happens on a 3D model.",
+  "Tiệm trà online lớn từ 10 tới 100 triệu khách, và bạn phải sửa mỗi lần hệ thống hỏng. 36 khái niệm, miễn phí.": "An online tea shop grows from 10 to 100 million customers, and you fix what breaks along the way. 36 concepts, free.",
+  "Mô hình 3D: khách xếp hàng trước tiệm trà, phía sau là máy chủ và database.": "3D model: customers line up at a tea shop, with servers and databases behind it.",
+  "Dựng hệ thống\ntừ 10 tới\n100 triệu khách": "Build a system\nfrom 10 to\n100 million\ncustomers",
+  "Đội làm app tiệm bánh lớn từ 1 tới 300 người. Mỗi lần ra bản hỏng một kiểu, bạn chọn cách sửa. 36 khái niệm, miễn phí.": "A bakery's app team grows from 1 to 300 people. Each release breaks in a new way, and you pick the fix. 36 concepts, free.",
+  "Mô hình 3D: băng chuyền đưa hộp bánh từ tiệm qua cổng kiểm tra tới xe giao hàng.": "3D model: a conveyor belt carries cake boxes from a bakery through a checking gate to a truck.",
+  "Dựng dây chuyền\nra bản cho đội\ntừ 1 tới 300 người": "Build a release\npipeline for a\nteam of 1 to 300",
+  "Tiệm cho thuê tủ gửi đồ lớn từ 50 tới 1 triệu khách, rồi kẻ xấu tìm tới. Bạn chọn từng chốt chặn. 38 khái niệm, miễn phí.": "A locker rental grows from 50 to 1 million customers, then attackers show up. You pick each safeguard. 38 concepts, free.",
+  "Mô hình 3D: khách cầm chìa khóa ở cổng tủ gửi đồ, kẻ trộm nấp sau két sắt.": "3D model: a customer holds a key at the locker gate while a thief hides behind a safe.",
+  "Dựng API mà\nmột triệu khách\ntin được": "Build an API\na million\ncustomers\ncan trust"
  },
  "same": [
   "CI/CD",

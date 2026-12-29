@@ -50,7 +50,8 @@ courses/<id>/
   interview/      problems, sample boards, parts of the whiteboard
   review/         incident cases and numbers to remember
   teach/          root facts and hard words for the teach-back tab
-  img/<lang>/     thumbnails and og.jpg for link previews, made by tools/shots.mjs
+  img/<lang>/     thumbnails made by tools/shots.mjs, and cover.jpg for link previews made by tools/covers.mjs
+  img/cover-art.webp   the picture behind cover.jpg, without any words
 ```
 
 Then:
@@ -59,8 +60,18 @@ Then:
 2. Import shared code as `app/...` (for example `app/three/kit.js`) and the course's own files with relative paths. The engine imports the open course as `course/...`, so a course never imports another one.
 3. Reuse what is there. Models are built from `js/three/kit.js` (primitives) and `js/three/parts.js` (light parts, the coloured base and the models several courses share), then listed in `world/models.js`. A model should show what its item does at a glance: `node tools/models.mjs <id> <folder>` photographs each one from the desktop and the phone angle. Every screen (journey, handbook, lab, interview, review, video) is shared. Add to the engine only what a second course could use too.
 4. Translate, build and test as above.
-5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails and the link preview. It needs Playwright, Google Chrome and cwebp.
+5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails. It needs Playwright, Google Chrome and cwebp.
 6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save.
+
+## Make a link preview
+
+`cover.jpg` (1200×630) is what people see when someone shares a link. `tools/covers.mjs` puts the logo and the words on `img/cover-art.webp`, so changing a word costs nothing: edit `cover` in `courses/list.js` (the course picker's words are in `tools/site.mjs`), translate, build, then run `node tools/covers.mjs <id|home> <vi|en>`. It needs Playwright and Google Chrome.
+
+The picture for a new course is made once with an image model. Give it `courses/system-design/img/cover-art.webp` and a few screenshots of the course's own models as the style to match, and keep to these rules:
+
+- 1376×768, with one round island on the right 55 to 60% and empty grid on the left for the words.
+- The same pale green ground, camera angle, light and peg people as the other courses.
+- No words, numbers or logos in the picture. The script adds them.
 
 ## Make a course film
 

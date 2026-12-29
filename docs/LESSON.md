@@ -145,7 +145,7 @@ All of it, in both languages, in one pass with no change after it:
 2. `tools/qa.mjs` reports 0 problems for `concepts`, `journey`, `pages` and `perf`, on `phone` and `desktop`. 99% of frames take under 8.3 ms.
 3. Someone looked at the picture of every new lesson, step and block, on both sizes.
 4. The four reviewers of [review-lesson](../.claude/skills/review-lesson/SKILL.md) found nothing in their last round.
-5. Thumbnails, `og.jpg` and the film exist in both languages.
+5. Thumbnails, `cover.jpg` and the film exist in both languages.
 
 ## 9. Mistakes already made here
 
