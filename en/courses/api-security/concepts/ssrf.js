@@ -2,7 +2,7 @@
 export default {
   real: 'Sending the company cart for you',
   map: [['A slip with the destination', 'A URL supplied by the customer'], ['The company cart opens every door', 'A server inside the internal network'], ['A list of places, checked at every leg', 'Allowlist, IP check on every redirect'], ['A barrier before the back room', 'Egress control']],
-  plain: 'The company has a driver every inside door opens for. Someone asks: “Fetch me that thing from the back room.” And he really does! So give him a note listing where he may go, and nowhere else.',
+  plain: 'The company has a driver every inside door opens for. Someone asks: “Fetch me that thing from the back room.” And he really does. So give him a note listing where he may go, and nowhere else.',
   kid: ['Why doesn\'t the bad person just walk in and take it?',
     ['The door is locked to them. It opens only for the company cart, so they send the cart.', '“So they borrow him to get through!” Yes. The cart is family, so nobody asks.'],
     ['Internal services only accept requests from inside the VPC, so they borrow the server.', '“Where\'s Vee-pee-see?” Correct, but all names. Just say the door opens for our own cart.'],

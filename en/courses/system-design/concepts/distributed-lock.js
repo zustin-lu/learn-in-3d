@@ -25,7 +25,7 @@ export default {
   quiz: [
     { q: 'Why must a lock have a TTL?', a: ['So it releases itself if a machine freezes', 'So Redis can read the lock faster', 'So several machines can hold the lock'], ok: 0, why: 'With no expiry, one machine that goes down keeps the seat locked forever.' },
     { q: 'Two servers both read “seat free” and both write. What\'s this bug called?', a: ['Deadlock', 'Race condition', 'Cache miss'], ok: 1, why: 'The result depends on who runs first. Check and write must be one unbroken step.' },
-    { q: 'The job takes ~8 seconds and the TTL is 3. What\'s likely to happen?', a: ['The lock expires early and another barges in', 'The job runs faster on its own', 'Redis refuses to create the lock'], ok: 0, why: 'The TTL must be longer than the job, or you must renew the lock along the way.' },
+    { q: 'The job takes ~8 seconds and the TTL is 3. What\'s likely to happen?', a: ['The lock expires early and another barges in', 'The job runs faster on its own', 'Redis refuses to hand out the lock'], ok: 0, why: 'The TTL must be longer than the job, or you must renew the lock along the way.' },
   ],
 
   demo(k) {
@@ -35,7 +35,7 @@ export default {
     for (let r = 0; r < 3; r++) k.build([[G.box(8.6, .3 + r * .42, 1, .05), '#5f8f78', 0, (.3 + r * .42) / 2, 0]]).position.set(0, Y, -.7 - r);
     const seats = k.many(() => [[G.box(.72, .2, .6, .07), '#ffffff', 0, .3, .05], [G.box(.72, .72, .16, .07), '#ffffff', 0, .56, -.27], [G.box(.1, .36, .56, .04), '#c9b79a', -.39, .32, .02], [G.box(.1, .36, .56, .04), '#c9b79a', .39, .32, .02]], 21, { name: 'seat' });
     const S = [0, Y + .3, -.68];
-    for (let i = 0; i < 21; i++) { const r = i / 7 | 0; seats.set(i, (i % 7 - 3) * 1.12, Y + .3 + r * .42, -.7 - r).color(i, i === 3 ? C.yellow : '#e5533f'); }
+    for (let i = 0; i < 21; i++) { const r = i / 7 | 0; seats.set(i, (i % 7 - 3) * 1.12, Y + .3 + r * .42, -.7 - r).color(i, i === 3 ? C.yellow : '#d9705a'); }
     // Người đã ngồi kín chỗ khác
     const full = k.crowd(20, ['#8fb3a5', '#a9c4b4', '#7fa99a']); let q = 0;
     for (let i = 0; i < 21; i++) if (i !== 3) { const r = i / 7 | 0; full.set(q++, (i % 7 - 3) * 1.12, -.64 - r, 0, .82, Y + .62 + r * .42); }

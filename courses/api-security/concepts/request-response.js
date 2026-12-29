@@ -15,7 +15,7 @@ export default {
   when: ['App, web, đối tác nhờ máy chủ làm một việc', 'Cần câu trả lời ngay: xem tủ, thuê, mở tủ', 'Giá, quyền, số dư: luật không được để ở app'],
   cost: ['Mỗi lần gọi mất một vòng đi về, mạng chậm là chờ', 'Không thấy trả lời thì chưa biết đã làm hay chưa', 'Máy chủ không tự nhắn trước được, phải thêm webhook, SSE hay WebSocket'],
   numbers: [['Một vòng Việt Nam sang bờ tây Mỹ', '~200 ms'], ['Header tối đa, Node.js mặc định', '16 KB'], ['App chờ mặc định', 'OkHttp 10, iOS 60 giây']],
-  say: 'Client gửi method, URL, header, body; server xử lý rồi trả status kèm kết quả. HTTP không nhớ lần trước nên phiếu nào cũng phải đủ thông tin. App nằm trong tay khách nên giá và quyền tôi luôn tính lại ở server. Đổi lại, mỗi thao tác tốn một vòng mạng, và timeout không có nghĩa là chưa làm.',
+  say: 'Client gửi method, URL, header, body. Server xử lý rồi trả status kèm kết quả. HTTP không nhớ lần trước nên phiếu nào cũng phải đủ thông tin. App nằm trong tay khách nên giá và quyền tôi luôn tính lại ở server. Đổi lại, mỗi thao tác tốn một vòng mạng, và timeout không có nghĩa là chưa làm.',
   deep: [
     ['App đã kiểm form rồi, server có cần kiểm lại không?', 'Có. App kiểm để báo lỗi nhanh, server kiểm để an toàn, vì ai cũng gửi được request mà không qua app. App có ký hay làm rối mã thì vẫn chạy trên máy khách, nên không thay được chốt ở server.'],
     ['App hiện 20k, nhưng server vừa đổi giá thành 25k. Thu bao nhiêu?', 'Đừng lẳng lặng thu 25k. Cho app gửi kèm giá khách đã thấy, chỉ để so: lệch thì trả 409 kèm giá mới cho khách bấm lại. Hoặc server phát báo giá có mã và hạn dùng, app chỉ gửi lại mã đó.'],

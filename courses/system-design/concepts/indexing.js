@@ -1,5 +1,5 @@
 // MẪU CHUẨN cho mọi file khái niệm: nội dung ngắn + một mô hình 3D bấm được.
-const COLORS = ['#ff6b57', '#ffcf33', '#2bd9a2', '#86c8ff', '#9a7bff', '#ff9dbb', '#ff9838'];
+const COLORS = ['#d9705a', '#e8b95a', '#4fa583', '#9cc3d6', '#a394c4', '#e6a9ae', '#e59a63'];
 const fmt = n => n >= 1e6 ? (n / 1e6).toLocaleString('vi') + ' triệu' : Math.round(n).toLocaleString('vi');
 
 export default {
@@ -48,12 +48,12 @@ export default {
     // Tủ thẻ mục lục
     const cab = [[G.box(1.5, 1.5, .8, .06), C.wood, 4.35, .9, 1.1]];
     for (let y = 0; y < 4; y++) for (let x = 0; x < 3; x++) cab.push([G.box(.42, .28, .05, .02), '#fff1cf', 3.88 + x * .47, .42 + y * .34, 1.52], [G.sph(.03, 8), C.dark, 3.88 + x * .47, .42 + y * .34, 1.56]);
-    const cabinet = k.build(cab), drawer = k.build([[G.box(.42, .28, .6, .02), '#ffcf33', 0, 0, 0], [G.sph(.04, 8), C.dark, 0, 0, .32]]);
+    const cabinet = k.build(cab), drawer = k.build([[G.box(.42, .28, .6, .02), '#e8b95a', 0, 0, 0], [G.sph(.04, 8), C.dark, 0, 0, .32]]);
     drawer.position.set(4.35, 1.1, 1.24);
     const cabL = k.explain(cabinet, 'Tủ mục lục', () => mode === 'scan' ? 'chưa có, nên phải đi dọc từng kệ.' : 'mỗi thẻ ghi sách nằm ở kệ nào, xếp sẵn theo thứ tự.', { x: 4.35, y: 1.75, z: 1.1 });
-    const lib = k.person('#2f63f0', { hair: '#6b4a3a' }), home = [-4.6, .14, 1.6];
-    const ray = k.mesh(G.box(.2, .8, .56, .04), '#fff', { emissive: '#ffcf33', glow: 1.6, opacity: .55 }); ray.visible = false;
-    const book = k.mesh(G.box(.14, .66, .46, .02), '#ff4a36', { emissive: '#ff4a36', glow: .3 }); book.visible = false;
+    const lib = k.person('#6d93b8', { hair: '#6b4a3a' }), home = [-4.6, .14, 1.6];
+    const ray = k.mesh(G.box(.2, .8, .56, .04), '#fff', { emissive: '#e8b95a', glow: 1.6, opacity: .55 }); ray.visible = false;
+    const book = k.mesh(G.box(.14, .66, .46, .02), '#d9705a', { emissive: '#d9705a', glow: .3 }); book.visible = false;
     const card = k.sign('Kệ 2\nô 101', .9, .5, { bg: '#fff6df', fg: C.navy }); card.visible = false;
     const say = k.label(lib, 'Tìm “Hệ thống”', { y: 1.5 });
 

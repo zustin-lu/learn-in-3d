@@ -11,7 +11,7 @@ export const CHAPTERS = [
 ];
 const c = (ch, id, vi, en, gist) => ({ ch, id, vi, en, gist });
 export const CONCEPTS = [
-  c(1, 'client-server', 'Khách và máy chủ', 'Client – server', 'Trình duyệt gửi yêu cầu, máy chủ xử lý rồi trả kết quả.'),
+  c(1, 'client-server', 'Khách và máy chủ', 'Client và server', 'Trình duyệt gửi yêu cầu, máy chủ xử lý rồi trả kết quả.'),
   c(1, 'dns', 'Danh bạ internet', 'DNS', 'Đổi tên miền dễ nhớ thành địa chỉ IP của máy chủ.'),
   c(1, 'database', 'Cơ sở dữ liệu', 'Database', 'Nơi cất dữ liệu lâu dài, máy chủ tắt vẫn còn.'),
   c(2, 'vertical-scaling', 'Nâng cấp máy', 'Vertical scaling', 'Thay máy hiện tại bằng máy mạnh hơn. Nhanh, nhưng có trần.'),

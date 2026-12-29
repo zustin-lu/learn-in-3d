@@ -39,7 +39,7 @@
   "users(id, email, email_verified, trạng thái)": "users(id, email, email_verified, status)",
   "identities(iss + sub khóa chính, user_id, tenant_id)": "identities(iss + sub as primary key, user_id, tenant_id)",
   "tenants(id, iss, client_id, tên miền đã xác minh, bắt buộc SSO)": "tenants(id, iss, client_id, verified domains, SSO required)",
-  "login_tx: state → IdP, nonce, code_verifier; buộc vào cookie của trình duyệt, 10 phút, dùng một lần": "login_tx: state → IdP, nonce, code_verifier. Bound to a browser cookie, 10 minutes, single use",
+  "login_tx: state → IdP, nonce, code_verifier. Buộc vào cookie của trình duyệt, 10 phút, dùng một lần": "login_tx: state → IdP, nonce, code_verifier. Bound to a browser cookie, 10 minutes, single use",
   "phiên: mã ngẫu nhiên → user_id, tenant_id, giờ phải hỏi lại IdP": "session: random ID → user_id, tenant_id, time to re-check with the IdP",
   "Lần sau khách quay lại, lấy gì trong ID token để nhận ra đúng tài khoản?": "When the customer returns, what in the ID token identifies the right account?",
   "Cặp iss và sub": "The iss and sub pair",

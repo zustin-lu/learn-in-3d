@@ -26,7 +26,7 @@ export default {
   quiz: [
     { q: 'Mở bán vé lúc 20:00, tải tăng 30 lần trong vài giây. Chuẩn bị thế nào?', a: ['Bật sẵn thêm máy từ 19:45', 'Để autoscaling tự lo hết', 'Hạ ngưỡng CPU xuống 10%'], ok: 0, why: 'Máy mới cần vài phút để sẵn sàng, tải thì tới trong vài giây. Biết trước giờ thì bật trước.' },
     { q: 'Dàn máy chuyên gửi email (worker) chỉ dùng 20% CPU nhưng còn tồn 1 triệu email. Thêm máy theo gì?', a: ['Theo CPU như bình thường', 'Theo số việc đang tồn', 'Theo dung lượng ổ đĩa'], ok: 1, why: 'CPU thấp vì worker chủ yếu ngồi chờ mạng. Độ dài hàng đợi mới cho biết đang thiếu người làm.' },
-    { q: 'Số máy cứ 4, 5, 4, 5 đổi mỗi phút. Sửa gì trước?', a: ['Mua máy to gấp đôi', 'Tắt hẳn autoscaling', 'Tăng cooldown, giãn hai ngưỡng'], ok: 2, why: 'Hai ngưỡng thêm và bớt quá gần nhau. Ví dụ thêm khi trên 65%, bớt khi dưới 35%, và bớt thì chờ lâu hơn.' },
+    { q: 'Số máy cứ 4, 5, 4, 5 đổi mỗi phút. Sửa gì trước?', a: ['Đổi sang máy to gấp đôi', 'Tắt hẳn autoscaling', 'Tăng cooldown, giãn hai ngưỡng'], ok: 2, why: 'Hai ngưỡng thêm và bớt quá gần nhau. Ví dụ thêm khi trên 65%, bớt khi dưới 35%, và bớt thì chờ lâu hơn.' },
   ],
 
   demo(k) {

@@ -25,7 +25,7 @@ export default {
   quiz: [
     { q: 'Vì sao khóa phải có TTL?', a: ['Để khóa tự nhả khi máy bị treo', 'Để Redis đọc khóa nhanh hơn', 'Để nhiều máy cùng giữ được khóa'], ok: 0, why: 'Không có hạn thì một máy chết là ghế bị khóa mãi mãi.' },
     { q: 'Hai server cùng đọc “ghế trống” rồi cùng ghi. Lỗi này tên gì?', a: ['Deadlock', 'Race condition', 'Cache miss'], ok: 1, why: 'Kết quả phụ thuộc ai chạy trước. Kiểm tra và ghi phải là một thao tác liền nhau.' },
-    { q: 'Việc xử lý mất ~8 giây, TTL đặt 3 giây. Chuyện gì dễ xảy ra?', a: ['Khóa hết hạn sớm, máy khác chen vào', 'Việc tự chạy nhanh hơn', 'Redis từ chối tạo khóa'], ok: 0, why: 'TTL phải dài hơn thời gian làm việc, hoặc phải gia hạn khóa giữa chừng.' },
+    { q: 'Việc xử lý mất ~8 giây, TTL đặt 3 giây. Chuyện gì dễ xảy ra?', a: ['Khóa hết hạn sớm, máy khác chen vào', 'Việc tự chạy nhanh hơn', 'Redis từ chối, không cho tạo khóa'], ok: 0, why: 'TTL phải dài hơn thời gian làm việc, hoặc phải gia hạn khóa giữa chừng.' },
   ],
 
   demo(k) {
@@ -35,7 +35,7 @@ export default {
     for (let r = 0; r < 3; r++) k.build([[G.box(8.6, .3 + r * .42, 1, .05), '#5f8f78', 0, (.3 + r * .42) / 2, 0]]).position.set(0, Y, -.7 - r);
     const seats = k.many(() => [[G.box(.72, .2, .6, .07), '#ffffff', 0, .3, .05], [G.box(.72, .72, .16, .07), '#ffffff', 0, .56, -.27], [G.box(.1, .36, .56, .04), '#c9b79a', -.39, .32, .02], [G.box(.1, .36, .56, .04), '#c9b79a', .39, .32, .02]], 21, { name: 'seat' });
     const S = [0, Y + .3, -.68];
-    for (let i = 0; i < 21; i++) { const r = i / 7 | 0; seats.set(i, (i % 7 - 3) * 1.12, Y + .3 + r * .42, -.7 - r).color(i, i === 3 ? C.yellow : '#e5533f'); }
+    for (let i = 0; i < 21; i++) { const r = i / 7 | 0; seats.set(i, (i % 7 - 3) * 1.12, Y + .3 + r * .42, -.7 - r).color(i, i === 3 ? C.yellow : '#d9705a'); }
     // Người đã ngồi kín chỗ khác
     const full = k.crowd(20, ['#8fb3a5', '#a9c4b4', '#7fa99a']); let q = 0;
     for (let i = 0; i < 21; i++) if (i !== 3) { const r = i / 7 | 0; full.set(q++, (i % 7 - 3) * 1.12, -.64 - r, 0, .82, Y + .62 + r * .42); }

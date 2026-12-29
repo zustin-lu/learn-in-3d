@@ -29,7 +29,7 @@ export default {
   ],
   quiz: [
     { q: 'A startup with 3,000 users is slow because the server\'s CPU is maxed out. It has to hold up tonight. What do you do first?', a: ['Rewrite the code to be lighter', 'Move to a more powerful server', 'Upgrade the database server'], ok: 1, why: 'Upgrading takes minutes, rewriting takes days, and the database isn\'t the jam. Get through tonight, then think about scaling out.' },
-    { q: 'What can upgrading a server NOT fix?', a: ['CPU running at 100%', 'Freezes from too little RAM', 'The site goes down if the server does'], ok: 2, why: 'However big, it\'s still one machine. To survive a failure you need two or more.' },
+    { q: 'What can upgrading a server NOT fix?', a: ['CPU running at 100%', 'Freezes from too little RAM', 'One dead server takes the site down'], ok: 2, why: 'However big, it\'s still one machine. To survive a failure you need two or more.' },
     { q: 'CPU at 15%, disk at 100%, site slow. What if you buy more CPU?', a: ['Hardly anything changes', 'It gets about twice as fast', 'It gets a tiny bit faster'], ok: 0, why: 'Upgrade the actual bottleneck. Here it\'s the disk, so add indexes or a cache, or get a faster disk.' },
   ],
 

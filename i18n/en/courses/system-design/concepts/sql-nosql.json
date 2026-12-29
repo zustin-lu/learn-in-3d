@@ -54,7 +54,7 @@
   "Sản phẩm mới, chưa rõ sẽ query những gì. Khởi đầu an toàn?": "New product, and you don't know yet what you'll query. What's a safe start?",
   "Dùng bốn loại NoSQL cùng lúc cho chắc": "Use four kinds of NoSQL at once",
   "Tự viết một database riêng cho vừa ý": "Write your own database to fit",
-  "PostgreSQL, có cột JSON khi cần linh hoạt": "PostgreSQL, with a JSON column for flexibility",
+  "PostgreSQL, có cột JSON khi cần linh hoạt": "PostgreSQL, with JSON columns if needed",
   "SQL trả lời được câu hỏi chưa nghĩ ra, và cột JSON lo phần dữ liệu tự do.": "SQL answers questions you haven't thought of yet, and a JSON column covers free-form data.",
   "mã": "ID",
   "khách": "customer",

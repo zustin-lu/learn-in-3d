@@ -3,3 +3,5 @@ node_modules/
 i18n/todo/
 tools/video/out/
 _site/
+.claude/worktrees/
+.claude/settings.local.json

@@ -13,7 +13,7 @@ export default {
   gaps: [
     ['Ai đó viết bậy vào tờ giấy thì sao?', 'Tờ mới phải cho máy chạy thử và đưa người khác xem đã. Dở thì bỏ, tờ cũ vẫn còn nguyên.', 'Chọn “Viết thành file” và “Có người đổi”, bấm “Thử xem”.'],
     ['Cái máy cháy mất thì phải nhớ lại hết ạ?', 'Không. Các bước nằm trong sổ, đâu nằm trong máy. Đưa tờ giấy cho máy mới là nó làm y như cũ.', 'Chọn “Mất máy CI”, thử cả “Bấm trên máy” lẫn “Viết thành file”.'],
-    ['Vậy viết luôn mật khẩu của tiệm lên tờ giấy cho tiện nha?', 'Không! Sổ nhiều người xem. Chìa khóa cất trong két, tờ giấy chỉ ghi tên chiếc chìa cần dùng.'],
+    ['Vậy viết luôn mật khẩu của tiệm lên tờ giấy cho tiện nha?', 'Không nha. Sổ nhiều người xem. Chìa khóa cất trong két, tờ giấy chỉ ghi tên chiếc chìa cần dùng.'],
   ],
   when: ['Có từ hai người trở lên đụng vào dây chuyền', 'Mỗi nhánh có thể cần các bước khác nhau', 'Muốn dựng lại dây chuyền trên máy mới thật nhanh'],
   cost: ['Sai một chỗ lùi dòng trong YAML là hỏng cả lượt', 'File dài dần, phải tách và dọn như code', 'Secret và cài đặt của máy vẫn nằm ngoài file, phải giữ riêng'],

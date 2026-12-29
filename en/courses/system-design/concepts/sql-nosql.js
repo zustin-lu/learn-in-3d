@@ -25,7 +25,7 @@ export default {
   quiz: [
     { q: 'A system moving money between accounts. What\'s the main store?', a: ['A key-value store with no transactions', 'A relational database with transactions', 'JSON files in object storage'], ok: 1, why: 'Taking from one and adding to another must both succeed. SQL transactions exist for that.' },
     { q: 'Sensors write 300,000 times a second, always read by device ID and time. What fits?', a: ['Wide-column like Cassandra', 'One SQL table with ten JOINs', 'A spreadsheet shared by the team'], ok: 0, why: 'Heavy writes, fixed reads by key, no JOINs: exactly what wide-column is good at.' },
-    { q: 'New product, and you don\'t know yet what you\'ll query. What\'s a safe start?', a: ['Use four kinds of NoSQL at once', 'Write your own database to fit', 'PostgreSQL, with a JSON column for flexibility'], ok: 2, why: 'SQL answers questions you haven\'t thought of yet, and a JSON column covers free-form data.' },
+    { q: 'New product, and you don\'t know yet what you\'ll query. What\'s a safe start?', a: ['Use four kinds of NoSQL at once', 'Write your own database to fit', 'PostgreSQL, with JSON columns if needed'], ok: 2, why: 'SQL answers questions you haven\'t thought of yet, and a JSON column covers free-form data.' },
   ],
 
   demo(k) {

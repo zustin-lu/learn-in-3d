@@ -24,3 +24,4 @@ for (let i = 0; i < shots.length; i += 12) {
   await p.screenshot({ path: `${out}/${course}${state && state !== '-' ? '-' + state : ''}-${i / 12 + 1}.jpg`, type: 'jpeg', quality: 86 });
 }
 console.log(`${course}: ${shots.length} mô hình, nặng nhất: ${shots.sort((a, b) => b.tri - a.tri).slice(0, 5).map(s => `${s.id} ${s.tri}`).join(', ')}`); await b.close();
+const heavy = shots.filter(s => s.tri > 4000); if (heavy.length) { console.log('Quá 4.000 tam giác (docs/LESSON.md):', heavy.map(s => s.id).join(', ')); process.exitCode = 1; }

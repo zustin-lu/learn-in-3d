@@ -33,12 +33,12 @@ export default {
     k.platform(11.6, 7, '#e9d3ae', .14);
     const book = (x, z, main) => {
       const c = main ? C.yellow : C.white, w = main ? 2.1 : 1.6;
-      const g = k.build([[G.box(w, .84, .95, .06), c, 0, .42, 0], [G.box(w + .16, .1, 1.1, .04), main ? '#e0a800' : C.gray, 0, .88, 0], [G.box(w * .74, .05, .8, .02), main ? C.red : C.blue, 0, .99, .06, { rx: .2 }], [G.box(w * .34, .07, .72, .02), C.paper, -w * .175, 1.03, .06, { rx: .2 }], [G.box(w * .34, .07, .72, .02), C.paper, w * .175, 1.03, .06, { rx: .2 }],
+      const g = k.build([[G.box(w, .84, .95, .06), c, 0, .42, 0], [G.box(w + .16, .1, 1.1, .04), main ? '#e8b95a' : C.gray, 0, .88, 0], [G.box(w * .74, .05, .8, .02), main ? C.red : C.blue, 0, .99, .06, { rx: .2 }], [G.box(w * .34, .07, .72, .02), C.paper, -w * .175, 1.03, .06, { rx: .2 }], [G.box(w * .34, .07, .72, .02), C.paper, w * .175, 1.03, .06, { rx: .2 }],
         ...[0, 1, 2, 3].map(i => [G.box(w * .24, .012, .035, .004), '#a3b3ac', -w * .175, 1.1 - i * .026, -.12 + i * .13, { rx: .2 }])]);
       g.position.set(x, .14, z); const v = k.sign('v1', .52, .3, { bg: C.navy, fg: '#fff' }); g.add(v); v.position.set(w * .3, 1.42, -.1); g.v = v; return g;
     };
     const main = book(MX, MZ, true), reps = RX.map((x, i) => book(x, RZ[i]));
-    const writer = k.person('#ff6b57', { hair: '#6b4a3a' }); writer.position.set(MX - 1.75, .14, MZ - .1); writer.rotation.y = 1.3;
+    const writer = k.person('#d9705a', { hair: '#6b4a3a' }); writer.position.set(MX - 1.75, .14, MZ - .1); writer.rotation.y = 1.3;
     const mainL = k.explain(main, 'Master book', 'the only place for writes. Every change goes here first.', { y: 1.85 });
     const repL = reps.map((r, i) => k.explain(r, 'Copy ' + (i + 1), 'copied from the master, read only.', { y: 1.85 }));
     // Khách xếp hàng

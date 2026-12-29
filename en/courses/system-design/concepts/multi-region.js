@@ -15,7 +15,7 @@ export default {
   ],
   when: ['Users on many continents who need speed', 'You must stay up even if a whole region goes down', 'The law says data must stay in the country'],
   cost: ['Nearly double the server and bandwidth bill', 'Data in the other region always lags a bit', 'Two places editing one row need a referee'],
-  numbers: [['Within one region', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Failing over to standby', '~1–5 minutes']],
+  numbers: [['Within one region', '~1 ms'], ['Singapore to Frankfurt', '~160 ms'], ['Failing over to standby', '~1–5 minutes']],
   say: 'I\'d start active-passive: the main region writes, the second gets async copies. If the main one goes down, switch DNS and accept losing the last few seconds.',
   deep: [
     ['What are RTO and RPO?', 'RTO: how long to get back up. RPO: how much data you may lose. Async copying gives an RPO of seconds, sync gives RPO 0 but slow writes.'],
@@ -23,9 +23,9 @@ export default {
     ['Why not write synchronously across two continents?', 'Every write must wait for a round trip, about 160 ms. A payment can take that, a like isn\'t worth it.'],
   ],
   quiz: [
-    { q: 'All users are in Vietnam, on an internal app that may stop for 1 hour. Do you need several regions?', a: ['Go active-active to be safe', 'No, one region is enough', 'You need at least 3 regions'], ok: 1, why: 'A region has several separate data centers (zones), so losing one is fine. Much cheaper and simpler.' },
+    { q: 'All users are in Vietnam, on an internal app that may stop for 1 hour. Do you need several regions?', a: ['No, one region is enough', 'Go active-active to be safe', 'You need at least 3 regions'], ok: 0, why: 'A region has several separate data centers (zones), so losing one is fine. Much cheaper and simpler.' },
     { q: 'Active-passive, async copy 5 seconds behind. The main region burns. What\'s lost?', a: ['Nothing, since there\'s a copy', 'Up to about 5 seconds of writes', 'All of that day\'s data'], ok: 1, why: 'Whatever hadn\'t been copied over is lost. That\'s the RPO.' },
-    { q: 'Why practice failover regularly?', a: ['So standby machines aren\'t idle and wasted', 'Untested backup paths often fail when needed', 'So both regions always hold identical data'], ok: 1, why: 'Drifted settings, missing permissions, old DNS: these only show in a real switch. Practice first.' },
+    { q: 'Why practice failover regularly?', a: ['So standby machines aren\'t idle and wasted', 'So both regions always hold identical data', 'Untested backup paths often fail when needed'], ok: 2, why: 'Drifted settings, missing permissions, old DNS: these only show in a real switch. Practice first.' },
   ],
 
   demo(k) {

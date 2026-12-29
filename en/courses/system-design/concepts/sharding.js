@@ -1,5 +1,5 @@
 // Tủ hồ sơ chia theo khóa. So hai cách chọn tủ: chia dư (hash % N) và vòng băm (consistent hashing).
-const N = 36, POS = [0, .5, .25, .75, .125], COL = ['#ffc845', '#ff6b57', '#14b883', '#a58bef', '#ff9d4d'];
+const N = 36, POS = [0, .5, .25, .75, .125], COL = ['#e8b95a', '#d9705a', '#4fa583', '#a58bef', '#e59a63'];
 // Băm cố định cho 36 hồ sơ; h/997 cũng là vị trí trên vòng.
 const HASH = Array.from({ length: N }, (_, i) => (i * 255 + 40) % 997);
 export const owner = (mode, h, n) => {

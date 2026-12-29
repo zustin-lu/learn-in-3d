@@ -29,7 +29,7 @@ export default {
   ],
   quiz: [
     { q: 'Searching “milk tea” with an inverted index, what happens?', a: ['Read every document, then filter', 'Take two lists and find the overlap', 'Re-sort every document'], ok: 1, why: 'Each word already has a list of documents containing it. The overlap has both words.' },
-    { q: 'Why not use Elasticsearch as the main store?', a: ['Because it can\'t store text', 'Because it\'s built for search, not transactions', 'Because it can\'t run on many machines'], ok: 1, why: 'Keep the database as the truth. If the index breaks, you can rebuild it from there.' },
+    { q: 'Why not use Elasticsearch as the main store?', a: ['Because it stores text but not numbers', 'Because it\'s built for search, not transactions', 'Because it can\'t run on many machines'], ok: 1, why: 'Keep the database as the truth. If the index breaks, you can rebuild it from there.' },
     { q: 'A 5,000 product table, only search by name. Where do you start?', a: ['PostgreSQL\'s built-in full-text search', 'A 5-server Elasticsearch cluster to be safe', 'Write your own search engine'], ok: 0, why: 'For small data, built-in tools are enough. Add a system when you truly need it.' },
   ],
 
@@ -48,7 +48,7 @@ export default {
     const rows = WORDS.map((w, i) => { const a = k.sign(w, 1.05, .44, { bg: C.yellow }), b = k.sign(LIST[w].join('  '), 2.45, .44, { bg: '#fff6df', size: .24 }); a.position.set(-1.3, 2.86 - i * .55, .09); b.position.set(.56, 2.86 - i * .55, .09); board.add(a, b); return [a, b]; });
     const boardL = k.explain(board, 'Word index', () => idx ? 'written ahead: which words are on which pages.' : 'none yet. To search, you flip page by page.', { y: 3.65 });
     const seeker = k.person(C.blue, { hair: '#7a4b2a' }), home = [-.2, Y, 1.7]; const say = k.label(seeker, '', { y: -.1, z: 1.05, tone: 'yel' });
-    const cam = k.mesh(G.box(.56, .74, .14, .04), '#fff', { emissive: '#ffcf33', glow: 1.5, opacity: .45 }); cam.visible = false;
+    const cam = k.mesh(G.box(.56, .74, .14, .04), '#fff', { emissive: '#e8b95a', glow: 1.5, opacity: .45 }); cam.visible = false;
     const nums = Array.from({ length: 2 }, () => { const s = k.sign('0', .5, .4, { bg: C.mint }); s.visible = false; return s; });
 
     let idx = false, qi = 0, docs = 1e6;

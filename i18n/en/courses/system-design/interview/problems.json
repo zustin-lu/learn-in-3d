@@ -731,7 +731,7 @@
   "Từ khóa xấu lọt vào gợi ý?": "What if offensive queries slip into the suggestions?",
   "Lọc bằng danh sách chặn ngay khi dựng bảng, và có đường gỡ khẩn cấp ở lớp trả kết quả.": "Filter with a blocklist while building, and keep an emergency removal path at the serving layer.",
   "Dữ liệu quá lớn cho một máy?": "What if the data is too big for one machine?",
-  "Chia theo phần đầu. Đừng chia đều theo chữ cái vì chữ t đông hơn chữ x; chia theo tải thực.": "Split by prefix. Don't split evenly by letter, since some letters are far busier than others: split by real load.",
+  "Chia theo phần đầu. Đừng chia đều theo chữ cái vì chữ t đông hơn chữ x. Hãy chia theo tải thực.": "Split by prefix. Don't split evenly by letter, since some letters are far busier than others. Split by real load.",
   "Giảm số yêu cầu từ app?": "How do you cut requests from the app?",
   "Chờ ngừng gõ, bỏ yêu cầu cũ khi có phím mới, nhớ kết quả ở trình duyệt.": "Wait for a typing pause, drop stale requests on new keys, remember results in the browser.",
   "Hàng đợi URL, chống trùng, lịch sự": "URL queue, deduplication, politeness",

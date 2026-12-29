@@ -21,7 +21,7 @@ export const CONCEPTS = [
   c(2, 'autoscaling', 'Autoscaling', 'Grows and shrinks by itself', 'Adds machines when it\'s busy, removes them when it\'s quiet.'),
   c(3, 'indexing', 'Database index', 'A card catalog for data', 'A sorted catalog that lets the database jump straight to the right row.'),
   c(3, 'caching', 'Caching', 'Keep the popular things close', 'Keep what people ask for most somewhere close and fast, so the database gets fewer questions.'),
-  c(3, 'cache-invalidation', 'Cache invalidation', 'Old copies and stampedes', 'The hard part of caching: when to throw away old copies, and how to stop everyone rushing to the database when one expires.'),
+  c(3, 'cache-invalidation', 'Cache invalidation', 'Old copies and stampedes', 'The hard part: when to throw away old copies, and how to stop a rush when one expires.'),
   c(3, 'replication', 'Read replicas', 'Copies just for reading', 'One main copy for writing, several copies for reading.'),
   c(3, 'sharding', 'Sharding', 'Split the data up', 'Split the data across many databases, each holding one part.'),
   c(3, 'sql-nosql', 'SQL or NoSQL', 'Strict tables or loose documents', 'Strict tables with relationships, or flexible documents that scale out easily.'),

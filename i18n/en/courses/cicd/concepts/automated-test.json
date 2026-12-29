@@ -38,7 +38,7 @@
   "thêm 1 test": "add 1 test",
   "Tôi viết test cho luồng ra tiền trước: giỏ hàng, thanh toán. Lỗi nào lọt tới khách thì tôi viết một test tái hiện đúng lỗi đó rồi mới sửa, để nó không quay lại.": "I test the money path first: cart and checkout. When a bug reaches customers, I write a test that reproduces it before fixing it, so it can't come back.",
   "70/20/10 nghĩa là gì?": "What does 70/20/10 mean?",
-  "Google gợi ý như một điểm bắt đầu: 70% unit test, 20% integration test, 10% test chạy cả app từ đầu tới cuối. Không phải luật, ý chính là test nhỏ và nhanh phải đông nhất.": "Google suggests it as a starting point: 70% unit tests, 20% integration tests, 10% end-to-end tests. It's no law; the point is that small, fast tests should be the most.",
+  "Google gợi ý như một điểm bắt đầu: 70% unit test, 20% integration test, 10% test chạy cả app từ đầu tới cuối. Không phải luật, ý chính là test nhỏ và nhanh phải đông nhất.": "Google suggests it as a starting point: 70% unit tests, 20% integration tests, 10% end-to-end tests. It's no law. The point is that small, fast tests should be the most.",
   "Càng nhiều test càng tốt phải không?": "Are more tests always better?",
   "Không hẳn. Theo DORA, một bộ test nhỏ mà đáng tin hơn hẳn hàng trăm test lúc xanh lúc đỏ. Đỏ hoài không lý do thì chẳng ai nhìn nữa.": "Not really. DORA says a small suite you trust beats hundreds of flaky ones. If it goes red for no reason all the time, nobody looks anymore.",
   "Test chạy cả app thấy lỗi mà unit test vẫn xanh thì sao?": "An end-to-end test finds a bug the unit tests miss. Now what?",

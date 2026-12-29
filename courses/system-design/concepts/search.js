@@ -29,7 +29,7 @@ export default {
   ],
   quiz: [
     { q: 'Tìm “trà sữa” bằng inverted index, máy làm gì?', a: ['Đọc hết mọi bài rồi lọc', 'Lấy hai danh sách rồi tìm phần chung', 'Sắp xếp lại toàn bộ bài viết'], ok: 1, why: 'Mỗi từ có sẵn danh sách bài chứa nó. Phần chung là bài có cả hai từ.' },
-    { q: 'Vì sao không nên lấy Elasticsearch làm nơi lưu chính?', a: ['Vì nó không lưu được chữ', 'Vì nó tối ưu tìm kiếm, không lo transaction', 'Vì nó không chạy nhiều máy được'], ok: 1, why: 'Giữ database làm nguồn đúng. Index hỏng thì dựng lại được từ database.' },
+    { q: 'Vì sao không nên lấy Elasticsearch làm nơi lưu chính?', a: ['Vì nó lưu chữ được mà không lưu được số', 'Vì nó tối ưu tìm kiếm, không lo transaction', 'Vì nó không chạy nhiều máy được'], ok: 1, why: 'Giữ database làm nguồn đúng. Index hỏng thì dựng lại được từ database.' },
     { q: 'Bảng 5.000 sản phẩm, chỉ cần tìm theo tên. Bắt đầu bằng gì?', a: ['Full-text search có sẵn của PostgreSQL', 'Cụm Elasticsearch 5 máy cho dư sức', 'Tự viết một máy tìm kiếm riêng'], ok: 0, why: 'Dữ liệu nhỏ thì công cụ có sẵn là đủ. Thêm hệ thống khi thật sự cần.' },
   ],
 
@@ -48,7 +48,7 @@ export default {
     const rows = WORDS.map((w, i) => { const a = k.sign(w, 1.05, .44, { bg: C.yellow }), b = k.sign(LIST[w].join('  '), 2.45, .44, { bg: '#fff6df', size: .24 }); a.position.set(-1.3, 2.86 - i * .55, .09); b.position.set(.56, 2.86 - i * .55, .09); board.add(a, b); return [a, b]; });
     const boardL = k.explain(board, 'Bảng tra từ', () => idx ? 'viết sẵn: từ nào nằm ở những trang nào.' : 'chưa có. Muốn tìm phải lật từng trang.', { y: 3.65 });
     const seeker = k.person(C.blue, { hair: '#7a4b2a' }), home = [-.2, Y, 1.7]; const say = k.label(seeker, '', { y: -.1, z: 1.05, tone: 'yel' });
-    const cam = k.mesh(G.box(.56, .74, .14, .04), '#fff', { emissive: '#ffcf33', glow: 1.5, opacity: .45 }); cam.visible = false;
+    const cam = k.mesh(G.box(.56, .74, .14, .04), '#fff', { emissive: '#e8b95a', glow: 1.5, opacity: .45 }); cam.visible = false;
     const nums = Array.from({ length: 2 }, () => { const s = k.sign('0', .5, .4, { bg: C.mint }); s.visible = false; return s; });
 
     let idx = false, qi = 0, docs = 1e6;

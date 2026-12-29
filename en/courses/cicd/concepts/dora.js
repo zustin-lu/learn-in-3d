@@ -33,7 +33,7 @@ export default {
   ],
 
   demo(k) {
-    const { G, C } = k, Y = .14, BZ = 1.6, N = 40, BAD = '#e0523f', NONE = '#d9d2c3', clamp = v => Math.max(.04, Math.min(.96, v)), lg = (a, b) => Math.log(a) / Math.log(b), nice = v => String(Math.round(v * 10) / 10).replace('.', ',');
+    const { G, C } = k, Y = .14, BZ = 1.6, N = 40, BAD = '#d9705a', NONE = '#d9d2c3', clamp = v => Math.max(.04, Math.min(.96, v)), lg = (a, b) => Math.log(a) / Math.log(b), nice = v => String(Math.round(v * 10) / 10).replace('.', ',');
     k.platform(9.6, 5, '#f1e2c8', .14).position.x = -1.1;
     // Mỗi đồng hồ: [tên, chỗ đứng, điểm 0..1 để quay kim, chữ trên nhãn, lời giải thích]
     const DIAL = {

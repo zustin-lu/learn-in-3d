@@ -19,7 +19,7 @@ export default {
   numbers: [['Results should arrive in', 'under 10 minutes'], ['Suggested test mix (Google)', '70/20/10'], ['Each bug that reaches users', 'add 1 test']],
   say: 'I test the money path first: cart and checkout. When a bug reaches customers, I write a test that reproduces it before fixing it, so it can\'t come back.',
   deep: [
-    ['What does 70/20/10 mean?', 'Google suggests it as a starting point: 70% unit tests, 20% integration tests, 10% end-to-end tests. It\'s no law; the point is that small, fast tests should be the most.'],
+    ['What does 70/20/10 mean?', 'Google suggests it as a starting point: 70% unit tests, 20% integration tests, 10% end-to-end tests. It\'s no law. The point is that small, fast tests should be the most.'],
     ['Are more tests always better?', 'Not really. DORA says a small suite you trust beats hundreds of flaky ones. If it goes red for no reason all the time, nobody looks anymore.'],
     ['An end-to-end test finds a bug the unit tests miss. Now what?', 'Add a small test at a lower level for that bug. Next time it reports faster and points closer to the problem.'],
   ],

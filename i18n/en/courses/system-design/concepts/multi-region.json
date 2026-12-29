@@ -90,12 +90,12 @@
   "Khách châu Âu đang chờ lâu. Bấm “Cúp Singapore” xem còn gì hoạt động.": "Users in Europe wait ages. Press “Cut Singapore” and see what still works.",
   "Mọi thứ ở Singapore. Khách châu Âu gọi xa nên chậm.": "Everything's in Singapore. Users in Europe are far away, so it's slow for them.",
   "Active-passive: Frankfurt chép dữ liệu, ngồi chờ, chưa phục vụ ai.": "Active-passive: Frankfurt copies the data and waits, serving nobody yet.",
-  "Active-active: ai ở gần đâu thì vào đó.": "Active-active: everyone goes to the nearest one."
+  "Active-active: ai ở gần đâu thì vào đó.": "Active-active: everyone goes to the nearest one.",
+  "Singapore tới Frankfurt": "Singapore to Frankfurt"
  },
  "same": [
   "GeoDNS, anycast",
   "~1 ms",
-  "Singapore – Frankfurt",
   "~160 ms",
   "Singapore",
   "Frankfurt",

@@ -23,9 +23,9 @@ export default {
     ['Một request qua 5 dịch vụ, mỗi cái 99,9% thì sao?', 'Nối tiếp thì còn khoảng 99,5%. Vì vậy cần timeout, retry, circuit breaker, và chuyển việc không gấp sang queue.'],
   ],
   quiz: [
-    { q: 'Startup 4 người, sản phẩm chưa rõ hướng. Nên chọn gì?', a: ['20 microservices cho chắc', 'Monolith chia module gọn', 'Mỗi màn hình một dịch vụ'], ok: 1, why: 'Ít người mà nhiều dịch vụ thì phần lớn thời gian lo vận hành. Tách sau, khi đã đau thật.' },
+    { q: 'Startup 4 người, sản phẩm chưa rõ hướng. Nên chọn gì?', a: ['Monolith chia module gọn', '20 microservices cho chắc', 'Mỗi màn hình một dịch vụ'], ok: 0, why: 'Ít người mà nhiều dịch vụ thì phần lớn thời gian lo vận hành. Tách sau, khi đã đau thật.' },
     { q: 'Dịch vụ đánh giá chết. Trang sản phẩm nên làm gì?', a: ['Báo lỗi cả trang', 'Hiện trang, ẩn phần đánh giá', 'Chờ tới khi nó sống lại'], ok: 1, why: 'Đó là lợi ích của việc tách: phần phụ hỏng thì phần chính vẫn bán được hàng.' },
-    { q: 'Dấu hiệu nào cho thấy đã tách sai?', a: ['Mỗi nhóm deploy riêng được', 'Sửa một tính năng phải deploy 5 dịch vụ', 'Mỗi dịch vụ có database riêng'], ok: 1, why: 'Phải deploy cùng nhau nghĩa là chúng vẫn dính chặt, chỉ thêm độ trễ mạng.' },
+    { q: 'Dấu hiệu nào cho thấy đã tách sai?', a: ['Mỗi nhóm deploy riêng được', 'Mỗi dịch vụ có database riêng', 'Sửa một tính năng phải deploy 5 dịch vụ'], ok: 2, why: 'Phải deploy cùng nhau nghĩa là chúng vẫn dính chặt, chỉ thêm độ trễ mạng.' },
   ],
 
   demo(k) {

@@ -50,7 +50,7 @@
   "Sắp xếp lại toàn bộ bài viết": "Re-sort every document",
   "Mỗi từ có sẵn danh sách bài chứa nó. Phần chung là bài có cả hai từ.": "Each word already has a list of documents containing it. The overlap has both words.",
   "Vì sao không nên lấy Elasticsearch làm nơi lưu chính?": "Why not use Elasticsearch as the main store?",
-  "Vì nó không lưu được chữ": "Because it can't store text",
+  "Vì nó lưu chữ được mà không lưu được số": "Because it stores text but not numbers",
   "Vì nó tối ưu tìm kiếm, không lo transaction": "Because it's built for search, not transactions",
   "Vì nó không chạy nhiều máy được": "Because it can't run on many machines",
   "Giữ database làm nguồn đúng. Index hỏng thì dựng lại được từ database.": "Keep the database as the truth. If the index breaks, you can rebuild it from there.",

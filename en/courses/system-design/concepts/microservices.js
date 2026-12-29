@@ -23,9 +23,9 @@ export default {
     ['A request passes 5 services, each 99.9%. Then what?', 'In series you get about 99.5%. So you need timeouts, retries, circuit breakers, and queues for non-urgent work.'],
   ],
   quiz: [
-    { q: 'A 4-person startup, product still unclear. What do you pick?', a: ['20 microservices to be safe', 'A tidy modular monolith', 'One service per screen'], ok: 1, why: 'With few people and many services, most time goes to operations. Split later, when it really hurts.' },
+    { q: 'A 4-person startup, product still unclear. What do you pick?', a: ['A tidy modular monolith', '20 microservices to be safe', 'One service per screen'], ok: 0, why: 'With few people and many services, most time goes to operations. Split later, when it really hurts.' },
     { q: 'The review service is down. What should the product page do?', a: ['Error out the whole page', 'Show the page, hide reviews', 'Wait until it comes back'], ok: 1, why: 'That\'s the point of splitting: a side part fails and the main part still sells.' },
-    { q: 'What shows the split is wrong?', a: ['Each team can deploy alone', 'One feature means deploying 5 services', 'Each service has its own database'], ok: 1, why: 'Having to deploy together means they\'re still tightly stuck, just with network delay added.' },
+    { q: 'What shows the split is wrong?', a: ['Each team can deploy alone', 'Each service has its own database', 'One feature means deploying 5 services'], ok: 2, why: 'Having to deploy together means they\'re still tightly stuck, just with network delay added.' },
   ],
 
   demo(k) {

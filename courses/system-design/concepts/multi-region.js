@@ -15,7 +15,7 @@ export default {
   ],
   when: ['Khách ở nhiều châu lục, cần nhanh', 'Không được chết dù mất cả một vùng', 'Luật bắt dữ liệu nằm trong nước'],
   cost: ['Tiền máy và băng thông gần gấp đôi', 'Dữ liệu sang vùng kia luôn trễ một chút', 'Hai nơi cùng sửa một dòng thì phải phân xử'],
-  numbers: [['Trong một vùng', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Chuyển sang dự phòng', '~1–5 phút']],
+  numbers: [['Trong một vùng', '~1 ms'], ['Singapore tới Frankfurt', '~160 ms'], ['Chuyển sang dự phòng', '~1–5 phút']],
   say: 'Tôi chạy active-passive trước: vùng chính ghi, vùng phụ nhận bản sao bất đồng bộ. Mất vùng chính thì đổi DNS, chấp nhận mất vài giây dữ liệu cuối.',
   deep: [
     ['RTO và RPO là gì?', 'RTO: hỏng rồi bao lâu thì chạy lại. RPO: được phép mất bao nhiêu dữ liệu. Sao chép bất đồng bộ cho RPO vài giây, đồng bộ cho RPO 0 nhưng ghi chậm.'],
@@ -23,9 +23,9 @@ export default {
     ['Sao không ghi đồng bộ qua hai châu lục?', 'Mỗi lần ghi phải chờ tín hiệu đi về, khoảng 160 ms. Đơn thanh toán có thể chấp nhận, lượt thích thì không đáng.'],
   ],
   quiz: [
-    { q: 'Mọi khách ở Việt Nam, app nội bộ, được phép dừng 1 giờ. Cần nhiều vùng không?', a: ['Cần active-active cho chắc', 'Không, một vùng là đủ', 'Cần ít nhất 3 vùng'], ok: 1, why: 'Một vùng có vài trung tâm dữ liệu tách nhau (zone), mất một cái vẫn chạy. Rẻ và đơn giản hơn nhiều.' },
+    { q: 'Mọi khách ở Việt Nam, app nội bộ, được phép dừng 1 giờ. Cần nhiều vùng không?', a: ['Không, một vùng là đủ', 'Cần active-active cho chắc', 'Cần ít nhất 3 vùng'], ok: 0, why: 'Một vùng có vài trung tâm dữ liệu tách nhau (zone), mất một cái vẫn chạy. Rẻ và đơn giản hơn nhiều.' },
     { q: 'Active-passive, sao chép bất đồng bộ trễ 5 giây. Vùng chính cháy. Mất gì?', a: ['Không mất gì, vì đã có bản sao', 'Tối đa khoảng 5 giây ghi cuối', 'Toàn bộ dữ liệu của ngày hôm đó'], ok: 1, why: 'Phần chưa kịp chép sang là mất. Đó chính là RPO.' },
-    { q: 'Vì sao phải tập chuyển vùng định kỳ?', a: ['Để máy dự phòng đỡ rảnh, khỏi phí tiền thuê', 'Vì đường dự phòng không tập thường hỏng lúc cần', 'Để dữ liệu hai vùng luôn giống hệt nhau'], ok: 1, why: 'Cấu hình lệch, quyền thiếu, DNS cũ: chỉ lộ ra khi chuyển thật. Hãy tập trước.' },
+    { q: 'Vì sao phải tập chuyển vùng định kỳ?', a: ['Để máy dự phòng đỡ rảnh, khỏi phí tiền thuê', 'Để dữ liệu hai vùng luôn giống hệt nhau', 'Vì đường dự phòng không tập thường hỏng lúc cần'], ok: 2, why: 'Cấu hình lệch, quyền thiếu, DNS cũ: chỉ lộ ra khi chuyển thật. Hãy tập trước.' },
   ],
 
   demo(k) {

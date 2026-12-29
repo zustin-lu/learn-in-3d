@@ -2,7 +2,7 @@
 export default {
   real: 'Nhờ xe của hãng đi hộ',
   map: [['Phiếu ghi nơi cần tới', 'URL do khách đưa'], ['Xe của hãng, cửa nào cũng mở', 'Máy chủ đứng trong mạng nội bộ'], ['Sổ nơi được đi, soát từng chặng', 'Allowlist, kiểm IP ở mỗi lần chuyển hướng'], ['Rào chắn trước phòng trong', 'Chốt mạng đi ra (egress)']],
-  plain: 'Hãng có chú lái xe, cửa nào trong nhà cũng mở cho chú. Có người nhờ: “Chú lấy giùm con món đồ ở phòng trong”. Chú đi lấy thật! Nên phải đưa chú tờ giấy ghi mấy chỗ được đi, chỗ khác thì thôi.',
+  plain: 'Hãng có chú lái xe, cửa nào trong nhà cũng mở cho chú. Có người nhờ: “Chú lấy giùm con món đồ ở phòng trong”. Chú đi lấy thật. Nên phải đưa chú tờ giấy ghi mấy chỗ được đi, chỗ khác thì thôi.',
   kid: ['Sao người xấu không tự vào phòng đó mà lấy ạ?',
     ['Vì họ tới thì cửa khóa. Cửa chỉ mở cho xe của hãng, nên họ nhờ xe đi giùm.', '“Ra là mượn chú để qua cửa!” Đúng rồi, xe là người nhà nên không ai hỏi.'],
     ['Vì service nội bộ chỉ nhận request từ trong VPC, nên họ mượn server gọi hộ.', '“Vê-pi-xi là ở đâu ạ?” Đúng, nhưng toàn tên. Kể chuyện cửa mở cho xe nhà mình thôi.'],

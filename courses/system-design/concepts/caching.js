@@ -1,5 +1,5 @@
 // Quầy đồ uống: món hay hỏi để sẵn trên quầy (cache), còn lại phải chạy xuống kho (database).
-const ITEMS = [['Trà đào', '#ff9d4d'], ['Trà sữa', '#e8bd8f'], ['Matcha', '#14b883'], ['Dâu tây', '#ff6b8f'], ['Cà phê', '#80502f'], ['Việt quất', '#a58bef']];
+const ITEMS = [['Trà đào', '#e59a63'], ['Trà sữa', '#e8bd8f'], ['Matcha', '#4fa583'], ['Dâu tây', '#ff6b8f'], ['Cà phê', '#80502f'], ['Việt quất', '#a58bef']];
 const ASK = [0, 1, 0, 2, 0, 1, 3, 0, 1, 4, 0, 5, 1, 0, 2, 0, 1, 3];
 
 export default {

@@ -51,7 +51,7 @@
   "Việc xử lý mất ~8 giây, TTL đặt 3 giây. Chuyện gì dễ xảy ra?": "The job takes ~8 seconds and the TTL is 3. What's likely to happen?",
   "Khóa hết hạn sớm, máy khác chen vào": "The lock expires early and another barges in",
   "Việc tự chạy nhanh hơn": "The job runs faster on its own",
-  "Redis từ chối tạo khóa": "Redis refuses to create the lock",
+  "Redis từ chối, không cho tạo khóa": "Redis refuses to hand out the lock",
   "TTL phải dài hơn thời gian làm việc, hoặc phải gia hạn khóa giữa chừng.": "The TTL must be longer than the job, or you must renew the lock along the way.",
   "chỉ còn một ghế, hai quầy cùng muốn bán.": "only one seat left, and both counters want to sell it.",
   "Quầy A": "Counter A",

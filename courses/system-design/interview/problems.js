@@ -240,7 +240,7 @@ export const PROBLEMS = [
     waste: { ws: 'Mỗi lần gõ là một HTTP nhỏ, cache được. WebSocket thì không cache ở CDN được.', ext: 'Không cần bên ngoài.' },
     sample: { n: [['a', 'client', 0, 1], ['b', 'lb', 1, 1], ['c', 'svc', 2, 1, 'Gợi ý'], ['d', 'cache', 3, 1, 'prefix → top 5'], ['e', 'queue', 2, 2, 'Lượt tìm'], ['f', 'worker', 3, 2, 'Đếm theo giờ'], ['g', 'nosql', 4, 2, 'counts']], e: ['ab', 'bc', 'cd', 'ce', 'ef', 'fg', 'fd'] },
     walk: ['Gõ: app chờ ~100 ms ngừng tay rồi mới gọi, kết quả được cache 60 giây.', 'Tra: prefix → top 5 trong RAM, không tính toán gì.', 'Nền: worker đếm lượt tìm theo giờ, dựng bảng mới rồi tráo.'],
-    deep: [['Từ khóa xấu lọt vào gợi ý?', 'Lọc bằng danh sách chặn ngay khi dựng bảng, và có đường gỡ khẩn cấp ở lớp trả kết quả.'], ['Dữ liệu quá lớn cho một máy?', 'Chia theo phần đầu. Đừng chia đều theo chữ cái vì chữ t đông hơn chữ x; chia theo tải thực.'], ['Giảm số yêu cầu từ app?', 'Chờ ngừng gõ, bỏ yêu cầu cũ khi có phím mới, nhớ kết quả ở trình duyệt.']],
+    deep: [['Từ khóa xấu lọt vào gợi ý?', 'Lọc bằng danh sách chặn ngay khi dựng bảng, và có đường gỡ khẩn cấp ở lớp trả kết quả.'], ['Dữ liệu quá lớn cho một máy?', 'Chia theo phần đầu. Đừng chia đều theo chữ cái vì chữ t đông hơn chữ x. Hãy chia theo tải thực.'], ['Giảm số yêu cầu từ app?', 'Chờ ngừng gõ, bỏ yêu cầu cũ khi có phím mới, nhớ kết quả ở trình duyệt.']],
   },
   {
     id: 'web-crawler', ic: 'M12 9a3 3 0 100 6 3 3 0 000-6zM9.500 10.500L4 7M9.500 13.500L4 17M14.500 10.500L20 7M14.500 13.500L20 17M11 9l-2-5M13 9l2-5M11 15l-2 5M13 15l2 5', name: 'Web crawler', level: 2, tests: 'Hàng đợi URL, chống trùng, lịch sự', brief: 'Thiết kế con bọ tải về một tỷ trang web mỗi tháng để làm chỉ mục tìm kiếm.',

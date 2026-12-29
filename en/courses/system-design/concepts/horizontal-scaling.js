@@ -4,7 +4,7 @@ import { queueSim, stagger } from './load-balancer.js';
 export function kitchen(k, n = 2) {
   const { G, C } = k, w = .5 + n * .55;
   const stove = k.build(() => {
-    const p = [[G.box(w, .82, .74, .05), C.white, 0, .41, 0], [G.box(w + .1, .07, .84, .03), C.steel, 0, .85, 0, { f: 'metal' }], [G.box(w * .8, .4, .03, .02), C.dark, 0, .4, .37], [G.box(w * .72, .3, .02, .01), '#ff9838', 0, .4, .385, { f: 'glow' }], [G.box(w, .5, .06, .03), C.gray, 0, 1.12, -.36]];
+    const p = [[G.box(w, .82, .74, .05), C.white, 0, .41, 0], [G.box(w + .1, .07, .84, .03), C.steel, 0, .85, 0, { f: 'metal' }], [G.box(w * .8, .4, .03, .02), C.dark, 0, .4, .37], [G.box(w * .72, .3, .02, .01), '#e59a63', 0, .4, .385, { f: 'glow' }], [G.box(w, .5, .06, .03), C.gray, 0, 1.12, -.36]];
     for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * .55; p.push([G.cyl(.18, .16, .2, 20), i % 2 ? C.red : C.navy, x, 1.03, .02], [G.cyl(.16, .16, .03, 20), i % 2 ? '#ffd98a' : '#a8713f', x, 1.13, .02], [G.box(.05, .04, .28, .01), C.dark, x, 1.06, .28], [G.sph(.03, 8), C.yellow, x, .72, .39, { f: 'glow' }]); }
     return p;
   }, 'stove' + n);

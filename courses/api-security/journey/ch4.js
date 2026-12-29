@@ -1,5 +1,5 @@
 // Chương 4: app, web, màn hình ở tủ và 12 dịch vụ, mỗi nơi hỏi một kiểu. m = [lượt gọi mỗi ngày, ms trả lời, % gọi hỏng, số lỗ hở đã biết]
-const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#2bd9a2', PINK = '#ffd9e4', SAND = '#ffe9a8', GREEN = '#c9f5e0';
+const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#4fa583', PINK = '#ffd9e4', SAND = '#ffe9a8', GREEN = '#c9f5e0';
 const all = (from, to, o) => from.flatMap(a => to.map(b => [a, b, o])), OUT = ['app', 'web', 'partner'], SV = ['order', 'price', 'lock'];
 export const steps = [
   { id: 'c4-graphql', c: 'graphql', ch: 4, t: 'Ba nơi hỏi, 20 màn hình', say: 'App, trang web, màn hình ở tủ: 20 màn hình, tuần nào cũng đổi. Mỗi màn hình gọi 5 cửa, chở về cả đống ô rồi chỉ dùng vài ô.', alarm: 'Mở app mất 1,4 giây', m: ['500.000', 1400, 1, 0], ask: 'Phục vụ ba nơi cần ba thứ khác nhau thế nào?',

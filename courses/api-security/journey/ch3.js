@@ -1,5 +1,5 @@
 // Chương 3: đối tác đầu tiên, hãng giao hàng Giao Lẹ. m = [lượt gọi mỗi ngày, ms trả lời, % gọi hỏng, số lỗ hở đã biết]
-const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#2bd9a2';
+const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#4fa583';
 export const steps = [
   { id: 'c3-contract', c: 'contract', ch: 3, t: 'Dặn miệng, mỗi bên hiểu một kiểu', say: 'Giao Lẹ là đối tác đầu tiên, có khóa API riêng. Bạn dặn cách gọi qua tin nhắn. Họ ghi cỡ tủ “to”, máy bạn chỉ hiểu “L”, nên một phần ba phiếu bị trả lại.', alarm: 'Phiếu của Giao Lẹ bị trả lại', m: ['150.000', 120, 9, 0], ask: 'Làm sao để hai bên hiểu giống nhau, cả về sau?',
     tip: 'Giao Lẹ bỏ kiện hàng vào tủ, khách ra lấy lúc nào cũng được. Khóa API: chuỗi bí mật gửi kèm mỗi lần gọi, để bạn biết đó là họ.',

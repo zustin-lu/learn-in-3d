@@ -38,7 +38,7 @@ export default {
     board.add(face, ttlBar); face.position.set(0, 1.62, .09); ttlBar.position.set(0, .95, .09); ttlBar.visible = false;
     // Quầy thu ngân và cuốn sổ giá
     const desk = k.build([[G.box(2, 1, 1, .06), C.white, DX, .62, -.9], [G.box(2.2, .1, 1.2, .04), C.blue, DX, 1.15, -.9], [G.box(.5, .06, .62, .02), C.red, DX - .28, 1.24, -.75, { rx: .1 }], [G.box(.5, .06, .62, .02), C.red, DX + .24, 1.24, -.75, { rx: .1 }], [G.box(.46, .05, .56, .01), C.paper, DX - .26, 1.28, -.74, { rx: .1 }], [G.box(.46, .05, .56, .01), C.paper, DX + .22, 1.28, -.74, { rx: .1 }]]);
-    const cashier = k.person('#ff6b57', { hair: '#5a3a2a' }); cashier.position.set(DX, .14, -1.9);
+    const cashier = k.person('#d9705a', { hair: '#5a3a2a' }); cashier.position.set(DX, .14, -1.9);
     const price = k.sign(OLD, .9, .42, { bg: C.yellow, fg: C.navy }); price.position.set(DX + .62, 1.7, -.6);
     // Khách
     const crowd = k.crowd(N), seat = Array.from({ length: N }, (_, i) => [-4.9 + (i % 7) * .72 + (i > 6 ? .3 : 0), .85 + (i / 7 | 0) * .8]);

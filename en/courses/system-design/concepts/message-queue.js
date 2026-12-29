@@ -33,7 +33,7 @@ export default {
     k.platform(13, 6.4, '#e9d3ae', .14);
     // Quầy thu ngân
     const till = k.build([[G.box(1.1, .95, 1.7, .06), C.white, 0, .48, 0], [G.box(1.25, .1, 1.85, .04), C.pink, 0, 1, 0], [G.box(.42, .3, .5, .04), C.dark, .1, 1.2, .3], [G.box(.02, .2, .36, .01), C.mint, -.12, 1.24, .3, { f: 'glow' }]]); till.position.set(-3.15, .14, 0);
-    const clerk = k.person('#ff9dbb', { hair: '#6b4a3a' }); clerk.position.set(-2.2, .14, -.55); clerk.rotation.y = -1.57;
+    const clerk = k.person('#e6a9ae', { hair: '#6b4a3a' }); clerk.position.set(-2.2, .14, -.55); clerk.rotation.y = -1.57;
     // Băng chuyền
     const bp = [[G.box(4.5, .14, .95, .05), '#3d504c', -.1, .82, 0], [G.box(4.5, .16, .09, .03), C.yellow, -.1, .88, .5], [G.box(4.5, .16, .09, .03), C.yellow, -.1, .88, -.5]]; for (const x of [-2, 0, 1.8]) bp.push([G.box(.12, .75, .8, .03), C.steel, x, .38, 0, { f: 'metal' }]); for (let i = 0; i < 9; i++) bp.push([G.box(.05, .03, .84, .01), '#6f857e', -2.1 + i * .5, .9, 0]);
     const belt = k.build(bp); belt.position.y = .14;

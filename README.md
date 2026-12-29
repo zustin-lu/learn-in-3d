@@ -97,6 +97,6 @@ en/  vi/     the pages of each language, generated from the above
 tools/       build, translation, tests, thumbnails and the video pipeline
 ```
 
-All courses run on the same engine, so a new course is a folder of content plus one line in a list. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add one, translate it, and make its video.
+All courses run on the same engine, so a new course is a folder of content plus one line in a list. Every lesson follows [one standard](docs/LESSON.md), which the tests check. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a course, translate it, and make its video.
 
 To stay smooth, the app uses one shared renderer, draws repeated objects in batches and lowers the resolution when a device cannot keep up. In headless Chrome on a Mac, 99% of frames took under 4 ms on every screen measured, with the CPU slowed down four times for the phone-sized run. A 120 fps screen allows 8.3 ms.

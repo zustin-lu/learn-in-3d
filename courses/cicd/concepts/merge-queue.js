@@ -31,7 +31,7 @@ export default {
   ],
 
   demo(k) {
-    const { G, C } = k, Y = .14, H = .46, BASE = Y + .5, XS = [-4.35, -2.75, -1.15, .45], MX = 3.75, COL = [C.sky, C.orange, C.purple, C.yellow], OK = '#4fb286', BAD = '#e0523f';
+    const { G, C } = k, Y = .14, H = .46, BASE = Y + .5, XS = [-4.35, -2.75, -1.15, .45], MX = 3.75, COL = [C.sky, C.orange, C.purple, C.yellow], OK = '#4fb286', BAD = '#d9705a';
     k.platform(11.4, 5.6, '#f1e2c8', .14);
     // Bốn bàn thử, bên phải là nhánh chính. Khối lego chồng lên nhau là các thay đổi đứng chung
     const bench = XS.map(x => { const o = k.build([[G.box(1.25, .14, 1.15, .05), C.white, 0, .07, 0], [G.box(.98, .36, .84, .06), C.steel, 0, .3, 0]]); o.position.set(x, Y, 0); return o; }), lampAt = (x, z, r = .15) => { const m = k.mesh(G.sph(r), C.gray); m.position.set(x, Y + .3, z); return m; }, lamps = XS.map(x => lampAt(x, .6));

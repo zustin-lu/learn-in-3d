@@ -50,7 +50,7 @@
   "Điều nào nâng cấp máy KHÔNG giải quyết được?": "What can upgrading a server NOT fix?",
   "CPU đang chạy 100%": "CPU running at 100%",
   "Thiếu RAM nên hay bị treo": "Freezes from too little RAM",
-  "Máy hỏng là cả web chết": "The site goes down if the server does",
+  "Máy hỏng là cả web chết": "One dead server takes the site down",
   "Dù to cỡ nào vẫn chỉ là một máy. Muốn chịu được hỏng máy thì phải có từ hai máy trở lên.": "However big, it's still one machine. To survive a failure you need two or more.",
   "CPU mới dùng 15%, ổ đĩa 100%, web chậm. Mua thêm CPU thì sao?": "CPU at 15%, disk at 100%, site slow. What if you buy more CPU?",
   "Gần như không đổi gì": "Hardly anything changes",

@@ -1,5 +1,5 @@
 // Chương 3: đối tác đầu tiên, hãng giao hàng Giao Lẹ. m = [lượt gọi mỗi ngày, ms trả lời, % gọi hỏng, số lỗ hở đã biết]
-const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#2bd9a2';
+const N = (k, x, z, o) => ({ k, x, z, ...o }), V = (nodes, links) => ({ only: [], nodes, links }), MINT = '#4fa583';
 export const steps = [
   { id: 'c3-contract', c: 'contract', ch: 3, t: 'Told in chat, read two ways', say: 'Speedy is your first partner, with its own API key. You explain the calls by message. They send locker size “large”, your server only knows “L”. A third of slips bounce.', alarm: 'Speedy\'s slips bounce', m: ['150,000', 120, 9, 0], ask: 'How do you keep both sides agreeing, for good?',
     tip: 'Speedy drops parcels in lockers and customers collect them anytime. API key: a secret string sent with every call, so you know it\'s them.',

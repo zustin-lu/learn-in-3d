@@ -8,12 +8,13 @@ The app is one shared engine (`js/`, `css/`) and a folder per course (`courses/<
 
 ## Everyday commands
 
-You need Node 22 or later and `npm install` once (for `acorn`, which reads the source files).
+You need Node 22.15 or later and `npm install` once (for `acorn`, which reads the source files).
 
 ```bash
 npm start            # http://localhost:8080
 npm run build        # regenerate en/, vi/, index.html and sitemap.xml
-npm test             # tests of every course in both languages
+npm test             # every course against the lesson standard, and all tests, in both languages
+npm test -- vi cicd  # one language, one course
 npm run missing      # list the sentences that have no English yet
 node tools/build.mjs --check   # fails if a translation is missing or a generated file is out of date
 ```
@@ -30,9 +31,11 @@ Run `npm run build` after any change to a source file or a translation, and comm
 
 The voice, the fixed wording and the length limits are in [i18n/STYLE.md](i18n/STYLE.md).
 
-## Add a course
+## Add a course or a lesson
 
-Copy the smallest existing course and change it. A course has these parts, and the engine finds them by name:
+What a good lesson is, field by field, is in [docs/LESSON.md](docs/LESSON.md): read it first. `npm test` holds every course to it. If you work with Claude Code, the skills in `.claude/skills/` (`new-course`, `new-lesson`, `review-lesson`, `course-film`) walk through the whole job.
+
+Copy the shape of `courses/api-security/`. A course has these parts, and the engine finds them by name:
 
 ```
 courses/<id>/
@@ -59,8 +62,6 @@ Then:
 5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails and the link preview. It needs Playwright, Google Chrome and cwebp.
 6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save.
 
-What makes a step good: a problem the learner can see on the model, a guess before any explanation, a consequence for each wrong guess, and one everyday comparison. New words come after the idea, never before.
-
 ## Make a course film
 
 Each film follows the journey and is drawn by the same 3D code as the app. The scripts are in `tools/video/`; each one starts with how to run it. They need ffmpeg, Google Chrome, Playwright and an offline voice ([Kokoro](https://github.com/hexgrad/kokoro) for English, VieNeu-TTS for Vietnamese).
@@ -72,4 +73,4 @@ Each film follows the journey and is drawn by the same 3D code as the app. The s
 
 ## Deploy
 
-The site is a folder of static files, so any static host works. The live one is on Cloudflare Pages, connected to this repository: every push to `main` runs `npm run site`, which copies the files visitors need to `_site/`, and publishes that folder. The generated files are committed, so run `npm run build` before you push. No file may be larger than 25 MiB.
+The site is a folder of static files, so any static host works. The live one is on Cloudflare Pages, connected to this repository: every push to `main` runs `npm run site`, which checks the generated files and runs the tests, copies the files visitors need to `_site/`, and publishes that folder. If a check fails, the live site stays as it was. The generated files are committed, so run `npm run build` before you push. No file may be larger than 25 MiB.

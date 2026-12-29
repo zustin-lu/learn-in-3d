@@ -13,12 +13,12 @@ export default {
   gaps: [
     ['What if someone scribbles nonsense on the sheet?', 'The new sheet must be trial-run and shown to someone else first. If it\'s bad, drop it. The old one is intact.', 'Pick “As a file” and “A change”, then press “Try it”.'],
     ['If the machine burns down, must we remember it all?', 'No. The steps are in the notebook, not the machine. Give the sheet to a new one and it does the same.', 'Pick “CI machine dies”, then try both “Buttons” and “As a file”.'],
-    ['So let\'s write the shop\'s password on the sheet too?', 'No! Many people read the notebook. Keys stay in the safe, and the sheet only names the key it needs.'],
+    ['So let\'s write the shop\'s password on the sheet too?', 'No. Many people read the notebook. Keys stay in the safe, and the sheet only names the key it needs.'],
   ],
   when: ['Two or more people touch the pipeline', 'Different branches may need different steps', 'You want to rebuild it on a new machine fast'],
   cost: ['One wrong indent in YAML breaks the whole run', 'The file grows, so split and tidy it like code', 'Secrets and machine settings live outside the file'],
   numbers: [['Rebuild on a new machine', '~a few minutes'], ['Passwords written in the file', '0'], ['Max job run (GitHub-hosted)', '6 hours']],
-  say: 'My pipeline is a file in the same repo as the code. Every change goes through a pull request, so we know who and why, and can roll back. Secrets stay in the CI vault; the file only names them.',
+  say: 'My pipeline is a file in the same repo as the code. Every change goes through a pull request, so we know who and why, and can roll back. Secrets stay in the CI vault, and the file only names them.',
   deep: [
     ['What if an attacker\'s pull request edits the pipeline file?', 'OWASP has a name for that attack: poisoned pipeline execution. GitHub gives no secrets to pull requests from forks. Insiders still need approval, and tokens should have minimal permissions.'],
     ['How should you reference other people\'s actions?', 'Pin to the full commit hash (SHA), not a tag. A tag can be moved to other code. In 2025 tj-actions/changed-files was hit exactly that way, affecting over 23,000 repos.'],

@@ -54,7 +54,7 @@
   "Theo dung lượng ổ đĩa": "The amount of disk space used",
   "CPU thấp vì worker chủ yếu ngồi chờ mạng. Độ dài hàng đợi mới cho biết đang thiếu người làm.": "CPU is low because workers mostly wait on the network. Queue length shows that you're short on hands.",
   "Số máy cứ 4, 5, 4, 5 đổi mỗi phút. Sửa gì trước?": "The server count flips 4, 5, 4, 5 every minute. What do you fix first?",
-  "Mua máy to gấp đôi": "Buy a server twice as big",
+  "Đổi sang máy to gấp đôi": "Buy a server twice as big",
   "Tắt hẳn autoscaling": "Turn autoscaling off entirely",
   "Tăng cooldown, giãn hai ngưỡng": "Longer cooldown, wider thresholds",
   "Hai ngưỡng thêm và bớt quá gần nhau. Ví dụ thêm khi trên 65%, bớt khi dưới 35%, và bớt thì chờ lâu hơn.": "The add and remove thresholds are too close. For example, add above 65%, remove below 35%, and wait longer before removing.",
