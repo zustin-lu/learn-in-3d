@@ -41,3 +41,35 @@ The app teaches how software systems work, to people who may know nothing yet. T
 | Đáng nhớ, con số cần nhớ | Numbers to remember |
 
 Concept names in `concepts/index.js`: the third field (Vietnamese name) becomes the technical term learners will meet at work ("Load balancer"); the fourth field becomes a short plain nickname ("The one who splits the line"). Everywhere else, use the technical term.
+
+Only in the CI/CD course:
+
+| Vietnamese | English |
+|---|---|
+| tiệm bánh, app đặt bánh | bakery, the cake ordering app |
+| dây chuyền | pipeline |
+| ra bản, bản mới, bản cũ | release, new version, old version |
+| tiệm thật, tiệm thử | the real shop (production), staging (first time: “staging, a practice shop”) |
+| nhánh, nhánh chính | branch, main branch |
+| xanh, đỏ (CI) | green, red |
+| hộp (artifact, container) | box |
+| lùi, lùi bản | roll back |
+| kẻ gian | thief |
+| chìa tạm | temporary key |
+
+Only in the API and security course:
+
+| Vietnamese | English |
+|---|---|
+| hãng Tủ Nhỏ | Little Lockers (the company you run) |
+| tủ, ngăn | lockers, locker (“ngăn 12” is “locker 12”) |
+| phiếu | slip (an HTTP request) |
+| kho, kho dữ liệu | database |
+| vòng tay | wristband (a session cookie) |
+| vé, phiếu đổi vé | ticket (an access token), exchange slip (a refresh token) |
+| phiếu hẹn | claim ticket (202 Accepted) |
+| kẻ xấu, trang lạ | bad guy, strange page |
+| lượt gọi | call |
+| lỗ hở | open hole |
+
+People keep their names (An, Bình, Na).

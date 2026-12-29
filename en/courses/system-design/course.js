@@ -6,7 +6,7 @@ const ms = v => v <= 0 ? '–' : v < 1000 ? Math.round(v) + ' ms' : dec(v / 1000
 export const course = {
   ...COURSES.find(c => c.id === 'system-design'),
   right: 'System', // tên cột phải ở bảng "đời thường ↔ kỹ thuật"
-  why: c => `why ${c.vi}?`, // câu người phỏng vấn hỏi
+  why: c => `why choose “${c.vi}”?`, // câu người phỏng vấn hỏi
   dead: () => ' (down)', // chữ thêm vào nhãn khi khối hỏng
   chapter: c => `${c.users} customers`,
   finish: 'You\'ve built a system for 100 million customers',

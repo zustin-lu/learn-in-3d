@@ -115,6 +115,8 @@ class Packets {
     if (n) { this.mesh.instanceMatrix.needsUpdate = true; this.mesh.instanceColor.needsUpdate = true; }
   }
 }
+/** Bánh kem hai tầng, cao ~.75. */
+const CAKE = c => [[G.cyl(.42, .42, .05, 28), PAL.steel, 0, .025, 0], [G.cyl(.36, .36, .24, 28), '#ffe1c2', 0, .17, 0], [G.cyl(.37, .37, .07, 28), c, 0, .3, 0], [G.cyl(.24, .24, .2, 24), '#ffe1c2', 0, .42, 0], [G.cyl(.25, .25, .06, 24), c, 0, .53, 0], [G.sph(.07, 12), PAL.red, 0, .61, 0], ...[0, 1, 2, 3, 4, 5].map(i => [G.sph(.045, 8), '#ffffff', Math.cos(i * 1.047) * .3, .35, Math.sin(i * 1.047) * .3])];
 
 export class Kit {
   constructor(stage, { packets = 240 } = {}) {
@@ -219,15 +221,20 @@ export class Kit {
       [G.box(.86, .08, .01, .004), '#ffffff', 0, .7, -.36, { rx: -.22, f: 'glow' }], [G.box(.36, .3, .01, .004), PAL.pink, -.25, .44, -.31, { rx: -.22, f: 'glow' }], [G.box(.4, .06, .01, .004), '#ffffff', .22, .52, -.325, { rx: -.22, f: 'glow' }], [G.box(.4, .06, .01, .004), '#ffffff', .22, .4, -.3, { rx: -.22, f: 'glow' }]], 'laptop' + screen);
   }
   phone(screen = PAL.sky) { return this.build(() => [[G.box(.5, .95, .07, .05), PAL.dark, 0, .5, 0, { rx: -.2 }], [G.box(.43, .82, .02, .01), screen, 0, .5, .035, { rx: -.2, f: 'glow' }], [G.box(.32, .2, .01, .004), '#ffffff', 0, .65, .015, { rx: -.2, f: 'glow' }], [G.box(.32, .08, .01, .004), PAL.yellow, 0, .32, .085, { rx: -.2, f: 'glow' }]], 'phone' + screen); }
-  shop(color = PAL.pink) {
+  /** Cửa tiệm. top: thứ trên nóc, 'tea' là ly trà, 'cake' là bánh kem. */
+  shop(color = PAL.pink, top = 'tea') {
     return this.build(() => {
       const p = [[G.box(3, .12, 2.4, .05), PAL.steel, 0, .06, 0], [G.box(2.7, 1.7, 1.7, .08), PAL.white, 0, .95, -.25], [G.box(2.9, .16, 1.95, .06), color, 0, 1.86, -.25], [G.box(1.7, .85, .06, .03), PAL.navy, -.35, 1.05, .61], [G.box(1.5, .68, .03, .02), '#ffe9a8', -.35, 1.06, .64, { f: 'glow' }], [G.box(.55, 1.15, .06, .03), color, .95, .7, .61], [G.sph(.035, 8), PAL.yellow, .78, .7, .67], [G.box(1.9, .1, .42, .04), PAL.wood, -.35, .6, .78], [G.box(1.8, .5, .3, .04), PAL.woodDark, -.35, .32, .76]];
       for (let i = 0; i < 9; i++) p.push([G.box(.31, .05, .62, .02), i % 2 ? '#ffffff' : color, -1.24 + i * .31, 1.62, .86, { rx: .42 }]);
-      p.push([G.cyl(.3, .22, .62), '#ffe1c2', .75, 2.32, -.2], [G.cyl(.33, .33, .06), '#ffffff', .75, 2.65, -.2], [G.cyl(.035, .035, .5), PAL.red, .82, 2.86, -.2, { rz: -.16 }]);
-      for (let i = 0; i < 7; i++) p.push([G.sph(.055, 8), '#3b2320', .75 + Math.cos(i * .9) * .2, 2.1 + (i % 2) * .09, -.2 + Math.sin(i * .9) * .2]);
+      if (top === 'cake') p.push(...CAKE(PAL.pink).map(([g, c, x, y, z, o]) => [g, c, x + .75, y + 1.95, z - .2, o]));
+      else {
+        p.push([G.cyl(.3, .22, .62), '#ffe1c2', .75, 2.32, -.2], [G.cyl(.33, .33, .06), '#ffffff', .75, 2.65, -.2], [G.cyl(.035, .035, .5), PAL.red, .82, 2.86, -.2, { rz: -.16 }]);
+        for (let i = 0; i < 7; i++) p.push([G.sph(.055, 8), '#3b2320', .75 + Math.cos(i * .9) * .2, 2.1 + (i % 2) * .09, -.2 + Math.sin(i * .9) * .2]);
+      }
       return p;
-    }, 'shop' + color);
+    }, 'shop' + color + top);
   }
+  cake(color = PAL.pink) { return this.build(() => CAKE(color), 'cake' + color); }
   tree(s = 1) { const g = this.build(() => [[G.cyl(.07, .09, .4, 10), PAL.woodDark, 0, .2, 0], [G.sph(.38, 14), '#6aa77c', 0, .72, 0], [G.sph(.27, 12), '#86bf92', .16, .98, .08]], 'tree'); g.scale.setScalar(s); return g; }
   crate(color = PAL.wood, s = .6) { return this.build(() => [[G.box(s, s, s, .04), color, 0, s / 2, 0], [G.box(s * .2, s * 1.01, s * 1.02, .02), '#ffffff', 0, s / 2, 0]], `crate${color}${s}`); }
   book(color = PAL.red, t = .14) { return this.build(() => [[G.box(t, .62, .46, .02), color, 0, .31, 0], [G.box(t * .74, .56, .44, .01), '#fff6df', 0, .31, .02], [G.box(t * 1.02, .06, .1, .01), '#ffffff', 0, .46, .2]], `book${color}${t}`); }

@@ -6,7 +6,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'When the supermarket is quiet, it opens two registers. When the line grows, it calls someone to open another. When the rush ends, it closes some to save money.',
   kid: ['Why not open every register in the morning, to be safe?',
-    ['Because mornings are quiet. Lots of people would sit around and still get full pay.', '“Getting paid to sit and play? I want that!”'],
+    ['Because mornings are quiet. Many would sit around and still get paid.', '“Getting paid to sit and play? I want that!”'],
     ['Because over-provisioning lowers utilization, so costs aren\'t optimized.', '“Over-what?” Correct, but long and hard. Say “sitting around but still getting paid” and Na gets it.'],
     ['Because with many registers open at once, checking out gets much, much slower.', '“Shouldn\'t more registers be faster?” Right, more registers is fast. It\'s just wasteful when nobody\'s there.']],
   gaps: [

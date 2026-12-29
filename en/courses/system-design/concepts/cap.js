@@ -4,7 +4,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Two cash machines both keep your account, linked by a cable. If it breaks, they can\'t check with each other. Either stop withdrawals, or allow them and risk overdrawing.',
   kid: ['Why can\'t it be both always right and always answering?',
-    ['While the cable works, you get both. Once it\'s cut, they can\'t ask each other, so you pick one.', '“Two friends who aren\'t talking can\'t check homework!”'],
+    ['While the cable works, you get both. Once it\'s cut they can\'t ask, so you pick one.', '“Two friends who aren\'t talking can\'t check homework!”'],
     ['Because by the CAP theorem, during a partition you only keep consistency or availability.', '“Is CAP a kind of hat?” Right theorem, but Na still doesn\'t see why. Tell about two machines that can\'t ask each other.'],
     ['Of course you can. Just buy two really expensive machines and you always have both.', '“Expensive machines don\'t get cut cables?” Cables still break. Then even the fanciest machines can\'t talk.']],
   gaps: [
@@ -22,8 +22,8 @@ export default {
     ['How does AP merge data that drifted apart?', 'Last write wins (can lose data), version vectors to spot conflicts, or CRDTs that merge by themselves.'],
   ],
   quiz: [
-    { q: 'A social network\'s Like button when two regions lose contact. Pick?', a: ['AP: accept them, add up later', 'CP: block Likes until reconnected', 'CA: always right and always on'], ok: 0, why: 'Like counts off for a few minutes hurt nobody. Blocking people is worse.' },
-    { q: 'A cinema seat system, two nodes lose contact. What\'s the risk with AP?', a: ['The website loads more slowly', 'One seat gets sold to two people', 'Nobody can book any seat'], ok: 1, why: 'Both sides think the seat is free. To be safe, pick CP, or have a way to make it up to customers.' },
+    { q: 'Two regions of a social network lose contact. What do you pick for the Like button?', a: ['AP: accept them, add up later', 'CP: block Likes until reconnected', 'CA: always right and always on'], ok: 0, why: 'Like counts off for a few minutes hurt nobody. Blocking people is worse.' },
+    { q: 'A movie theater\'s seat system runs on two nodes, and they lose contact. What\'s the risk with AP?', a: ['The website loads more slowly', 'One seat gets sold to two people', 'Nobody can book any seat'], ok: 1, why: 'Both sides think the seat is free. To be safe, pick CP, or have a way to make it up to customers.' },
     { q: 'The network is working fine. What does CAP say about now?', a: ['You must give up some availability', 'You must give up some consistency', 'You can have both C and A'], ok: 2, why: 'CAP only forces a choice during a partition. Normally, the trade-off is latency vs consistency.' },
   ],
 

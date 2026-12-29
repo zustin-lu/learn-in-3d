@@ -20,7 +20,7 @@ export default {
   deep: [
     ['Why delete the cache instead of writing the new price?', 'Two close writes can reach the cache in the wrong order and leave the old price. Delete, and the next read reloads from the database. A small gap remains when reads and writes overlap, so keep a TTL too.'],
     ['What if many keys expire at once?', 'Add random time (jitter) to the TTL so expiries spread out. Refresh very hot keys early, before they expire.'],
-    ['A missing key keeps getting asked for?', 'That\'s cache penetration. Cache the “not found” result with a short TTL, or block it up front with a bloom filter.'],
+    ['What if people keep asking for a key that doesn\'t exist?', 'That\'s cache penetration. Cache the “not found” result with a short TTL, or block it up front with a bloom filter.'],
   ],
   quiz: [
     { q: 'An admin changes a price, but customers see the old one for 10 minutes. What\'s the cleanest fix?', a: ['Add more RAM to Redis so it updates faster', 'Delete the price key when writing to the database', 'Drop the cache and read the database on every page'], ok: 1, why: 'Deleting on write makes the next read get the new value. The TTL is just a safety net.' },

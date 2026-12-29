@@ -1,5 +1,6 @@
 // node js/interview/grade.test.mjs
 import assert from 'node:assert/strict';
+import { tr } from '../../../tools/tr.mjs';
 import { PROBLEMS, KINDS, grade, sampleBoard } from './problems.js';
 
 assert.equal(PROBLEMS.length, 12); assert.equal(new Set(PROBLEMS.map(p => p.id)).size, 12);
@@ -28,10 +29,10 @@ for (const [id, name, ns, es] of [
 ]) assert(alt(id, ns, es) >= 75, `${id}, ${name}: ${alt(id, ns, es)}`);
 for (const id of ['rut-gon-link', 'bang-tin', 'xem-video', 'thong-bao']) {
   const p = PROBLEMS.find(p => p.id === id), s = sampleBoard(p), n = s.n.filter(x => x[1] !== 'sql' && x[1] !== 'nosql'), ids = new Set(n.map(x => x[0]));
-  assert(grade(p, { n, e: s.e.filter(e => e.every(x => ids.has(x))) }).items.some(i => !i.ok && i.label === 'Có database'), id + ' thiếu database mà không báo');
+  assert(grade(p, { n, e: s.e.filter(e => e.every(x => ids.has(x))) }).items.some(i => !i.ok && i.label === tr('Có database')), id + ' thiếu database mà không báo');
 }
 const p = PROBLEMS[0], direct = grade(p, { n: [['a', 'client', 0, 0, 'x'], ['b', 'sql', 0, 0, 'y']], e: [['a', 'b']] });
-assert(direct.warn.some(w => /nối thẳng/.test(w.t)));
+assert(direct.warn.some(w => /nối thẳng|straight|direct/i.test(w.t)));
 console.log('ok: 12 bài mẫu đạt 100, bảng trống 0');
 // Các bảng từng bị chấm sai: đảo WebSocket không ai nối tới, hình sao quanh load balancer, worker vẽ bằng khối Service.
 {

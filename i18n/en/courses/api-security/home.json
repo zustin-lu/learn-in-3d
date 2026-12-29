@@ -1,0 +1,12 @@
+{
+ "t": {
+  "Khách gửi phiếu, máy chủ trả lời. Đường đi kín, tên gọi rõ, phiếu sai trả lại ngay.": "Customers send slips, the server answers. The road is sealed, names are clear, bad slips come right back.",
+  "Danh sách dài, mạng rớt, nhiều người cùng sửa. API phải chịu được hết.": "Long lists, dropped connections, many people editing at once. The API has to take it all.",
+  "Người khác đã xây dựa trên API của bạn. Đổi gì cũng phải nghĩ tới họ.": "Other people have built on your API. Think of them before you change anything.",
+  "App, web và 12 dịch vụ hỏi theo 12 kiểu. Chọn đúng cách nói cho từng nơi.": "The app, the web and 12 services ask in 12 ways. Pick the right way to talk for each one.",
+  "Mật khẩu, vòng tay, vé, khóa thứ hai: biết chắc ai đang gõ cửa.": "Passwords, wristbands, tickets, a second lock: know for sure who's knocking.",
+  "Biết là ai rồi vẫn phải hỏi: người này được mở tủ nào?": "Even when you know who it is, ask: which lockers may this person open?",
+  "Năm trò lừa hay gặp nhất trên web, và cách chặn từng trò.": "The five most common tricks on the web, and how to stop each one.",
+  "Chìa khóa, sổ ghi, soát cả người trong nhà, và nghĩ trước như kẻ trộm.": "Keys, records, checking the people inside too, and thinking like a thief before one comes."
+ }
+}

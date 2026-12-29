@@ -67,12 +67,12 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'A restaurant has several counters. A host at the door sends customers to a free one. If a counter breaks, the host stops sending people there.',
   kid: ['Why don\'t customers pick a counter themselves?',
-    ['Because from outside they can\'t see which is busy, so they\'d pile into one spot.', '“I always run to the first one too!”'],
+    ['From outside they can\'t see which is busy, so they\'d pile into one.', '“I always run to the first one too!”'],
     ['Because the client doesn\'t know each node\'s state, we need smarter routing.', '“A node, like in music?” Correct, but it doesn\'t explain much. Tell about a customer outside the door.'],
     ['Because customers aren\'t allowed to walk up alone, or they pay a huge fine.', '“Why a fine?” Nobody gets fined. Customers just don\'t know which counter is free.']],
   gaps: [
     ['How does the host know which counter is broken?', 'Every few seconds, the host knocks. After a few knocks with no answer, that counter is crossed off.', 'Press “Stop / start a counter”, then “Customers rush in”.'],
-    ['Taking turns, what if someone orders a whole feast?', 'That counter stays stuck but still gets more. Then send people to the least busy one.', 'Compare “Take turns” and “Least busy”.'],
+    ['If you take turns, what if someone orders a whole feast?', 'That counter gets stuck but still gets more people. So it\'s better to send people to the least busy one.', 'Compare “Take turns” and “Least busy”.'],
     ['What if the host gets sick?', 'Nobody can get in. So you need two hosts who cover for each other.'],
   ],
   when: ['You have 2 or more servers', 'You want servers to fail without users noticing', 'You want to update one server at a time with no downtime'],
@@ -81,7 +81,7 @@ export default {
   say: 'I put a load balancer in front of the servers using least connections, since requests vary in weight. Health checks remove broken servers from rotation on their own.',
   deep: [
     ['How are layer 4 and layer 7 different?', 'L4 splits by IP and port, very fast. L7 reads paths, headers and cookies, so it routes smarter but uses more CPU.'],
-    ['What if the load balancer dies?', 'Run at least two: one active, one waiting to grab the shared IP, or use a cloud service that already runs many copies.'],
+    ['What if the load balancer goes down?', 'Run at least two: one active, one waiting to grab the shared IP, or use a cloud service that already runs many copies.'],
     ['When is round robin enough?', 'When servers are alike and requests cost about the same. With long ones like uploads or WebSockets, use least connections.'],
   ],
   quiz: [

@@ -33,12 +33,26 @@ export const P = (p, o) => { T = patch(T, p); world.set(T, o); };
 export const setT = (t, o) => { T = t; world.set(T, o); };
 
 // ── Máy quay
+let tight = false; // script.js xuất TIGHT = true thì máy quay tự lùi vừa khít hộp, chừa chỗ cho nhãn
 const cam = { a: null, b: null, t: 0, d: 1 };
 export function shot(ids, { d = 1.7, az = -.32, pol = .98, zoom = 1, box, h = 2.4, instant } = {}) {
   let [x0, x1, z0, z1] = box || [1e9, -1e9, 1e9, -1e9];
   for (const id of ids || []) { const n = T.nodes[id]; if (!n) { console.error('shot: thiếu ' + id); continue; } const r = KINDS[n.k].r + .5; x0 = Math.min(x0, n.x - r); x1 = Math.max(x1, n.x + r); z0 = Math.min(z0, n.z - r); z1 = Math.max(z1, n.z + r); }
-  stage.rig.fit({ center: [(x0 + x1) / 2, .9, (z0 + z1) / 2], box: [Math.max(6, x1 - x0), h, Math.max(3, z1 - z0)], az, pol }, true, true);
-  const b = { ...stage.rig.b }; b.dist *= zoom * +(Q.get('z') || .7); cam.a = cam.a ? { ...cam.cur } : b; cam.b = b; cam.t = instant ? 1 : 0; cam.d = d; cam.cur ||= { ...b }; if (instant) cam.cur = { ...b };
+  let b;
+  if (tight) {
+    // Lùi vừa đủ và canh giữa theo hình chiếu thật: mọi góc của hộp nằm trong khung, chừa chỗ cho nhãn và tên khái niệm
+    const sa = Math.sin(az), ca = Math.cos(az), sp = Math.sin(pol), cp = Math.cos(pol), th = Math.tan(stage.camera.fov * Math.PI / 360), tx = th * stage.camera.aspect;
+    if (x1 - x0 < 6) { const m = (x0 + x1) / 2; x0 = m - 3; x1 = m + 3; }
+    let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, lo = 4, hi = 90; const y0 = .9;
+    const ext = D => { const e = [9, -9, 9, -9]; for (const X of [x0, x1]) for (const Z of [z0, z1]) for (const Y of [0, h + .3]) { const x = X - cx, y = Y - y0, z = Z - cz, w = D - (x * sa * sp + y * cp + z * ca * sp), u = (x * ca - z * sa) / w / tx, v = (-x * sa * cp + y * sp - z * ca * cp) / w / th; e[0] = Math.min(e[0], u); e[1] = Math.max(e[1], u); e[2] = Math.min(e[2], v); e[3] = Math.max(e[3], v); } return e; };
+    const fits = D => { for (let i = 0; i < 14; i++) { const [l, r, dn, up] = ext(D), mx = (l + r) / 2 * D * tx, my = ((dn + up) / 2 + .07) * D * th / cp; cx += mx * ca - my * sa; cz += -mx * sa - my * ca; } const [l, r, dn, up] = ext(D); return r - l < 1.88 && up - dn < 1.5; };
+    for (let i = 0; i < 18; i++) { const D = (lo + hi) / 2; fits(D) ? hi = D : lo = D; } fits(hi);
+    b = { az, pol, dist: hi * zoom, x: cx, y: y0, z: cz };
+  } else {
+    stage.rig.fit({ center: [(x0 + x1) / 2, .9, (z0 + z1) / 2], box: [Math.max(6, x1 - x0), h, Math.max(3, z1 - z0)], az, pol }, true, true);
+    b = { ...stage.rig.b }; b.dist *= zoom * +(Q.get('z') || .7);
+  }
+  cam.a = cam.a ? { ...cam.cur } : b; cam.b = b; cam.t = instant ? 1 : 0; cam.d = d; cam.cur ||= { ...b }; if (instant) cam.cur = { ...b };
 }
 function moveCam(dt, time) {
   if (!cam.b) return; cam.t = Math.min(1, cam.t + dt / cam.d); const e = smooth(cam.t), a = cam.a, b = cam.b, c = {};
@@ -102,7 +116,7 @@ function overlay(dt, draw) {
     g.globalAlpha = a; g.fillStyle = mix([47, 61, 55], [248, 246, 239]); g.fillText(c.vi, R, 962 + dy); g.font = F(500, 34); g.fillStyle = mix([77, 92, 84], [223, 230, 218]); g.fillText(c.en, R - 2, 1014 + dy); g.globalAlpha = 1;
   };
   if (ui.old) card(ui.old, 1 - ui.old.out, 0); if (ui.title) { const e = ease.out(ui.title.t); card(ui.title, ui.old ? 0 : e, (1 - e) * 26); }
-  if (ui.count) { const t = big(ui.users) + ui.unit; g.globalAlpha = ui.count; g.font = F(700, 34); const w = g.measureText(t).width + 96; g.fillStyle = '#3b5147'; g.beginPath(); g.roundRect(104, 62, w, 66, 20); g.fill(); g.fillStyle = '#ecc472'; g.beginPath(); g.arc(139, 86, 9, 0, 7); g.fill(); g.beginPath(); g.roundRect(125, 98, 28, 17, [12, 12, 4, 4]); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, 168, 97); g.globalAlpha = 1; }
+  if (ui.count) { const t = (big(ui.users) + ui.unit).replace(/^1 people$/, '1 person'); g.globalAlpha = ui.count; g.font = F(700, 34); const w = g.measureText(t).width + 96; g.fillStyle = '#3b5147'; g.beginPath(); g.roundRect(104, 62, w, 66, 20); g.fill(); g.fillStyle = '#ecc472'; g.beginPath(); g.arc(139, 86, 9, 0, 7); g.fill(); g.beginPath(); g.roundRect(125, 98, 28, 17, [12, 12, 4, 4]); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, 168, 97); g.globalAlpha = 1; }
 }
 
 // ── Thời gian: mỗi câu dài bao lâu thì lấy từ tiếng đọc, việc trên màn hình bám theo chữ
@@ -137,7 +151,7 @@ async function step(draw) {
 }
 const n0Of = a => Math.round(a * FPS / SKIP) * SKIP / FPS, post = (u, b) => fetch(u, { method: 'POST', body: b });
 window.film = {
-  async init() { for (const w of [500, 600, 700, 800]) await document.fonts.load(F(w, 40), 'Aa0–+−&ẤằĐđơư'); const m = await import('script'); ui.unit = m.UNIT; const r = await timeline(m); EV = r.events; this.dur = r.duration; this.marks = r.marks; return { dur: r.duration, marks: r.marks, chapters: m.CHAPTERS }; },
+  async init() { for (const w of [500, 600, 700, 800]) await document.fonts.load(F(w, 40), 'Aa0–+−&ẤằĐđơư'); const m = await import('script'); ui.unit = m.UNIT; tight = !!m.TIGHT; const r = await timeline(m); EV = r.events; this.dur = r.duration; this.marks = r.marks; return { dur: r.duration, marks: r.marks, chapters: m.CHAPTERS }; },
   async to(t) { while (time < t - 1e-6) await step(false); },
   async still(t, name) { await this.to(t); await step(true); const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9)); await post('/still?n=' + name, b); },
   /** Mã hóa [a,b) giây, đẩy dần về máy chủ theo id */

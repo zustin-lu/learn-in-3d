@@ -5,7 +5,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The shop opens on two islands, each with the full menu. Customers go to whichever is closer, so it\'s faster. If one loses power, row over to the other.',
   kid: ['If the power cuts right after I order here, does the other island know?',
-    ['Maybe not yet, because the message is still crossing the sea.', '“The mail boat hasn\'t arrived!”'],
+    ['Maybe not yet, because the message is still on its way across the sea.', '“The mail boat hasn\'t arrived!”'],
     ['It depends on synchronous replication. If not, the RPO equals the replication lag.', '“What\'s R-P-O?” Correct, but Na only asked whether it knows. Answer plainly: maybe not yet.'],
     ['Of course. The two islands are always exactly the same, never a second apart.', '“News crosses the sea that fast?” No. The copy is always a beat behind.']],
   gaps: [
@@ -13,17 +13,17 @@ export default {
     ['What if both islands change the same order?', 'The two books differ. You need a rule to pick one, or let only one island edit each order.'],
     ['When the power\'s out, how long to move to the other island?', 'You must be sure it\'s out, then turn the signs. Practicing ahead makes it fast.', 'Press “Cut Singapore”.'],
   ],
-  when: ['Users on many continents who need speed', 'You must stay up even if a whole region dies', 'The law says data must stay in the country'],
+  when: ['Users on many continents who need speed', 'You must stay up even if a whole region goes down', 'The law says data must stay in the country'],
   cost: ['Nearly double the server and bandwidth bill', 'Data in the other region always lags a bit', 'Two places editing one row need a referee'],
   numbers: [['Within one region', '~1 ms'], ['Singapore – Frankfurt', '~160 ms'], ['Failing over to standby', '~1–5 minutes']],
-  say: 'I\'d start active-passive: the main region writes, the second gets async copies. If the main one dies, switch DNS and accept losing the last few seconds.',
+  say: 'I\'d start active-passive: the main region writes, the second gets async copies. If the main one goes down, switch DNS and accept losing the last few seconds.',
   deep: [
     ['What are RTO and RPO?', 'RTO: how long to get back up. RPO: how much data you may lose. Async copying gives an RPO of seconds, sync gives RPO 0 but slow writes.'],
     ['Active-active: two regions edit the same row?', 'Give each user a home region to avoid clashes. Otherwise use last-write-wins, CRDTs, or a database like Spanner.'],
     ['Why not write synchronously across two continents?', 'Every write must wait for a round trip, about 160 ms. A payment can take that, a like isn\'t worth it.'],
   ],
   quiz: [
-    { q: 'All users are in Vietnam, an internal app that may stop for 1 hour. Need many regions?', a: ['Go active-active to be safe', 'No, one region is enough', 'You need at least 3 regions'], ok: 1, why: 'A region has several separate data centers (zones), so losing one is fine. Much cheaper and simpler.' },
+    { q: 'All users are in Vietnam, on an internal app that may stop for 1 hour. Do you need several regions?', a: ['Go active-active to be safe', 'No, one region is enough', 'You need at least 3 regions'], ok: 1, why: 'A region has several separate data centers (zones), so losing one is fine. Much cheaper and simpler.' },
     { q: 'Active-passive, async copy 5 seconds behind. The main region burns. What\'s lost?', a: ['Nothing, since there\'s a copy', 'Up to about 5 seconds of writes', 'All of that day\'s data'], ok: 1, why: 'Whatever hadn\'t been copied over is lost. That\'s the RPO.' },
     { q: 'Why practice failover regularly?', a: ['So standby machines aren\'t idle and wasted', 'Untested backup paths often fail when needed', 'So both regions always hold identical data'], ok: 1, why: 'Drifted settings, missing permissions, old DNS: these only show in a real switch. Practice first.' },
   ],
@@ -36,7 +36,7 @@ export default {
     house(-5.3, .1, C.red); house(-4.9, -1.2, C.orange, .85); house(5.3, .1, C.blue); house(5, -1.2, C.purple, .85);
     [[-2, .95], [-5.35, .95], [1.95, .9], [5.4, .95]].forEach(([x, z]) => k.tree(.75).position.set(x, Y, z));
     const dc = X.map((x, i) => { const s = i ? -1 : 1, a = k.server({ h: 1.7, w: .9 }), b = k.server({ h: 1.7, w: .9 }), d = k.database({ r: .52, n: 2 }); a.position.set(-.75, 0, -.55); b.position.set(.25, 0, -.55); d.position.set(s * 1.25, 0, .15); const g = k.group(a, b, d); g.position.set(x, Y, 0); return g; });
-    const tag = dc.map((g, i) => k.explain(g, NAME[i], () => mode === 'one' && i ? 'no servers here yet, Europe users call all the way to Singapore.' : ['main region: full servers and database.', 'another full copy, half the world away.'][i], { y: 2.35 }));
+    const tag = dc.map((g, i) => k.explain(g, NAME[i], () => mode === 'one' && i ? 'no servers here yet, so users in Europe call all the way to Singapore.' : ['main region: full servers and database.', 'another full copy, half the world away.'][i], { y: 2.35 }));
     const crowd = k.crowd(10); for (let i = 0; i < 10; i++) { const s = i / 5 | 0; crowd.set(i, X[s] - 1.24 + (i % 5) * .62, 1.55 - Math.abs(i % 5 - 2) * .1, Math.PI, .8, Y); }
     const lag = X.map((x, i) => k.label([x, .2, 2.55], '', {}));
     // Đường đi: khách → máy chủ gần, khách → máy chủ xa, đồng bộ
@@ -59,8 +59,8 @@ export default {
     const boom = () => { down = true; k.state(dc[0], 'dead'); tag[0].text('Power\'s out!').cls('hot'); sSync.rate = 0; k.puff([X[0], 2, 0], { n: 26, color: [C.orange, C.red, '#7d7a74'] }); k.shake(isles[0], 600, .06); };
     const rescue = async () => {
       if (mode === 'one') { route([-1, -1]); k.note('Only one region. When it\'s off, the whole world is locked out.', 'bad'); return; }
-      if (mode === 'pas') { route([-1, -1]); k.note('The main region is down. Bringing Frankfurt up, waiting for DNS to switch…', 'bad'); tag[1].text('Taking over…').cls('yel'); await k.wait(2600); tag[1].text('Frankfurt, main').cls('good'); route([1, 1]); k.note('Back after ~1–5 minutes. Asia users are slower, but can still buy.', 'good'); return; }
-      route([-1, 1]); k.note('Europe users never notice. Asia users are being rerouted.'); await k.wait(1200); route([1, 1]); k.note('About a minute: Frankfurt was already running, just waiting for DNS. Leave room to carry both.', 'good');
+      if (mode === 'pas') { route([-1, -1]); k.note('The main region is down. Bringing Frankfurt up, waiting for DNS to switch…', 'bad'); tag[1].text('Taking over…').cls('yel'); await k.wait(2600); tag[1].text('Frankfurt, main').cls('good'); route([1, 1]); k.note('Back after ~1–5 minutes. Users in Asia get slower service, but can still buy.', 'good'); return; }
+      route([-1, 1]); k.note('Users in Europe never notice. Users in Asia are being rerouted.'); await k.wait(1200); route([1, 1]); k.note('About a minute: Frankfurt was already running, just waiting for DNS. Leave room to carry both.', 'good');
     };
     const kill = () => k.run(async () => { if (down) { reset(); k.note('Power\'s back. The data catches up and everything returns to normal.'); return; } reset(); boom(); await k.wait(600); await rescue(); });
     const write = () => k.run(async () => {
@@ -73,14 +73,14 @@ export default {
 
     return {
       fit: { center: [0, 1.1, .1], box: [12.2, 3, 4.8], az: .1, pol: 1, tall: { box: [12, 3.2, 4.8], az: 0, pol: .92 } },
-      stats: [['as', 'Asia users'], ['eu', 'Europe users'], ['ok', 'Still served']],
+      stats: [['as', 'Users in Asia'], ['eu', 'Users in Europe'], ['ok', 'Still served']],
       controls: [
         { type: 'seg', id: 'mode', options: [['one', '1 region'], ['pas', 'Standby'], ['act', 'Both live']], value: 'one' },
         { type: 'btn', id: 'kill', label: 'Cut Singapore', main: true },
         { type: 'btn', id: 'write', label: 'Order, then cut' },
       ],
-      hello: 'Europe users wait ages. Press “Cut Singapore” and see what still works.',
-      on(id, v) { if (id === 'mode') { mode = v; k.run(async () => reset()); k.note({ one: 'Everything\'s in Singapore. Europe users are far away, so it\'s slow.', pas: 'Active-passive: Frankfurt copies the data and waits, serving nobody yet.', act: 'Active-active: everyone goes to the nearest one.' }[v]); } if (id === 'kill') kill(); if (id === 'write') write(); },
+      hello: 'Users in Europe wait ages. Press “Cut Singapore” and see what still works.',
+      on(id, v) { if (id === 'mode') { mode = v; k.run(async () => reset()); k.note({ one: 'Everything\'s in Singapore. Users in Europe are far away, so it\'s slow for them.', pas: 'Active-passive: Frankfurt copies the data and waits, serving nobody yet.', act: 'Active-active: everyone goes to the nearest one.' }[v]); } if (id === 'kill') kill(); if (id === 'write') write(); },
     };
   },
 };

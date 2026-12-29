@@ -5,12 +5,32 @@
   "Chia tải": "Load balancing",
   "Hàng đợi": "Queues",
   "Chịu lỗi": "Surviving failures",
-  "Nhiều vùng": "Many regions",
+  "Nhiều vùng": "Multi-region",
   "Học system design bằng cách tự dựng: một tiệm trà online lớn dần từ 10 tới 100 triệu khách, gặp từng sự cố, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.": "Learn system design by building one: an online tea shop grows from 10 to 100 million customers. Hit each problem, choose a fix, and see what happens on a 3D model.",
   "Cache": "Caching",
-  "Database": "Databases"
+  "Database": "Databases",
+  "Dựng một dây chuyền ra bản cho đội từ 1 tới 300 người": "Build a release pipeline for a team of 1 to 300",
+  "Bạn viết app đặt bánh cho một tiệm bánh. Đội đông dần, mỗi lần ra bản lại hỏng một kiểu, và bạn dựng dần dây chuyền tự động.": "You write the ordering app for a bakery. The team grows, every release breaks in a new way, and piece by piece you build the pipeline that ships it for you.",
+  "Kiểm tra tự động": "Automated tests",
+  "Đóng gói": "Packaging",
+  "Ra bản an toàn": "Safe releases",
+  "Bảo vệ dây chuyền": "Pipeline security",
+  "Học CI/CD bằng cách tự dựng: một đội viết app lớn dần từ 1 tới 300 người, gặp từng sự cố khi ra bản, chọn cách xử lý và thấy ngay hậu quả trên mô hình 3D.": "Learn CI/CD by building it: an app team grows from 1 to 300 people. Hit each release problem, choose a fix, and see what happens on a 3D model.",
+  "API và bảo mật": "APIs and security",
+  "Dựng một API mà một triệu khách tin được": "Build an API a million customers can trust",
+  "Bạn mở tiệm cho thuê tủ gửi đồ. Khách gọi API đông dần, rồi kẻ xấu cũng tới, và mỗi lần vỡ chuyện bạn thêm một chốt chặn.": "You rent out storage lockers. More and more customers call your API, then the bad guys show up too, and each time something goes wrong you add one more safeguard.",
+  "Thiết kế API": "API design",
+  "Đăng nhập": "Sign-in",
+  "Phân quyền": "Permissions",
+  "Chặn tấn công": "Stopping attacks",
+  "Giữ bí mật": "Keeping secrets",
+  "Nghĩ như kẻ xấu": "Thinking like an attacker",
+  "Học thiết kế API và bảo mật bằng cách tự dựng: tiệm tủ gửi đồ lớn dần từ 50 tới 1 triệu khách, gặp từng sự cố, chọn chốt chặn và thấy ngay hậu quả trên mô hình 3D.": "Learn API design and security by building it: a locker rental grows from 50 to 1 million customers. Hit each problem, choose a safeguard, and see what happens on a 3D model."
  },
  "same": [
+  "CI/CD",
+  "Git",
+  "GitOps",
   "System design"
  ]
 }

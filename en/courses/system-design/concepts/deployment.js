@@ -7,7 +7,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The shop is changing its tea recipe. Don\'t switch all at once, let one friend taste first. If they make a face, go back to the old one, and nobody else has to drink a bad cup.',
   kid: ['You already tasted it in the kitchen. Why ask customers too?',
-    ['Because real customers differ, and some have allergies. The kitchen can\'t test everything.', '“I hate cilantro but everyone in the kitchen loves it!”'],
+    ['Because real customers differ, some with allergies. A kitchen can\'t test it all.', '“I hate cilantro but everyone in the kitchen loves it!”'],
     ['Because staging differs from production, you canary to limit the blast radius of bugs.', '“Is a canary a bird?” Correct, but Na doesn\'t see why you test. Tell about the customer with an allergy.'],
     ['Because the kitchen is never allowed to taste its own food, only customers may.', '“Then who knows if it\'s too sweet?” The kitchen must taste first. That just isn\'t enough.']],
   gaps: [

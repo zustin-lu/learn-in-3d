@@ -82,8 +82,10 @@ if (process.argv[1] === import.meta.filename) {
     if (cmd === 'todo') { left += list.length; await writeFile(flat(f) + '.txt', list.map(([k, must], i) => `${i + 1}${must ? '' : '?'}\t${k.replace(/\n/g, '\\n')}`).join('\n') + '\n'); continue; }
     const en = await readFile(flat(f) + '.en.txt', 'utf8').catch(() => null); if (!en) { left += list.length; continue; }
     const got = Object.fromEntries(en.split('\n').filter(Boolean).map(l => { const m = /^(\d+)\??\t(.*)$/.exec(l); return m ? [m[1], m[2].replace(/\\n/g, '\n')] : ['', '']; })), cat = await table(f), T = cat.t || {}, same = new Set(cat.same || []);
-    list.forEach(([k, must], i) => {
-      const v = got[i + 1], say = why => { wrong++; console.log(`${f} ${i + 1}: ${why}\n   ${k}\n   ${v}`); };
+    // Số dòng là số trong <file>.txt lúc dịch, không phải thứ tự những câu còn thiếu: nhập lần hai không bị lệch
+    const no = Object.fromEntries((await readFile(flat(f) + '.txt', 'utf8')).split('\n').filter(Boolean).map(l => { const m = /^(\d+)\??\t(.*)$/.exec(l); return [m[2].replace(/\\n/g, '\n'), m[1]]; }));
+    list.forEach(([k, must]) => {
+      const i = no[k] ?? 'mới', v = got[i], say = why => { wrong++; console.log(`${f} ${i}: ${why}\n   ${k}\n   ${v}`); };
       if (v == null || v === '') return say('thiếu'); if (v === '=' || v === k) { if (must) return say('chưa dịch'); same.add(k); return; }
       if (ids(v) !== ids(k)) return say('sai chỗ chèn {n}'); if (VI.test(v)) return say('còn tiếng Việt'); if (/^\s/.test(k) !== /^\s/.test(v) || /\s$/.test(k) !== /\s$/.test(v)) return say('lệch khoảng trắng đầu hoặc cuối'); if (/<\/?[a-z]/.test(v) !== /<\/?[a-z]/.test(k)) return say('lệch thẻ HTML');
       T[k] = v;

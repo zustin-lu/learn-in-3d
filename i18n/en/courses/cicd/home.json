@@ -1,0 +1,12 @@
+{
+ "t": {
+  "Đưa code tới tay khách, nhớ từng lần sửa, và để máy làm thay phần hay quên.": "Get code to customers, remember every change, and let a machine do the parts people forget.",
+  "Nhiều người cùng sửa mà không giẫm lên nhau. Máy thử lại sau mỗi lần đẩy code.": "Many people change the same code without stepping on each other. A machine tests it again after every push.",
+  "CI phải nhanh và đáng tin, không thì ai cũng tìm cách lách.": "CI has to be fast and trustworthy, or everyone finds a way around it.",
+  "Thứ đã thử phải đúng là thứ tới tay khách, trên máy nào cũng vậy.": "What you tested must be exactly what customers get, on any machine.",
+  "Ra bản thành chuyện thường ngày, và lúc nào cũng có đường lùi.": "Releases become an everyday thing, and there's always a way back.",
+  "Đổi bản không đóng cửa. Có lỗi thì chỉ vài người gặp, rồi máy tự lùi.": "Change versions without closing the shop. If there's a bug, only a few people meet it, and the machine rolls back by itself.",
+  "Dây chuyền cầm chìa vào tận tiệm thật, nên phải khóa cho kỹ.": "The pipeline holds the keys to the real shop, so lock it up well.",
+  "Trăm đội cùng gộp code mỗi ngày mà nhánh chính vẫn xanh.": "A hundred teams merge code every day and the main branch stays green."
+ }
+}

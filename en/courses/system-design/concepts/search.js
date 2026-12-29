@@ -10,7 +10,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'In a thousand-page book, reading every page to find “tea” takes ages. So the back has a list: “tea: pages 4, 19, 52”. Open it and you know at once.',
   kid: ['But writing that list takes ages too?',
-    ['It does, but you write it only once. After that, a thousand searches are all fast.', '“Tired once, happy a thousand times!”'],
+    ['It does, but only once. After that, a thousand searches are all fast.', '“Tired once, happy a thousand times!”'],
     ['Right, indexing costs work at write time but makes queries extremely fast.', '“What\'s in-dexing?” Correct, but the benefit is unclear. Say write once, used by a thousand.'],
     ['Not long, the list just appears on the paper, nobody has to write anything.', '“Magic paper?” No. A machine has to read the whole book once to write the list.']],
   gaps: [
@@ -30,7 +30,7 @@ export default {
   quiz: [
     { q: 'Searching “milk tea” with an inverted index, what happens?', a: ['Read every document, then filter', 'Take two lists and find the overlap', 'Re-sort every document'], ok: 1, why: 'Each word already has a list of documents containing it. The overlap has both words.' },
     { q: 'Why not use Elasticsearch as the main store?', a: ['Because it can\'t store text', 'Because it\'s built for search, not transactions', 'Because it can\'t run on many machines'], ok: 1, why: 'Keep the database as the truth. If the index breaks, you can rebuild it from there.' },
-    { q: 'A 5,000 product table, only search by name. Where to start?', a: ['PostgreSQL\'s built-in full-text search', 'A 5-server Elasticsearch cluster to be safe', 'Write your own search engine'], ok: 0, why: 'For small data, built-in tools are enough. Add a system when you truly need it.' },
+    { q: 'A 5,000 product table, only search by name. Where do you start?', a: ['PostgreSQL\'s built-in full-text search', 'A 5-server Elasticsearch cluster to be safe', 'Write your own search engine'], ok: 0, why: 'For small data, built-in tools are enough. Add a system when you truly need it.' },
   ],
 
   demo(k) {

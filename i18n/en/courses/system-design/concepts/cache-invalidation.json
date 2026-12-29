@@ -37,7 +37,7 @@
   "Hai lần ghi gần nhau có thể tới cache ngược thứ tự, để lại giá cũ. Xóa thì lần đọc sau lấy lại từ database. Vẫn còn khe hở nhỏ khi vừa đọc vừa ghi, nên luôn kèm TTL.": "Two close writes can reach the cache in the wrong order and leave the old price. Delete, and the next read reloads from the database. A small gap remains when reads and writes overlap, so keep a TTL too.",
   "Nhiều key hết hạn cùng lúc thì sao?": "What if many keys expire at once?",
   "Cộng thêm thời gian ngẫu nhiên (jitter) vào TTL để hạn rải ra. Key thật hot thì làm mới sớm, trước khi hết hạn.": "Add random time (jitter) to the TTL so expiries spread out. Refresh very hot keys early, before they expire.",
-  "Key không tồn tại bị hỏi liên tục?": "A missing key keeps getting asked for?",
+  "Key không tồn tại bị hỏi liên tục?": "What if people keep asking for a key that doesn't exist?",
   "Đó là cache penetration. Lưu luôn kết quả “không có” với TTL ngắn, hoặc dùng bloom filter chặn trước.": "That's cache penetration. Cache the “not found” result with a short TTL, or block it up front with a bloom filter.",
   "Admin sửa giá, khách vẫn thấy giá cũ suốt 10 phút. Cách sửa gọn nhất?": "An admin changes a price, but customers see the old one for 10 minutes. What's the cleanest fix?",
   "Tăng RAM cho Redis để nó cập nhật nhanh hơn": "Add more RAM to Redis so it updates faster",

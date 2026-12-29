@@ -23,7 +23,7 @@ function topo(c, r, small, C) {
   const sx = x + 3, many = c.servers > 3, srv = [], hotS = st('server', L.server);
   const nm = c.big ? 'Big server' : 'Server', kill = c.kill.server;
   if (many) {
-    add('sc', 'cluster', sx + .4, 0, { name: `${c.servers - (kill ? 1 : 0)} ${c.big ? 'big server' : 'server'}`, load: cap(L.server), st: hotS }); srv.push('sc');
+    add('sc', 'cluster', sx + .4, 0, { name: c.big ? `${c.servers - (kill ? 1 : 0)} big servers` : `${c.servers - (kill ? 1 : 0)} servers`, load: cap(L.server), st: hotS }); srv.push('sc');
     if (kill) add('s1', c.big ? 'big' : 'server', sx + .4, 2.6, { st: DEAD, name: nm });
   } else for (let i = 0; i < c.servers; i++) {
     const off = kill && i === 0, on = c.lb || i === 0, id = 's' + (i + 1);
@@ -65,11 +65,11 @@ function refresh(w, t) {
 }
 
 const PARTS = [
-  ['Front door', [['lb', 'Load balancer', 'lb'], ['limiter', 'Rate limiter', 'limiter'], ['cdn', 'CDN', 'cdn'], ['storage', 'File storage', 'storage']]],
+  ['Front door', [['lb', 'Load balancer', 'lb'], ['limiter', 'Rate limiter', 'limiter'], ['cdn', 'CDN', 'cdn'], ['storage', 'Object storage', 'storage']]],
   ['Processing', [['servers', 'Servers', 'server', SERVERS], ['big', '4x bigger machine', 'big'], ['workers', 'Queue + workers', 'queue', WORKERS], ['breaker', 'Circuit breaker', 'breaker']]],
-  ['Data', [['index', 'Index', 'db'], ['cache', 'Cache node', 'cache', CACHES], ['replicas', 'Read replica', 'replica', REPLICAS], ['shards', 'Shard', 'shard', SHARDS]]],
+  ['Data', [['index', 'Index', 'db'], ['cache', 'Cache nodes', 'cache', CACHES], ['replicas', 'Read replica', 'replica', REPLICAS], ['shards', 'Shard', 'shard', SHARDS]]],
 ];
-const CHAOS = [['server', 'Unplug a server', 'One server shuts off suddenly.'], ['cache', 'Kill a cache node', 'One Redis node loses all its data.'], ['db', 'Kill the main database', 'The primary dies. A replica, if any, takes over.'], ['pay', 'Payment answers slowly', 'The third party takes ~10 seconds per call.'], ['front', 'Front page, 10x customers', 'Customers jump 10x in an instant.']];
+const CHAOS = [['server', 'Unplug a server', 'One server shuts off suddenly.'], ['cache', 'Kill a cache node', 'One Redis node loses all its data.'], ['db', 'Kill the primary database', 'The primary goes down. A replica, if any, takes over.'], ['pay', 'Slow down payments', 'The third party takes ~10 seconds per call.'], ['front', 'Front page, 10x customers', 'Suddenly there are 10x more customers.']];
 const TABS = [['ghep', 'Build'], ['pha', 'Break'], ['nv', 'Missions']];
 
 export function Lab() {
@@ -83,7 +83,7 @@ export function Lab() {
     Promise.all([newKit({ packets: 420 }), import('app/world/world.js'), import('../world/models.js')]).then(([k, { World }, { KINDS }]) => {
       if (!on) return k.dispose(); kit = k; last.current.info = KINDS; setInfo(KINDS);
       w.current = new World(k, { onTap: (id, d, K) => { sfx('tap'); setNote(`${d.name || K.name}: ${K.what}`); } });
-      k.stage.show(k, true); draw(); setNote('20k customers, one server on fire. Find the bottleneck and clear it.');
+      k.stage.show(k, true); draw(); setNote('20,000 customers, one server on fire. Find the bottleneck and clear it.');
     }).catch(e => console.error(e));
     return () => { on = false; w.current = null; key.current = ''; kit?.dispose(); };
   }, []);
@@ -125,13 +125,13 @@ export function Lab() {
 
 function Step({ name, list, v, on }) {
   const i = list.indexOf(v);
-  return html`<div class="lab-step"><button aria-label=${'Fewer ' + name} disabled=${i <= 0} onClick=${() => on(list[i - 1])}>−</button><output aria-live="polite">${v}</output><button aria-label=${'More ' + name} disabled=${i >= list.length - 1} onClick=${() => on(list[i + 1])}>+</button></div>`;
+  return html`<div class="lab-step"><button aria-label=${'Remove ' + name} disabled=${i <= 0} onClick=${() => on(list[i - 1])}>−</button><output aria-live="polite">${v}</output><button aria-label=${'Add ' + name} disabled=${i >= list.length - 1} onClick=${() => on(list[i + 1])}>+</button></div>`;
 }
 // Chỗ nghẽn: triệu chứng luôn hiện, câu hỏi gợi ý và đáp án chỉ lộ khi người học bấm.
 function Verdict({ r, win, next, start, kill: k }) {
   const [lv, setLv] = useState(0), n = r.neck;
   if (win) return html`<div class="lab-ver good" role="status"><p><b>Mission complete.</b> Try removing parts and see if it still passes.</p>${next && html`<button class="btn main" onClick=${() => start(next)}>Next: ${next.name}</button>`}</div>`;
-  if (!n) return html`<div class="lab-ver good" role="status"><p><b>The system is healthy.</b> ${k.pay ? 'The rest still works. Orders that need payment wait for the partner to recover.' : k.server || k.cache || k.db ? 'You just lost a part and customers never noticed.' : k.front ? '10x the customers and it held up.' : r.idle ? 'A server sits idle because there\'s no load balancer.' : 'Add customers until a block turns red.'}</p></div>`;
-  return html`<div class="lab-ver" role="status"><p><b>${n.name}.</b> ${n.why}</p>${lv > 0 && html`<p class="lab-q">${n.q}</p>`}${lv > 1 && html`<p>${n.a} <a href=${'#c-' + n.id}>Open the ${byId[n.id].en} model</a></p>`}
+  if (!n) return html`<div class="lab-ver good" role="status"><p><b>The system is healthy.</b> ${k.pay ? 'The rest still works. Orders that need payment wait for the partner to recover.' : k.server || k.cache || k.db ? 'You just lost a part and customers never noticed.' : k.front ? '10x the customers, and it still held up.' : r.idle ? 'A server sits idle because there\'s no load balancer.' : 'Add customers until a block turns red.'}</p></div>`;
+  return html`<div class="lab-ver" role="status"><p><b>${n.name}.</b> ${n.why}</p>${lv > 0 && html`<p class="lab-q">${n.q}</p>`}${lv > 1 && html`<p>${n.a} <a href=${'#c-' + n.id}>Open the model: ${byId[n.id].en}</a></p>`}
     ${lv < 2 && html`<button class="lab-link" onClick=${() => { sfx('tap'); setLv(lv + 1); }}>${lv ? 'Show the fix' : 'Hint'}</button>`}</div>`;
 }

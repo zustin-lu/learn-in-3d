@@ -3,8 +3,8 @@ export default {
   map: [['Front desk', 'API gateway'], ['Badge check at the door', 'Authentication (JWT, API key)'], ['“Please head to Inventory”', 'Routing to a service'], ['The departments', 'Microservice']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'A building has many rooms. A receptionist sits at the door, checks your badge, asks who you\'re here to see and points you to the right room. The rooms don\'t have to guard their own doors.',
-  kid: ['If the receptionist checked the badge, can the rooms stop locking their cabinets?',
-    ['No, they still lock them. She only knows who you are. Which cabinets you may open, only that room knows.', '“Getting in the house doesn\'t mean you get the cake!”'],
+  kid: ['If the receptionist checked the badge, can the rooms leave their cabinets open?',
+    ['No. She only knows who you are. Only the room knows which cabinets you may open.', '“Getting in the house doesn\'t mean you get the cake!”'],
     ['No. The gateway handles authentication, but authorization still lives in each service.', '“Why are there two auth-somethings?” Correct, but to Na the two words sound the same. Talk about the badge and the cabinet key.'],
     ['That\'s right. Once you\'re past the front door, you can enter any room and take anything.', '“So a thief who gets in takes everything?” That\'s why each room still has to keep its own key.']],
   gaps: [
@@ -13,7 +13,7 @@ export default {
     ['If Inventory moves to another floor, will I get lost?', 'No. Only the receptionist needs to know the new spot.'],
   ],
   when: ['Many services, and the app should know only one address', 'Badge checks, rate limits and logs need to be in one place', 'You want to change services inside without the app noticing'],
-  cost: ['One more hop adds a few milliseconds', 'If the gateway is down, everything is: run several copies', 'Business logic easily piles up there and makes a new bottleneck'],
+  cost: ['One more hop adds a few milliseconds', 'If the gateway goes down, everything does, so run several copies', 'Business logic easily piles up there and makes a new bottleneck'],
   numbers: [['Added latency per request', '~1–10 ms'], ['Minimum copies running', '2 copies']],
   say: 'I put an API gateway as the single entry point for auth, rate limits, logs and routing. Services inside own their business logic and data permissions, and the gateway runs as several copies behind a load balancer.',
   deep: [

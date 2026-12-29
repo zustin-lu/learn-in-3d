@@ -4,7 +4,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'When there\'s a short at home, the breaker trips and cuts the power so the house doesn\'t burn. Later you flip it to test, and if the short is gone, it stays on.',
   kid: ['How is that different from hanging up after a long wait?',
-    ['You hang up after waiting. A breaker knows the other side is broken, so it doesn\'t call at all.', '“If I know the shop\'s closed, I don\'t walk there!”'],
+    ['You hang up after waiting. A breaker knows it\'s broken and doesn\'t even call.', '“If I know the shop\'s closed, I don\'t walk there!”'],
     ['A timeout applies per request, while a breaker counts errors and fails fast for all.', '“What\'s fail fast?” Correct, but Na can\'t tell them apart yet. Try: one makes you wait, one doesn\'t.'],
     ['They\'re exactly the same, just two different names for the very same thing.', '“So I only need to learn one?” They differ: hanging up still costs a wait each time, a breaker stops calling.']],
   gaps: [

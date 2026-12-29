@@ -23,7 +23,7 @@ function topo(c, r, small, C) {
   const sx = x + 3, many = c.servers > 3, srv = [], hotS = st('server', L.server);
   const nm = c.big ? 'Server lớn' : 'Server', kill = c.kill.server;
   if (many) {
-    add('sc', 'cluster', sx + .4, 0, { name: `${c.servers - (kill ? 1 : 0)} ${c.big ? 'server lớn' : 'server'}`, load: cap(L.server), st: hotS }); srv.push('sc');
+    add('sc', 'cluster', sx + .4, 0, { name: c.big ? `${c.servers - (kill ? 1 : 0)} server lớn` : `${c.servers - (kill ? 1 : 0)} server`, load: cap(L.server), st: hotS }); srv.push('sc');
     if (kill) add('s1', c.big ? 'big' : 'server', sx + .4, 2.6, { st: DEAD, name: nm });
   } else for (let i = 0; i < c.servers; i++) {
     const off = kill && i === 0, on = c.lb || i === 0, id = 's' + (i + 1);

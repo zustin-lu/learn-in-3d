@@ -10,13 +10,13 @@ export default {
     ['The box is always better: it\'s newer, so it does everything faster than a ledger.', '“So why do banks still use ledgers?” Ledgers keep money safer. Newer doesn\'t mean better suited.']],
   gaps: [
     ['What if you suddenly want to record cup size?', 'The ledger needs a new column for every row. In boxes, new sheets just add it.', 'Press “Add size column”.'],
-    ['What if you want this month\'s total sales?', 'The ledger sums one column. With boxes you open them all and combine.', 'Press “Total report”.'],
+    ['What if you want this month\'s total sales?', 'The ledger sums one column. With boxes you open them all and combine.', 'Press “Total sales”.'],
     ['What if there\'s ten times more paper?', 'With boxes, buy more boxes. The ledger needs a bigger book, or a painful split.', 'Press “10x load”.'],
   ],
-  when: ['SQL: money, orders, data with many relations', 'NoSQL: huge write volume, always accessed by key', 'NoSQL: each record has a different shape'],
+  when: ['SQL: money, orders, data with many relationships', 'NoSQL: huge write volume, always accessed by key', 'NoSQL: each record has a different shape'],
   cost: ['SQL: harder to split across machines', 'NoSQL: weak JOINs, so data gets copied', 'NoSQL: you must know your queries ahead'],
   numbers: [['Default choice', 'SQL'], ['Familiar SQL', 'PostgreSQL'], ['Familiar NoSQL', 'MongoDB']],
-  say: 'Orders and payments need transactions and clear relations, so I pick PostgreSQL. View history is written heavily and always read by user, so it goes in a key-value store like DynamoDB.',
+  say: 'Orders and payments need transactions and clear relationships, so I pick PostgreSQL. View history is written heavily and always read by user, so it goes in a key-value store like DynamoDB.',
   deep: [
     ['What kinds of NoSQL are there?', 'Key-value (Redis, DynamoDB), document (MongoDB), wide-column (Cassandra), graph (Neo4j). Pick by how you read data, not by trends.'],
     ['Can SQL scale?', 'Yes: indexes, cache, replicas, then sharding. Most products never outgrow one well-tuned PostgreSQL.'],
@@ -25,7 +25,7 @@ export default {
   quiz: [
     { q: 'A system moving money between accounts. What\'s the main store?', a: ['A key-value store with no transactions', 'A relational database with transactions', 'JSON files in object storage'], ok: 1, why: 'Taking from one and adding to another must both succeed. SQL transactions exist for that.' },
     { q: 'Sensors write 300,000 times a second, always read by device ID and time. What fits?', a: ['Wide-column like Cassandra', 'One SQL table with ten JOINs', 'A spreadsheet shared by the team'], ok: 0, why: 'Heavy writes, fixed reads by key, no JOINs: exactly what wide-column is good at.' },
-    { q: 'New product, unsure what you\'ll query. Safe start?', a: ['Use four kinds of NoSQL at once', 'Write your own database to fit', 'PostgreSQL, with a JSON column for flexibility'], ok: 2, why: 'SQL answers questions you haven\'t thought of yet, and a JSON column covers free-form data.' },
+    { q: 'New product, and you don\'t know yet what you\'ll query. What\'s a safe start?', a: ['Use four kinds of NoSQL at once', 'Write your own database to fit', 'PostgreSQL, with a JSON column for flexibility'], ok: 2, why: 'SQL answers questions you haven\'t thought of yet, and a JSON column covers free-form data.' },
   ],
 
   demo(k) {
@@ -82,7 +82,7 @@ export default {
     return {
       fit: { center: [.1, 1.6, -.2], box: [12, 3.7, 4.6], az: .16, pol: 1.12, tall: { box: [11.9, 3.6, 3.6], az: .06, pol: 1.08 } },
       stats: [['sql', 'SQL'], ['no', 'NoSQL']],
-      controls: [{ type: 'btn', id: 'field', label: 'Add size column', main: true }, { type: 'btn', id: 'report', label: 'Total report' }, { type: 'btn', id: 'grow', label: '10x load' }],
+      controls: [{ type: 'btn', id: 'field', label: 'Add size column', main: true }, { type: 'btn', id: 'report', label: 'Total sales' }, { type: 'btn', id: 'grow', label: '10x load' }],
       hello: 'Same job, two ways to store data. Press each button and compare.',
       on(id) { if (id === 'field') field(); if (id === 'report') report(); if (id === 'grow') grow(); },
     };

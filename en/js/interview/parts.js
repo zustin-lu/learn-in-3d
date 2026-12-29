@@ -12,7 +12,7 @@ const num = n => n >= 1e9 ? (n / 1e9).toLocaleString('en', { maximumFractionDigi
 const bytes = kb => { let i = 0; while (kb >= 1000 && i < 5) { kb /= 1000; i++; } return kb < 1 && !i ? Math.round(kb * 1000) + ' byte' : kb.toLocaleString('en', { maximumFractionDigits: kb < 10 ? 1 : 0 }) + ' ' + ['KB', 'MB', 'GB', 'TB', 'PB', 'EB'][i]; };
 
 // 2. Ước lượng: đoán hàng trước, rồi mới xem phép tính.
-const MAG = ['ones', 'tens', 'hundreds', 'thousands', 'tens of thousands', 'hundreds of thousands', 'millions', 'tens of millions', 'hundreds of millions'];
+const MAG = ['a few', 'tens', 'hundreds', 'thousands', 'tens of thousands', 'hundreds of thousands', 'millions', 'tens of millions', 'hundreds of millions'];
 export function Est({ p, parts, next }) {
   const [guess, setGuess] = useState(parts.est != null);
   const mag = useMemo(() => { const e = p.est, x = e.dau * e.per / 86400 * (e.flat ? 1 : 3), ok = Math.max(0, Math.floor(Math.log10(x))), lo = Math.min(MAG.length - 4, Math.max(0, ok - 1 - p.id.length % 2));
@@ -32,7 +32,7 @@ export function Est({ p, parts, next }) {
 export function Mid({ p, parts, next }) {
   const [a, setA] = useState(parts.data != null), [b, setB] = useState(parts.data != null);
   const box = (t, tip, on, set, list) => html`<section class="iv-rev"><h2>${t}</h2>${on ? html`<ul class="iv-code">${list.map(x => html`<li key=${x}><code>${x}</code></li>`)}</ul>` : html`<p>${tip}</p>${p.level === 1 && html`<p class="hint">Here's one line, you say the rest:</p><ul class="iv-code"><li><code>${list[0]}</code></li></ul>`}<button class="btn soft" onClick=${() => { sfx('pop'); set(true); }}><${Icon} n="eye" s=${18} />I've said it, show the answer</button>`}</section>`;
-  return html`<h1>Say it out loud first, open it after</h1><p class="hint">You only remember what you can say yourself. It doesn't have to match word for word.</p>
-    <div class="iv-two">${box('Main API', `Which API does “${p.scope.yes[0]}” call, what goes in, what comes back? Name 2 or 3.`, a, setA, p.api)}${box('Data', 'Which tables do you store? What\'s the key of each one?', b, setB, p.data)}</div>
+  return html`<h1>Say it out loud first, then open it</h1><p class="hint">You only remember what you can say yourself. It doesn't have to match word for word.</p>
+    <div class="iv-two">${box('Main API', `“${p.scope.yes[0]}”: which API does it call, what do you send, what do you get back? Name 2 or 3.`, a, setA, p.api)}${box('Data', 'Which tables do you store? What\'s the key of each one?', b, setB, p.data)}</div>
     <h2>One choice you must be able to defend</h2><${Quiz} q=${p.dataQuiz} onDone=${ok => { if (ok || parts.data == null) score(p.id, 'data', +ok); }} foot=${html`<div class="iv-next">${next}</div>`} />`;
 }

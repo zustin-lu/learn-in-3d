@@ -13,20 +13,20 @@ export default {
   gaps: [
     ['What\'s written on the ticket?', 'Just a long number that\'s hard to guess. Your details are in the shared book.', 'Pick “Shared store”, then press “Send request”.'],
     ['What if a counter closes midway?', 'Hand your ticket to another counter, and they find you in the shared book.', 'Pick “Shared store”, then press “Stop / start server”.'],
-    ['What if the shared book gets lost?', 'Everyone starts over. So the shared book needs a backup too.'],
+    ['What if the shared book gets lost?', 'Everyone starts over. So the shared book needs a spare copy too.'],
   ],
   when: ['You have 2 or more servers', 'You want to add, remove or replace servers anytime', 'Before turning on autoscaling'],
-  cost: ['Each request adds one store lookup, ~1 ms', 'If the shared store dies, everyone is logged out', 'With JWT it\'s hard to end a session instantly'],
+  cost: ['Each request adds one store lookup, ~1 ms', 'If the shared store goes down, everyone is logged out', 'With JWT it\'s hard to end a session instantly'],
   numbers: [['One Redis lookup', '~0.5–1 ms'], ['A heavy session', '~1 KB']],
   say: 'I keep servers stateless: sessions live in Redis and the client only holds a session ID in a cookie. So the load balancer can send users to any server.',
   deep: [
-    ['What\'s a sticky session, and should you use it?', 'The load balancer always sends a user back to the same server. Quick to do, but if it dies the session\'s lost, and load skews. Use it only for now.'],
+    ['What\'s a sticky session, and should you use it?', 'The load balancer always sends a user back to the same server. It\'s quick to set up, but if that server goes down its sessions are lost, and the load gets lopsided. Use it only as a stopgap.'],
     ['Session in Redis or JWT?', 'JWT carries its own info, so no lookup, good for many services. The catch: hard to revoke. Usually a short-lived JWT plus a refresh token.'],
     ['Besides sessions, what makes a server stateful?', 'File uploads, RAM caches, cron, WebSockets. Move files to object storage, caches to Redis, cron to a shared scheduler. WebSockets stay on one server, with Redis noting who\'s where.'],
   ],
   quiz: [
     { q: 'After adding a second server, users get logged out at random. Why?', a: ['Sessions live in each server\'s RAM', 'The new server is weaker', 'The users\' cookies are too long'], ok: 0, why: 'Requests hit a server that never met the user, so they look logged out. Move sessions to a shared store.' },
-    { q: 'A user uploads a profile photo to server A\'s disk. Next time on server B?', a: ['The photo shows as usual', 'It breaks, B doesn\'t have the file', 'The photo shows, but blurrier'], ok: 1, why: 'Files on disk are server state too. Put photos in object storage so any server can get them.' },
+    { q: 'A user uploads a profile photo to server A\'s disk. What happens when they land on server B next time?', a: ['The photo shows as usual', 'It breaks, B doesn\'t have the file', 'The photo shows, but blurrier'], ok: 1, why: 'Files on disk are server state too. Put photos in object storage so any server can get them.' },
     { q: 'You must lock a hacked account now. Which works right away?', a: ['A JWT valid for 30 days', 'Changing the login page logo', 'Deleting the session in Redis'], ok: 2, why: 'Delete the session from the store and the next request is refused. An issued JWT keeps working until it expires.' },
   ],
 

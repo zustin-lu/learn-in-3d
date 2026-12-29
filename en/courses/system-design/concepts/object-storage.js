@@ -5,7 +5,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Cram a whole fridge into a small record cabinet and there\'s no room left. So big things go to a roomy warehouse, and the book just keeps a slip with the bay number.',
   kid: ['Why not keep photos with the book, so they\'re easy to find?',
-    ['Because photos are heavy. Stuff them in and the book bloats, slow every time you open it.', '“The book gets so fat you can\'t carry it!”'],
+    ['Because photos are heavy. Stuff them in and the book is slow to open every time.', '“The book gets so fat you can\'t carry it!”'],
     ['Because storing blobs in the database eats IOPS and makes backups and replication slow.', '“Is a blob a monster?” Correct, but Na doesn\'t see what\'s heavy. Talk about the book getting fat.'],
     ['Because kept together, the photos would fade and slowly become impossible to see.', '“Do phone photos fade too?” They don\'t. Photos are just much heavier than text.']],
   gaps: [
@@ -15,7 +15,7 @@ export default {
   ],
   when: ['Photos, video, PDFs, backups, logs', 'Files read whole and rarely changed partway', 'You need cheap storage that grows without limit'],
   cost: ['Slower than a disk inside the machine', 'You can\'t query inside the files', 'Deleting a DB row means cleaning up orphan files'],
-  numbers: [['File storage, 1 TB per month', '~23 $'], ['Database disk, 1 TB per month', '~115 $'], ['S3\'s stated durability', '11 nines']],
+  numbers: [['Object storage, 1 TB per month', '~23 $'], ['Database disk, 1 TB per month', '~115 $'], ['S3\'s stated durability', '11 nines']],
   say: 'Photos go in object storage like S3, and the database keeps only the path. The client gets a presigned URL and uploads straight to S3, so the server never relays heavy files.',
   deep: [
     ['What is a presigned URL?', 'A signed, short-lived link to upload or download exactly one file. Users need none of your keys, and the server never touches the file.'],
@@ -46,14 +46,14 @@ export default {
     const user = k.person('#ff6b8f'), U = [-5.2, .6]; user.position.set(U[0], .14, U[1]); user.rotation.y = 1.3;
     k.explain(desk, 'Server', 'takes requests and checks permissions. Heavy files through here jam it.', { y: 1.8, x: -.15 });
     const dbL = k.explain(db, 'Database', () => s3 ? 'keeps only the slip: file name, owner, path.' : 'is holding whole photo files, so it bloats.', { y: 1.85 });
-    const wL = k.explain(house, 'File storage', 'cheap, nearly endless. Each file sits in a named bay.', { x: WX, y: 3.75, z: -1.5 });
+    const wL = k.explain(house, 'Object storage', 'cheap, nearly endless. Each file sits in a named bay.', { x: WX, y: 3.75, z: -1.5 });
 
     let s3 = false, n = 0, kept = 0;
     const mb = v => v < 1 ? `+${Math.round(v * 1000)} KB` : `+${Math.round(v)} MB`;
     const paint = () => { const s = s3 ? 1 : 1 + Math.min(n, 9) * .065; db.scale.setScalar(s); db.userData.s0 = s; dbL.y = 1.85 * s; dbL.k = ''; const hot = !s3 && n >= 6; k.state(db, hot ? 'hot' : null); dbL.cls(hot ? 'hot' : ''); k.stat('db', n ? mb(s3 ? n * .001 : n * 5) : '0', !n ? '' : s3 ? 'good' : 'bad'); };
     const clear = () => { pics.forEach(p => { p.visible = false; p.scale.setScalar(1); p.rotation.set(0, 0, 0); }); slip.visible = false; user.position.set(U[0], .14, U[1]); user.rotation.y = 1.3; paint(); };
     const show = (p, x, y, z, s = 1) => { p.visible = true; p.position.set(x, y, z); p.scale.setScalar(s); };
-    const setMode = v => k.run(async () => { s3 = v; n = kept = 0; k.state(house, s3 ? null : 'ghost'); boxes.mesh.visible = s3; free.forEach(s => boxes.hide(s)); wL.text(s3 ? 'File storage' : 'No warehouse yet'); clear(); k.stat('srv', '0'); k.stat('cost', s3 ? '~23 $' : '~115 $', s3 ? 'good' : 'bad'); });
+    const setMode = v => k.run(async () => { s3 = v; n = kept = 0; k.state(house, s3 ? null : 'ghost'); boxes.mesh.visible = s3; free.forEach(s => boxes.hide(s)); wL.text(s3 ? 'Object storage' : 'No warehouse yet'); clear(); k.stat('srv', '0'); k.stat('cost', s3 ? '~23 $' : '~115 $', s3 ? 'good' : 'bad'); });
     const store = async (p, i) => { const s = free[(kept + i) % free.length], [x, y, z] = slot(s); await k.hop(p, { x, y: y + .02, z: z + .3 }, 1.1, 800); k.puff([x, y + .3, z + .5], { n: 6, color: C.mint }); return s; };
     const upload = () => k.run(async () => {
       clear(); k.note(s3 ? 'The photo goes to the warehouse, the database only gets a small slip.' : 'Each photo is ~5 MB, passing through the server into the database.');

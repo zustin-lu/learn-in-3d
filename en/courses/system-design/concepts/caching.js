@@ -6,7 +6,7 @@ export default {
   real: 'Drinks counter',
   map: [['Counter right in front', 'Cache (Redis, in RAM)'], ['Storeroom in the back', 'Database (on disk)'], ['Ready on the counter', 'Cache hit'], ['Trip to the storeroom', 'Cache miss']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
-  plain: 'The storeroom is far, so every fetch is a run. So keep a few cups of popular drinks on the counter. If it\'s there, serve it right away. If not, run to the storeroom.',
+  plain: 'The storeroom is far, and every drink means a run. So keep a few cups of the popular ones on the counter. If it\'s there, serve it right away. If not, run to the storeroom.',
   kid: ['Why not just put every drink on the counter?',
     ['Because the counter is small and space is pricey. A few popular drinks are enough to be fast.', '“Just peach tea, everyone orders peach tea!”'],
     ['Because RAM is limited, so we need LRU eviction to keep the hit rate as high as possible.', '“What kind of drink is L-R-U?” Correct, but to Na it sounds foreign. “Small counter” is enough.'],
@@ -17,13 +17,13 @@ export default {
     ['If the storeroom changes a recipe, what about the cups on the counter?', 'Those cups are now stale. Set a time to toss them, or toss them as soon as you change it.'],
   ],
   when: ['More reads than writes, the same items asked again', 'Costly results: home pages, leaderboards', 'Data that\'s a few seconds or minutes old is fine'],
-  cost: ['Data in the cache may be out of date', 'RAM costs more than disk, so pick what\'s worth it', 'If the cache dies, every request hits the database'],
+  cost: ['Data in the cache may be out of date', 'RAM costs more than disk, so pick what\'s worth it', 'If the cache goes down, every request hits the database'],
   numbers: [['Reading from Redis', '~1 ms'], ['Heavy query on the database', '~10–100 ms'], ['Hit rate to aim for', '~90%']],
   say: 'Product pages are read about 100 times more than written, so I put Redis in front of the database, cache-aside, 5 minute TTL, LRU when full. I watch the hit rate, and below 80% I rethink the cache keys.',
   deep: [
     ['How does cache-aside work?', 'The app asks the cache first. On a miss, it reads the database, saves to the cache with a TTL and returns it. On a write: update the database first, then delete the cache key.'],
-    ['When memory is full, which one goes?', 'LRU drops what hasn\'t been used the longest and suits most cases. LFU drops the least used, good when a few items stay hot. By default, Redis drops nothing and errors on writes, so turn it on.'],
-    ['Write-through vs write-back?', 'Write-through writes the cache and database together: safe, but slower writes. Write-back writes the cache first and the database later: fast, but you lose data if the cache dies.'],
+    ['When memory is full, which one goes?', 'LRU drops what hasn\'t been used the longest and suits most cases. LFU drops the least used, good when a few items stay hot. By default, Redis drops nothing and writes fail once it\'s full, so remember to turn one on.'],
+    ['Write-through vs write-back?', 'Write-through writes the cache and database together: safe, but slower writes. Write-back writes the cache first and the database later: fast, but you lose data if the cache goes down.'],
   ],
   quiz: [
     { q: 'The cache answers only 15% of requests (hit rate). What should you suspect first?', a: ['Everyone asks something different, or the TTL is too short', 'The database is too weak and needs a few more servers', 'Redis is running slowly, so switch to another cache'], ok: 0, why: 'A cache only helps when the same thing is asked again before it expires. Check your keys, TTL and size.' },

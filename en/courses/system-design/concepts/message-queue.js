@@ -1,7 +1,7 @@
 // Quán gọi món: thu ngân kẹp phiếu lên băng chuyền, bếp làm dần. Không có băng chuyền thì khách đứng chờ bếp.
 export default {
   real: 'Order tickets in a kitchen',
-  map: [['Cashier clips the ticket', 'Producer'], ['Ticket conveyor', 'Message queue'], ['Cook', 'Consumer (worker)'], ['Bad ticket tray', 'Dead letter queue']],
+  map: [['Cashier clips the ticket', 'Producer'], ['Ticket line', 'Message queue'], ['Cook', 'Consumer (worker)'], ['Bad ticket tray', 'Dead letter queue']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The cashier doesn\'t wait for the kitchen to finish. They clip the ticket on the line and serve the next customer. The kitchen pulls tickets one by one, however busy it gets.',
   kid: ['So does the food come out faster?',
@@ -15,16 +15,16 @@ export default {
   ],
   when: ['Slow work users needn\'t wait for: email, images', 'Traffic comes in bursts and needs a buffer', 'You want one side to keep working when the other is down'],
   cost: ['Results come later, so the UI must show “processing”', 'Messages can arrive twice, so workers must be idempotent', 'One more system to watch for queue length'],
-  numbers: [['Reply after queuing', '~10 ms'], ['Retries before giving up', '3–5 times']],
+  numbers: [['Reply once it\'s queued', '~10 ms'], ['Retries before giving up', '3–5 times']],
   say: 'After an order, I just save it, push a message to the queue and reply right away. Workers send email and invoices later. Long queue, add workers. Repeatedly failing messages go to a dead letter queue.',
   deep: [
     ['What if the queue just keeps growing?', 'A queue only absorbs short spikes. Endless growth means you can\'t keep up: add workers, or limit what comes in (backpressure).'],
-    ['A worker dies halfway? Is there exactly-once?', 'Ack only when done. Unacked messages get redelivered, so no work is lost. A message may arrive twice (at-least-once). Idempotent workers make it act like exactly once.'],
+    ['What if a worker goes down halfway? Is there such a thing as exactly-once?', 'Ack only when done. Unacked messages get redelivered, so no work is lost. A message may arrive twice (at-least-once). Idempotent workers make it act like exactly once.'],
     ['Can you keep the order?', 'Not with many workers. If order matters, partition by key, so the same order ID always goes to one partition.'],
   ],
   quiz: [
     { q: 'A user uploads a video that takes 5 minutes to convert. How should you reply?', a: ['Keep the connection open until it\'s done', 'Say “processing” now and queue the job', 'Make users convert it before uploading'], ok: 1, why: 'For long jobs, accept first and work later. Tell the user when it\'s done.' },
-    { q: 'One message crashes the worker and keeps coming back. Fix?', a: ['Clear the whole queue and rerun every job from the start', 'Add lots more workers so they can keep up with the work', 'After a few tries, move it to a dead letter queue'], ok: 2, why: 'A bad message is set aside to check later, so it doesn\'t block other work.' },
+    { q: 'One message crashes the worker and keeps coming back. What do you do?', a: ['Clear the whole queue and rerun every job from the start', 'Add lots more workers so they can keep up with the work', 'After a few tries, move it to a dead letter queue'], ok: 2, why: 'A bad message is set aside to check later, so it doesn\'t block other work.' },
     { q: 'Which job should NOT go in a queue?', a: ['Checking a password at login', 'Sending a welcome email', 'Making thumbnails for a post'], ok: 0, why: 'The user needs the result right away to continue, so do it within the request.' },
   ],
 
@@ -98,7 +98,7 @@ export default {
         { type: 'btn', id: 'bad', label: 'Bad ticket' },
       ],
       hello: 'Have 8 customers order at once and see who has to stand and wait.',
-      on(id, v) { if (id === 'mode') { mq = v === 'on'; k.run(async () => reset()); k.note(mq ? 'The cashier just clips the ticket on the conveyor.' : 'The cashier must wait for the kitchen to finish each dish.'); } if (id === 'rush') rush(); if (id === 'bad') rush(4, 1); if (id === 'hire') hire(); },
+      on(id, v) { if (id === 'mode') { mq = v === 'on'; k.run(async () => reset()); k.note(mq ? 'The cashier just clips the ticket on the line.' : 'The cashier must wait for the kitchen to finish each dish.'); } if (id === 'rush') rush(); if (id === 'bad') rush(4, 1); if (id === 'hire') hire(); },
       tick(dt) {
         const s = Math.min(1, dt * 9);
         for (let i = 0; i < N; i++) { const t = T[i]; if (!t.on) continue; const dx = t.tx - t.x, dy = t.ty - t.y, dz = t.tz - t.z; if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) < .002 && t.still) continue; t.x += dx * s; t.y += dy * s; t.z += dz * s; t.still = Math.abs(dx) + Math.abs(dy) + Math.abs(dz) < .002; paper.set(i, t.x, t.y, t.z); }

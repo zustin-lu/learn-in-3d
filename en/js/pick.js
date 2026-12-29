@@ -31,7 +31,7 @@ function Pick() {
         <ol class="chaps">${COURSES.map((x, i) => html`<li key=${x.id} class=${cx(open === i && 'open', i === last && 'now')}>
           <button class="chap" aria-expanded=${open === i} onClick=${() => pick(i)}><i class=${cx('no', st[i].pct >= 1 && 'ok')}>${st[i].pct >= 1 ? html`<${Icon} n="check" s=${17} />` : i + 1}</i><span><b>${x.name}</b><small>${st[i].begun ? `${Math.round(st[i].pct * 100)}% done${st[i].due ? `, ${st[i].due} to review` : ''}` : `${x.concepts} concepts${x.min ? `, ${x.min}-minute video` : ''}`}</small></span><em style=${`--p:${st[i].pct}`} role="img" aria-label=${`${Math.round(st[i].pct * 100)}% done`}></em></button>
           ${open === i && html`<div class="cin"><p>${x.gist}</p><div class="tags">${x.learn.map(t => html`<span class="tag" key=${t}>${t}</span>`)}</div>${x.min && html`<a class="btn ghost" href=${href(x) + '#video'}><${Icon} n="film" s=${18} />Watch the video first</a>`}</div>`}</li>`)}</ol>
-        ${last < 0 && COURSES.length > 1 && html`<p class="hint">Not sure where to start? Go from top to bottom: the first course gives you the big picture, the next two go deep.</p>`}</div></div>
+        ${last < 0 && COURSES.length > 1 && html`<p class="hint">Not sure where to start? Go from top to bottom: the first course gives you the big picture, the next two go deeper.</p>`}</div></div>
       <div class="pfoot"><a class=${cx('btn main wide', last < 0 && 'pulse')} href=${href(c)}><${Icon} n="play" /><span class="cut">${st[open].begun ? `Continue ${c.name}` : `Start ${c.name}`}</span></a></div></${Frame}>`;
 }
 document.getElementById('app').textContent = '';

@@ -1,0 +1,388 @@
+WEBVTT
+
+00:00:01.400 --> 00:00:03.147
+Một dòng code vừa viết xong.
+
+00:00:03.597 --> 00:00:06.127
+Hai giờ sau, hàng nghìn khách đã dùng nó.
+
+00:00:07.127 --> 00:00:08.909
+Ở giữa là cả một dây chuyền.
+
+00:00:09.359 --> 00:00:12.752
+Mỗi khối có mặt ở đây, vì từng có một lần ra bản bị hỏng.
+
+00:00:13.482 --> 00:00:15.230
+Mình quay lại ngày đầu tiên nhé.
+
+00:00:16.365 --> 00:00:19.599
+Bạn mở tiệm bánh, và vừa viết xong ứng dụng đặt bánh.
+
+00:00:20.049 --> 00:00:23.357
+Nhưng nó đang nằm trong máy tính của bạn, khách chưa ai mở được.
+
+00:00:24.492 --> 00:00:27.642
+Bánh nướng ở nhà ngon mấy, thì cũng phải bưng ra tiệm.
+
+00:00:28.092 --> 00:00:30.694
+Chép ứng dụng lên máy chủ, cho khách dùng.
+
+00:00:31.144 --> 00:00:32.433
+Đó là deploy.
+
+00:00:34.108 --> 00:00:36.898
+Hôm sau bạn sửa giá, rồi lưu đè lên bản cũ.
+
+00:00:37.348 --> 00:00:39.093
+Khách mở ra, trắng trang.
+
+00:00:39.543 --> 00:00:42.240
+Mà bản chạy được hôm qua, thì không còn nữa.
+
+00:00:43.510 --> 00:00:46.416
+Vậy cần một cuốn sổ công thức, ghi bằng bút mực.
+
+00:00:46.866 --> 00:00:49.710
+Sửa gì cũng còn dấu, lật lại trang cũ là thấy.
+
+00:00:50.160 --> 00:00:51.200
+Đó là Git.
+
+00:00:52.875 --> 00:00:55.589
+Mỗi lần đưa bản mới lên, phải làm tay bảy bước.
+
+00:00:56.039 --> 00:00:58.415
+Tối nay buồn ngủ, bạn quên mất một bước.
+
+00:00:59.685 --> 00:01:01.357
+Viết cả bảy bước thành một lệnh.
+
+00:01:01.807 --> 00:01:03.500
+Máy làm, thì không quên.
+
+00:01:05.175 --> 00:01:07.436
+Tiệm đông, An với Bình vào làm chung.
+
+00:01:07.887 --> 00:01:09.522
+Hai người cùng sửa một chỗ.
+
+00:01:09.972 --> 00:01:12.535
+Bình lưu sau, thế là phần của An biến mất.
+
+00:01:13.805 --> 00:01:15.314
+Thì mỗi người một tờ nháp.
+
+00:01:15.764 --> 00:01:18.101
+Viết xong, mới chép vào cuốn sổ chung.
+
+00:01:19.776 --> 00:01:22.413
+Rồi tới câu quen thuộc: máy em chạy được mà.
+
+00:01:22.863 --> 00:01:26.278
+Vì máy của An có sẵn một món đồ, mà máy chủ không có.
+
+00:01:27.548 --> 00:01:29.785
+Vậy đừng đóng gói trên máy của ai cả.
+
+00:01:30.235 --> 00:01:33.535
+Dùng một cái bếp trống, nướng lại từ đầu, đúng theo công thức.
+
+00:01:33.985 --> 00:01:35.888
+Thiếu gì, là lộ ra ngay.
+
+00:01:37.563 --> 00:01:38.847
+Bình sửa giỏ hàng.
+
+00:01:39.297 --> 00:01:40.968
+Nút thanh toán lại hỏng theo.
+
+00:01:41.418 --> 00:01:43.909
+Cả buổi tối, không bán được cái bánh nào.
+
+00:01:45.179 --> 00:01:47.520
+Nên trước khi bày ra quầy, phải nếm.
+
+00:01:47.970 --> 00:01:49.807
+Máy thử lại mọi chỗ quan trọng.
+
+00:01:50.257 --> 00:01:52.085
+Chỗ nào hỏng, là chặn lại.
+
+00:01:53.760 --> 00:01:56.834
+Cả tuần ai làm phần nấy, chiều thứ Sáu mới gộp chung.
+
+00:01:57.284 --> 00:01:59.916
+Bốn mươi chỗ đụng nhau, mà không biết tại ai.
+
+00:02:01.186 --> 00:02:03.059
+Giống như chén dơ dồn cả tuần.
+
+00:02:03.509 --> 00:02:05.516
+Rửa sau mỗi bữa, thì nhẹ tênh.
+
+00:02:05.966 --> 00:02:09.326
+Nên hãy gộp mỗi ngày, và lần nào máy cũng nướng, cũng nếm.
+
+00:02:09.776 --> 00:02:12.177
+Đó là tích hợp liên tục, hay CI.
+
+00:02:13.987 --> 00:02:17.050
+Nhưng gộp xong mới biết hỏng, thì cả nhóm đã kẹt rồi.
+
+00:02:18.185 --> 00:02:20.062
+Vậy đặt một cái cửa ở phía trước.
+
+00:02:20.512 --> 00:02:23.994
+Máy nếm xong, thêm một người đọc qua, thì mới cho vào sổ.
+
+00:02:25.669 --> 00:02:27.229
+Rồi dây chuyền chậm dần.
+
+00:02:27.679 --> 00:02:30.397
+Mỗi lần sửa một chữ, phải chờ bốn mươi lăm phút.
+
+00:02:31.667 --> 00:02:33.806
+Thì nếm bột trước, nếm kem trước.
+
+00:02:34.256 --> 00:02:36.701
+Còn cả cái bánh, chỉ cắt thử một miếng.
+
+00:02:37.836 --> 00:02:40.400
+Việc nào không cần chờ nhau, thì làm cùng lúc.
+
+00:02:40.850 --> 00:02:43.671
+Đồ nào hôm qua đã tải, thì để sẵn trên kệ.
+
+00:02:44.121 --> 00:02:45.552
+Giờ chỉ còn tám phút.
+
+00:02:47.227 --> 00:02:48.736
+Máy nếm mẻ buổi sáng.
+
+00:02:49.186 --> 00:02:51.818
+Tới tối, máy chủ lại tự nướng một mẻ khác.
+
+00:02:52.268 --> 00:02:54.149
+Nếm một đằng, bán một nẻo.
+
+00:02:55.419 --> 00:02:57.643
+Nếm mẻ nào, thì bán đúng mẻ đó.
+
+00:02:58.093 --> 00:03:01.009
+Đóng hộp một lần, dán số, rồi cất vào kho.
+
+00:03:01.459 --> 00:03:03.416
+Nơi nào cũng lấy đúng cái hộp ấy.
+
+00:03:04.686 --> 00:03:08.061
+Bỏ luôn đồ nghề vào trong hộp, thì mở ở đâu cũng chạy như nhau.
+
+00:03:08.511 --> 00:03:09.896
+Đó là container.
+
+00:03:11.571 --> 00:03:14.198
+Vậy mà vẫn có thứ, chỉ hỏng ở tiệm thật.
+
+00:03:14.648 --> 00:03:16.206
+Nên mở thêm một tiệm thử.
+
+00:03:16.656 --> 00:03:19.170
+Giống hệt tiệm thật, chỉ là không có khách.
+
+00:03:20.980 --> 00:03:23.412
+Rồi có người để mật khẩu ngay trong cuốn sổ.
+
+00:03:23.862 --> 00:03:26.649
+Vài phút sau, người lạ đã vào đọc hết đơn hàng.
+
+00:03:27.919 --> 00:03:30.011
+Lộ rồi, thì đổi khóa trước đã.
+
+00:03:30.461 --> 00:03:32.689
+Từ nay cuốn sổ chỉ ghi tên chiếc chìa.
+
+00:03:33.139 --> 00:03:35.010
+Còn chìa thật, cất trong két.
+
+00:03:36.685 --> 00:03:38.255
+Đội giờ có ba mươi người.
+
+00:03:38.705 --> 00:03:43.061
+Mỗi tháng ra bản một lần, gom tám mươi thay đổi, lần nào cũng thức trắng đêm.
+
+00:03:44.331 --> 00:03:47.931
+Nghe thì ngược đời, nhưng càng sợ, lại càng nên ra thường xuyên.
+
+00:03:48.381 --> 00:03:49.821
+Mỗi lần một chút thôi.
+
+00:03:50.271 --> 00:03:52.287
+Có hỏng, thì biết ngay tại đâu.
+
+00:03:53.422 --> 00:03:56.489
+Bản nào cũng đứng sẵn, chỉ chờ một người bấm nút.
+
+00:03:56.939 --> 00:03:58.175
+Đó là CD.
+
+00:03:58.625 --> 00:04:01.330
+Khi đã đủ tin máy nếm, thì bỏ luôn cái nút.
+
+00:04:03.140 --> 00:04:05.538
+Rồi bản năm mươi tám làm hỏng nút trả tiền.
+
+00:04:05.988 --> 00:04:07.698
+Mỗi phút mất hai trăm đơn.
+
+00:04:08.148 --> 00:04:10.005
+Việc đầu tiên phải làm là gì?
+
+00:04:11.950 --> 00:04:13.389
+Đừng vội đi tìm lỗi.
+
+00:04:13.839 --> 00:04:16.759
+Mẻ mới bị mặn, thì bày lại mẻ cũ cho khách đã.
+
+00:04:17.209 --> 00:04:19.449
+Rồi mới ngồi nghĩ xem bỏ nhầm cái gì.
+
+00:04:19.899 --> 00:04:22.239
+Đó là quay về bản cũ, hay rollback.
+
+00:04:23.509 --> 00:04:25.943
+Riêng cuốn sổ đơn hàng thì khó lùi hơn.
+
+00:04:26.393 --> 00:04:28.771
+Nên muốn đổi, hãy thêm cột mới trước.
+
+00:04:29.221 --> 00:04:32.066
+Dùng song song một thời gian, rồi mới xóa cột cũ.
+
+00:04:33.741 --> 00:04:37.957
+Mỗi lần ra bản, tiệm phải đóng cửa hai phút, vì ba máy cùng tắt để thay.
+
+00:04:39.227 --> 00:04:42.015
+Thay bóng đèn thì thay từng cái, nhà vẫn sáng.
+
+00:04:42.465 --> 00:04:44.749
+Máy này khỏe rồi, mới tới máy kia.
+
+00:04:46.424 --> 00:04:49.162
+Có những lỗi, chỉ khách thật mới làm lộ ra.
+
+00:04:50.162 --> 00:04:52.930
+Vậy cứ một trăm khách, thì mời năm người nếm trước.
+
+00:04:53.380 --> 00:04:54.849
+Ổn, thì mời thêm.
+
+00:04:55.299 --> 00:04:58.556
+Không ổn, thì dừng, chín mươi lăm người kia chẳng hề hay biết.
+
+00:05:00.231 --> 00:05:03.303
+Còn món phải làm sáu tuần mới xong, thì đậy nắp lại.
+
+00:05:03.753 --> 00:05:06.548
+Nó nằm sẵn trên quầy, tới ngày mới mở ra.
+
+00:05:08.358 --> 00:05:10.641
+Nhưng bày ra rồi, chưa phải là xong.
+
+00:05:11.091 --> 00:05:15.589
+Bản mới làm trang chậm gấp bốn, mà năm mươi phút sau, khách gọi điện, mình mới biết.
+
+00:05:16.859 --> 00:05:19.371
+Nên phải nhìn xem khách ăn có nhăn mặt không.
+
+00:05:19.821 --> 00:05:22.203
+Gắn đồng hồ, so bản mới với bản cũ.
+
+00:05:22.653 --> 00:05:24.516
+Xấu hơn, thì tự quay về.
+
+00:05:26.191 --> 00:05:29.201
+Một trăm người, và giờ có kẻ gian rình cửa sau.
+
+00:05:29.651 --> 00:05:33.229
+Nó trốn trong món đồ mình mua ngoài, hoặc tráo luôn cái hộp trong kho.
+
+00:05:34.499 --> 00:05:36.318
+Vậy hàng mua về, thì soát.
+
+00:05:36.768 --> 00:05:39.339
+Thợ tới sửa, chỉ đưa thẻ mở đúng một cửa.
+
+00:05:39.789 --> 00:05:43.290
+Còn cái hộp, thì dán tem niêm phong, tem rách là không bán.
+
+00:05:45.235 --> 00:05:46.310
+Ba trăm người.
+
+00:05:46.760 --> 00:05:50.036
+Hai tờ nháp, tờ nào nếm cũng ngon, mà gộp lại thì hỏng.
+
+00:05:51.306 --> 00:05:54.600
+Giống vào thang máy từng người một, mỗi lần thêm người là cân lại.
+
+00:05:55.050 --> 00:05:58.213
+Xếp hàng mà gộp, thì cuốn sổ chung lúc nào cũng sạch.
+
+00:05:59.888 --> 00:06:03.245
+Hai giờ sáng, có người sửa tay trên máy chủ, rồi quên.
+
+00:06:04.245 --> 00:06:06.054
+Vậy lấy cuốn sổ làm bản gốc.
+
+00:06:06.504 --> 00:06:10.659
+Một con robot so tiệm với sổ suốt ngày, lệch chỗ nào, kéo về chỗ đó.
+
+00:06:12.469 --> 00:06:14.246
+Làm sao biết dây chuyền này tốt?
+
+00:06:15.096 --> 00:06:16.570
+Nhìn bốn con số thôi.
+
+00:06:17.020 --> 00:06:20.613
+Bao lâu ra bản một lần, và viết xong, bao lâu tới tay khách.
+
+00:06:21.063 --> 00:06:24.558
+Mười bản thì mấy bản hỏng, và hỏng rồi, bao lâu thì cứu được.
+
+00:06:26.368 --> 00:06:29.984
+Nhìn lại cả hành trình, chỉ có một cách nghĩ, lặp đi lặp lại.
+
+00:06:30.849 --> 00:06:32.083
+Đi từng bước nhỏ.
+
+00:06:32.533 --> 00:06:33.846
+Biết sai thật sớm.
+
+00:06:34.296 --> 00:06:35.754
+Và luôn có đường lùi.
+
+00:06:36.889 --> 00:06:38.690
+Nhưng khối nào cũng có cái giá.
+
+00:06:39.140 --> 00:06:41.153
+Thêm bài thử, thì chờ lâu hơn.
+
+00:06:41.603 --> 00:06:43.500
+Thêm người duyệt, thì chậm lại.
+
+00:06:44.635 --> 00:06:46.182
+Nên đừng dựng hết một lượt.
+
+00:06:46.632 --> 00:06:48.511
+Hãy bắt đầu với một lệnh thôi.
+
+00:06:48.961 --> 00:06:52.279
+Rồi hỏi: lần ra bản vừa rồi, đau nhất ở chỗ nào?
+
+00:06:54.224 --> 00:06:55.428
+Giờ tới lượt bạn.
+
+00:06:55.878 --> 00:06:58.155
+Thử kể lại cho một em bé bảy tuổi nghe.
+
+00:06:58.605 --> 00:07:00.311
+Kể được, là bạn đã hiểu.

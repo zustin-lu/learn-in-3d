@@ -14,12 +14,12 @@ export default {
     ['No. Vertical scaling has limits and is a single point of failure.', '“Single what?” All correct, but Na can\'t picture it. Talk about a cook with only two hands.'],
     ['Yes. Just pay more and you can always find someone even stronger.', '“Can anyone cook a thousand dishes at once?” No. However much you pay, you hit a ceiling.']],
   gaps: [
-    ['Do you close the shop to change kitchens?', 'Usually you close a while to swap it, so people do it during quiet hours.', 'Press “Upgrade server”.'],
+    ['Do you close the shop to change kitchens?', 'Usually you close for a while to swap it, so people do it when it\'s quiet.', 'Press “Upgrade server”.'],
     ['If the cook gets sick, who cooks?', 'Nobody. There\'s only one, so the shop just closes.', 'Press “Break server”.'],
-    ['So why not hire many people from the start?', 'Because swapping in a stronger one is fast, with no splitting customers. For a small shop, that\'s enough.'],
+    ['So why not hire many people from the start?', 'Because swapping in a stronger one is fast, with no need to split customers up. For a small shop, that\'s enough.'],
   ],
   when: ['Early on, when you need relief today', 'Databases: upgrading is far easier than sharding', 'The software can\'t run on many machines yet'],
-  cost: ['There\'s a ceiling, even the biggest machine has limits', 'Bigger costs more, and real power usually grows less than price', 'Still one machine, so if it dies, the whole site is down'],
+  cost: ['There\'s a ceiling, even the biggest machine has limits', 'Bigger costs more, and real power usually grows less than price', 'Still one machine, so if it goes down, the whole site is down'],
   numbers: [['Price of 96 vs 2 CPU machines (AWS m5)', '48 times'], ['Real power in this model', '~24 times']],
   say: 'First I upgrade the server, since it\'s fast and needs no code changes. But it has a ceiling and is still a single point of failure, so I scale out as load grows.',
   deep: [
@@ -28,8 +28,8 @@ export default {
     ['Does double the CPU mean double the speed?', 'Not necessarily. If the jam is disk, locks or single-threaded code, more CPU barely helps. Measure first, then upgrade.'],
   ],
   quiz: [
-    { q: 'A startup with 3,000 users is slow because server CPU is maxed. It must be fine tonight. What first?', a: ['Rewrite the code to be lighter', 'Move to a more powerful server', 'Upgrade the database server'], ok: 1, why: 'Upgrading takes minutes, rewriting takes days, and the database isn\'t the jam. Get through tonight, then think about scaling out.' },
-    { q: 'What can upgrading a server NOT fix?', a: ['CPU running at 100%', 'Freezes from too little RAM', 'The site dies if the server does'], ok: 2, why: 'However big, it\'s still one machine. To survive a failure you need two or more.' },
+    { q: 'A startup with 3,000 users is slow because the server\'s CPU is maxed out. It has to hold up tonight. What do you do first?', a: ['Rewrite the code to be lighter', 'Move to a more powerful server', 'Upgrade the database server'], ok: 1, why: 'Upgrading takes minutes, rewriting takes days, and the database isn\'t the jam. Get through tonight, then think about scaling out.' },
+    { q: 'What can upgrading a server NOT fix?', a: ['CPU running at 100%', 'Freezes from too little RAM', 'The site goes down if the server does'], ok: 2, why: 'However big, it\'s still one machine. To survive a failure you need two or more.' },
     { q: 'CPU at 15%, disk at 100%, site slow. What if you buy more CPU?', a: ['Hardly anything changes', 'It gets about twice as fast', 'It gets a tiny bit faster'], ok: 0, why: 'Upgrade the actual bottleneck. Here it\'s the disk, so add indexes or a cache, or get a faster disk.' },
   ],
 
@@ -54,7 +54,7 @@ export default {
     const show = () => { const u = use(), off = state !== 'on'; k.stat('u', off ? 'stopped' : Math.round(u * 100) + '%', off || u > 1 ? 'bad' : u > .8 ? 'warn' : 'good'); k.stat('cap', vn(LV[lv].cap) + '/s'); k.stat('cost', '~' + vn(LV[lv].cost) + ' $'); machine.text(state === 'broken' ? 'Server down' : state === 'swap' ? 'Swapping servers…' : `${LV[lv].cpu} CPU`).cls(off ? 'hot' : u > 1 ? 'hot' : 'yel'); };
     const setLv = i => { lv = i; lanes[0].rate = LV[i].vis; K.forEach((b, j) => { b.g.visible = j === i; }); k.stage.shadowFrames = 2; };
     const power = st => { state = st; S.dead[0] = false; lanes[0].rate = st === 'on' ? LV[lv].vis : 0; k.state(K[lv].g, st === 'on' ? null : 'dead'); k.state(body, st === 'on' ? null : 'dead'); show(); };
-    const say = () => use() > 1 ? k.note(`Handles ${vn(LV[lv].cap)} customers/s but getting ${vn(load)}. The line keeps growing.`, 'bad') : k.note(`Running at ${Math.round(use() * 100)}%, the line shrinks. Price now ~${vn(LV[lv].cost)} $ a month.`, 'good');
+    const say = () => use() > 1 ? k.note(`Handles ${vn(LV[lv].cap)} customers/s but getting ${vn(load)}. The line keeps growing.`, 'bad') : k.note(`Running at ${Math.round(use() * 100)}%, the line shrinks. Price now ~$${vn(LV[lv].cost)} a month.`, 'good');
     const swap = i => k.run(async () => {
       power('swap'); k.note('Swapping servers means a few minutes of no service (downtime).', 'bad'); k.puff([3.9, 1.2, 0], { n: 16, color: ['#ffffff', C.gray], up: 1.6 });
       await k.move(K[lv].g, { y: -1.8 }, 450, k.ease.in); K[lv].g.position.y = 0; k.state(K[lv].g, null); setLv(i); K[i].g.position.y = 2.5;

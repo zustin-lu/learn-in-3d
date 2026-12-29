@@ -20,21 +20,21 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'You call for tickets and the line\'s busy, so you call again later. Wait a bit the first time, longer the next. Everyone waits differently, so the line doesn\'t jam again.',
   kid: ['Why not redial nonstop to get through faster?',
-    ['Because if everyone redials nonstop, the line jams worse and nobody gets through.', '“Like the whole class shouting at once!”'],
+    ['If everyone redials nonstop, the line jams worse and nobody gets through.', '“Like the whole class shouting at once!”'],
     ['Because rapid retries add load, so you need backoff combined with jitter.', '“What\'s jitter?” Correct, but Na can\'t picture the jam. Tell about a thousand people calling.'],
     ['Because calling too much drains your phone battery halfway through.', '“Can I plug it in and keep calling?” It\'s not the battery. The other end is overloaded.']],
   gaps: [
-    ['Why wait different amounts?', 'If all wait exactly two seconds, they all call at once again, same jam.', 'Compare “Back off” and “+ Jitter”.'],
+    ['Why wait different amounts?', 'If everyone waits exactly two seconds, they all call at once again, and it\'s the same jam.', 'Compare “Back off” and “+ Jitter”.'],
     ['What if you never get through?', 'Try a few times, then stop and tell the person. Calling forever doesn\'t help.', 'Press “Hotline down”.'],
     ['If they say “wrong number”, do you call back?', 'No. A wrong number stays wrong. Only call back when it\'s busy.'],
   ],
   when: ['Temporary errors: network drop, 503, 429', 'Calling again does no harm (idempotent)', 'There\'s still time before the user gives up'],
-  cost: ['Rapid retries can knock over a service that just got up', 'Users wait longer', 'Retries at many layers multiply the calls'],
+  cost: ['Rapid retries can knock over a service that just came back up', 'Users wait longer', 'Retries at many layers multiply the calls'],
   numbers: [['Usual number of tries', '3 times'], ['First wait', '~100 ms'], ['3 layers, 3 tries each', '27 calls']],
   say: 'I retry only temporary errors on idempotent actions, up to 3 times, with exponential backoff plus jitter so clients don\'t all call back at once.',
   deep: [
     ['Which errors shouldn\'t be retried?', '400, 401, 403, 404: they\'ll fail again. Only retry timeouts, 429, 502, 503, 504, and follow Retry-After if given.'],
-    ['With backoff, why still need jitter?', 'Clients that failed together all wait 1, 2, 4 seconds, so they return in waves. Jitter spreads them out.'],
+    ['With backoff, why do you still need jitter?', 'Clients that failed together all wait 1, 2, 4 seconds, so they return in waves. Jitter spreads them out.'],
     ['What is a retry budget?', 'A cap on retries at about 10% of traffic. When a service is badly down, retries shut off instead of piling on load.'],
   ],
   quiz: [

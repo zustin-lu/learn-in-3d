@@ -1,6 +1,6 @@
 {
  "t": {
-  "Rạp chiếu phim": "Cinema",
+  "Rạp chiếu phim": "Movie theater",
   "Hai quầy vé": "Two ticket counters",
   "Ghế G7": "Seat G7",
   "Dữ liệu dùng chung": "Shared data",
@@ -39,13 +39,13 @@
   "Hai máy cùng tưởng mình giữ khóa. Kèm fencing token tăng dần, database từ chối số cũ. Hoặc gia hạn khóa đều đặn.": "Two machines both think they hold it. Add a rising fencing token, so the database rejects old numbers. Or keep renewing the lock.",
   "Nhả khóa sao cho đúng?": "How do you release a lock correctly?",
   "Mỗi người ghi một mã riêng vào khóa. Chỉ xóa khi mã còn là của mình, kiểm tra và xóa trong một script Lua.": "Each holder writes a unique ID into the lock. Delete it only if the ID is still yours, checking and deleting in one Lua script.",
-  "Có cách nào không cần khóa?": "Any way to do it without a lock?",
+  "Có cách nào không cần khóa?": "Is there a way to do it without a lock?",
   "Có: UPDATE ghế SET chủ = A WHERE chủ IS NULL, hoặc unique constraint, hoặc so version (optimistic lock). Cùng một database thì ưu tiên cách này.": "Yes: UPDATE seats SET owner = A WHERE owner IS NULL, a unique constraint, or a version check (optimistic lock). With one database, prefer this.",
   "Vì sao khóa phải có TTL?": "Why must a lock have a TTL?",
   "Để khóa tự nhả khi máy bị treo": "So it releases itself if a machine freezes",
   "Để Redis đọc khóa nhanh hơn": "So Redis can read the lock faster",
   "Để nhiều máy cùng giữ được khóa": "So several machines can hold the lock",
-  "Không có hạn thì một máy chết là ghế bị khóa mãi mãi.": "With no expiry, one dead machine keeps the seat locked forever.",
+  "Không có hạn thì một máy chết là ghế bị khóa mãi mãi.": "With no expiry, one machine that goes down keeps the seat locked forever.",
   "Hai server cùng đọc “ghế trống” rồi cùng ghi. Lỗi này tên gì?": "Two servers both read “seat free” and both write. What's this bug called?",
   "Kết quả phụ thuộc ai chạy trước. Kiểm tra và ghi phải là một thao tác liền nhau.": "The result depends on who runs first. Check and write must be one unbroken step.",
   "Việc xử lý mất ~8 giây, TTL đặt 3 giây. Chuyện gì dễ xảy ra?": "The job takes ~8 seconds and the TTL is 3. What's likely to happen?",
@@ -83,7 +83,7 @@
   "Tới lượt tôi": "My turn",
   "Đã bán cho B": "Sold to B",
   "TTL ngắn: B đỡ chờ, nhưng A chỉ hơi chậm cũng bị mất khóa oan.": "Short TTL: B waits less, but A loses the lock just for being a bit slow.",
-  "Nhờ TTL, một máy chết không kéo cả hệ thống đứng theo.": "Thanks to the TTL, one dead machine doesn't stall the whole system.",
+  "Nhờ TTL, một máy chết không kéo cả hệ thống đứng theo.": "Thanks to the TTL, one frozen machine doesn't stall the whole system.",
   "Vé bán cho G7": "G7 tickets sold",
   "Ai giữ khóa": "Key holder",
   "Khóa còn": "Key time left",
@@ -96,10 +96,10 @@
   "Ai muốn bán ghế phải lấy được chìa trước. Bấm mua lại xem.": "Now sellers must get the key first. Try buying again.",
   "Hai quầy tự bán, không hỏi nhau.": "Both counters sell on their own, without asking each other.",
   "Lock trong Redis": "Lock in Redis",
-  "A treo!": "A froze!"
+  "A treo!": "A froze!",
+  "Hai server": "Two servers"
  },
  "same": [
-  "Hai server",
   "SET k v NX PX",
   "Deadlock",
   "Race condition",

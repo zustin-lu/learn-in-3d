@@ -9,18 +9,18 @@ export default {
     ['Because the publisher must be decoupled from subscribers to broadcast events widely.', '“Is subscriber a doorbell?” Correct, but Na doesn\'t see why calling each one is bad.'],
     ['Because phone calls cost money, while a loudspeaker doesn\'t cost a single cent.', '“If calls are free, call each one?” Still no. The bad part is remembering and waiting for each.']],
   gaps: [
-    ['What if your radio is off when she announces?', 'Live, you miss it. Some stations record, so you turn it on and hear from where you stopped.', 'Press “Break email”, then “New order”.'],
+    ['What if your radio is off when she announces?', 'If it\'s live, you miss it. Some stations record, so you can pick up where you stopped.', 'Press “Break email”, then “New order”.'],
     ['When a new house wants to listen, what does she do?', 'Nothing at all. That house tunes to the right channel itself.', 'Press “Add a receiver”.'],
     ['How is this different from tickets in the kitchen?', 'A ticket is gone once one person takes it. A loudspeaker reaches every house.'],
   ],
-  when: ['One event that many services care about', 'New receivers often get added over time', 'The sender needn\'t know who has finished'],
+  when: ['One event that many services care about', 'New receivers often get added over time', 'The sender doesn\'t need to know who has finished'],
   cost: ['Hard to trace where one event has been', 'Each finishes at its own time, so data disagrees briefly', 'Changing the message shape hits every receiver'],
   numbers: [['1 message, 5 receivers', 'sent once'], ['Common tools', 'Kafka, SNS']],
-  say: 'On a new order, the Orders service just publishes order.created. Email, Warehouse and Analytics subscribe on their own, so adding one needs no change or redeploy of Orders.',
+  say: 'On a new order, the Orders service just publishes order.created. Email, Inventory and Analytics subscribe on their own, so adding one needs no change or redeploy of Orders.',
   deep: [
     ['How is it different from a message queue?', 'Queue: each message goes to one worker. Pub/Sub: every subscriber gets a copy. Often you combine them: each subscriber gets its own queue.'],
     ['If a subscriber is down, is the message lost?', 'It depends. Kafka keeps a log, so you resume where you stopped. Redis Pub/Sub keeps nothing, so if you\'re away you miss it.'],
-    ['Writing to the database and publishing: how to stay in sync?', 'Use a transactional outbox: write the event to a table in the same transaction, then a separate process reads it and publishes.'],
+    ['How do you keep writing to the database and publishing in sync?', 'Use a transactional outbox: write the event to a table in the same transaction, then a separate process reads it and publishes.'],
   ],
   quiz: [
     { q: 'The Loyalty team wants to hear about every new order. With Pub/Sub, who changes code?', a: ['Only Loyalty, by subscribing to the topic', 'The Orders team, adding a call to them', 'Both teams, deploying at the same time'], ok: 0, why: 'The sender doesn\'t know, or need to know, how many are listening.' },
@@ -30,7 +30,7 @@ export default {
 
   demo(k) {
     const { G, C } = k, SHOP = [-4.3, 0], TW = [-1.65, 0];
-    const SUB = [['Email', 1.2, -2.3, C.sky], ['Warehouse', 2.95, 0, C.orange], ['Analytics', 1.2, 2.3, C.mint], ['Loyalty', 4.7, -2.3, C.yellow], ['Anti-fraud', 4.7, 2.3, C.purple]];
+    const SUB = [['Email', 1.2, -2.3, C.sky], ['Inventory', 2.95, 0, C.orange], ['Analytics', 1.2, 2.3, C.mint], ['Loyalty', 4.7, -2.3, C.yellow], ['Anti-fraud', 4.7, 2.3, C.purple]];
     const TELL = ['send the customer a confirmation.', 'update stock and pack.', 'add up today\'s sales.', 'give the customer reward points.', 'spot odd orders and block stolen cards.'];
     k.platform(13, 6.6, '#e9d3ae', .14);
     const shop = k.shop(C.pink); shop.scale.setScalar(.72); shop.position.set(SHOP[0], .14, SHOP[1]); shop.rotation.y = .55;
@@ -75,7 +75,7 @@ export default {
       k.note('New order: publish exactly one message to the channel.'); await k.send(feed, { speed: 5, color: C.orange, size: .18 }); k.stat('sent', 1, 'good'); k.stat('ms', '~5 ms', 'good'); k.puff([TW[0], 3.2, 0], { color: C.yellow, n: 10 }); wave(); await k.wait(520);
       await Promise.all(subs.slice(0, n).map((_, i) => down && !i ? null : k.wait(i > 2 ? 220 : 0).then(() => nod(i))));
       if (!down) { k.note(`${n} receivers get it from a single publish.`, 'good'); return; }
-      k.note('Email is down, others still receive. Email\'s message waits.'); await k.wait(2000); k.state(subs[0], null); labs[0].cls(''); k.puff(subs[0], { n: 10 }); await k.wait(350); nod(0); k.note('Email is back and resumes where it left off, losing nothing (if the channel stores, like Kafka).', 'good');
+      k.note('Email is down, others still receive. Email\'s message waits.'); await k.wait(2000); k.state(subs[0], null); labs[0].cls(''); k.puff(subs[0], { n: 10 }); await k.wait(350); nod(0); k.note('Email is back and picks up where it left off, losing nothing (if the channel keeps messages, like Kafka).', 'good');
     });
     const add = () => k.run(async () => {
       if (n === 5) { n = 3; edits = 0; base(); k.note('Back to the first three receivers.'); return; }

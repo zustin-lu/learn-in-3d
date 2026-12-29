@@ -69,7 +69,7 @@ export default {
     });
     const grow = () => k.run(async () => {
       reset(); k.note('Hot noon, everyone wants tea. You need more tea capacity.'); await k.wait(700);
-      if (!micro) { k.shake(mono, 500, .03); await k.move(mono, { s: 1.06 }, 300); mono.scale.setScalar(1); k.stat('add', '4 kitchens', 'bad'); say.text('Still queuing').cls('hot'); k.note('To serve more tea you must build a whole new kitchen, cake and delivery included.', 'bad'); }
+      if (!micro) { k.shake(mono, 500, .03); await k.move(mono, { s: 1.06 }, 300); mono.scale.setScalar(1); k.stat('add', '4 kitchens', 'bad'); say.text('Still in line').cls('hot'); k.note('To serve more tea you must build a whole new kitchen, cake and delivery included.', 'bad'); }
       else { for (const e of extra) { e.visible = true; await k.pop(e); k.puff(e.position, { n: 10 }); } k.stat('add', '2 tea stalls', 'good'); say.text('Tea right away').cls('good'); k.note('Just add a tea stall. The rest stays, which saves money.', 'good'); }
     });
     const order = () => k.run(async () => {

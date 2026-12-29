@@ -8,12 +8,12 @@ export default {
     ['Because the client sends a request to the server, which processes it and returns a response.', '“What\'s a re-quest?” This is correct, but it\'s only names. Na hasn\'t learned anything new.'],
     ['Because the phone is too weak to work out the price of one glass of iced tea.', '“But it can play games!” The phone can easily do the math. What matters is that everyone reads one book.']],
   gaps: [
-    ['What if lots of people order at once?', 'The counter can only make so many at a time. When it\'s packed, later ones wait.', 'Press “3 customers order”.'],
+    ['What if lots of people order at once?', 'The counter can only make so many at a time. When it\'s packed, the people at the back have to wait.', 'Press “3 customers order”.'],
     ['Can a customer write “one cent” as the price on the slip?', 'They can, so the counter doesn\'t trust it. It always looks up the price in its own book.'],
-    ['Does it take longer for customers far away?', 'Yes. The slip travels to the counter and the tea travels back, so longer roads take longer.', 'Drag “Customer location” farther away, then press “Order”.'],
+    ['Does it take longer for customers far away?', 'Yes. The slip travels to the counter and the tea travels back, so the longer the road, the longer it takes.', 'Drag “Customer location” farther away, then press “Order”.'],
   ],
   when: ['Many users share one source of data', 'Rules and data must live where users can\'t change them', 'Almost every website and app starts here'],
-  cost: ['If the server is down, nobody can use it', 'Every question takes a round trip over the network', 'The more users, the stronger the server must be'],
+  cost: ['If the server is down, nobody can use it', 'Every request takes a round trip over the network', 'The more users, the stronger the server must be'],
   numbers: [['Round trip within a city', '~5 ms'], ['Round trip halfway around the world', '~200 ms']],
   say: 'The client sends a request over HTTPS. The server checks permissions, processes it and returns JSON. Business rules live on the server because anyone can change the client.',
   deep: [
@@ -69,7 +69,7 @@ export default {
       await Promise.all(all);
       if (mode === 'off') { k.stat('ms', 'timeout', 'bad'); k.note('No server: the order just sits there, unanswered. The user sees a blank page.', 'bad'); } else {
         const ms = DIST[d].ms + 20 * n; k.stat('ms', '~' + ms + ' ms', ms > 150 ? 'warn' : 'good');
-        k.note(n > 1 ? 'One counter still manages, but later customers wait for earlier ones. Remember this.' : DIST[d].ms > 100 ? 'Making it takes 20 ms, but the trip takes ~200 ms. Far means slow.' : 'Send a request, get a response. Every website works this way.', 'good');
+        k.note(n > 1 ? 'One counter still copes, but later customers have to wait for the ones ahead of them. Remember this.' : DIST[d].ms > 100 ? 'Making it takes 20 ms, but the trip takes ~200 ms. Far means slow.' : 'Send a request, get a response. Every website works this way.', 'good');
       }
     });
     const setMode = m => { mode = m; closed.visible = m === 'off'; maid.visible = m === 'on'; k.stage.shadowFrames = 2; };

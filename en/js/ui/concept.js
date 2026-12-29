@@ -5,7 +5,7 @@ import { markSeen, review } from '../store.js';
 import { course } from 'course/course.js';
 import { Teach, Why } from '../teach/teach.js';
 
-const TABS = [['learn', 'Understand'], ['use', 'When to use'], ['teach', 'Teach it'], ['say', 'Interview'], ['test', 'Quiz']];
+const TABS = [['learn', 'Understand'], ['use', 'When'], ['teach', 'Teach it'], ['say', 'Interview'], ['test', 'Quiz']];
 
 export function Concept({ id, back, start }) {
   const s = useStore(), m = byId[id], [c, setC] = useState(null), [d, setD] = useState(null), [tab, setTab] = useState(TABS.some(t => t[0] === start) ? start : 'learn'), [touched, setTouched] = useState(false), [err, setErr] = useState(false);

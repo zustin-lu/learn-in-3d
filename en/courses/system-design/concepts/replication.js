@@ -5,7 +5,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The whole school crowds around one score book. The clerk makes copies, one in each corner, so everyone can look. To change a score, she edits only the master and copies it again.',
   kid: ['Why not let people write on the copies?',
-    ['Because if each edits their own, the scores differ and nobody knows which is right.', '“Then everyone would argue, so tiring!”'],
+    ['If each edits their own, the scores differ and nobody knows who\'s right.', '“Then everyone would argue, so tiring!”'],
     ['Because replicas are read only. Writing to many nodes would break consistency.', '“What\'s a rep-li-ca?” Correct, but Na doesn\'t see what goes wrong. Tell of two different score sheets.'],
     ['Because photocopy paper is so thin it tears, so nobody dares write on it.', '“So copy on thick paper?” No. The problem is that the copies would differ.']],
   gaps: [
@@ -18,13 +18,13 @@ export default {
   numbers: [['Typical lag', '~10–100 ms'], ['Common replica count', '2–5']],
   say: 'The system reads about 20 times more than it writes, so I keep one primary for writes and a few read replicas. Someone who just edited their profile reads from the primary for a few seconds.',
   deep: [
-    ['You write, read back and see the old value. Fix?', 'Read from the primary for a few seconds after writing, or remember the log position and only read a replica that has reached it.'],
-    ['Synchronous or asynchronous?', 'Sync: a write finishes once the replica has it, no loss but slow. Async: fast writes, but a sudden primary death can lose the last few transactions.'],
+    ['You write, read it back and see the old value. How do you fix it?', 'Read from the primary for a few seconds after writing, or remember the log position and only read a replica that has reached it.'],
+    ['Synchronous or asynchronous?', 'Sync: a write finishes only once the replica has it, so nothing is lost, but it\'s slow. Async: writes are fast, but if the primary suddenly goes down you can lose the last few transactions.'],
     ['When are replicas not enough?', 'When writes choke the primary, or data outgrows one machine. Then think about sharding.'],
   ],
   quiz: [
     { q: 'A system is 90% writes, 10% reads, and the primary is overloaded. Do 3 more replicas help?', a: ['Yes, the write load splits across all 4', 'No, every write still hits the primary', 'Yes, if the replicas beat the primary'], ok: 1, why: 'Replicas only take reads. For lots of writes, you need batching, queues or sharding.' },
-    { q: 'A user changes their name, reloads and still sees the old one. Likely cause?', a: ['A browser bug never sent the request', 'The database lost the user\'s last write', 'The page read a replica not yet updated'], ok: 2, why: 'That\'s replication lag. Let someone who just wrote read from the primary for a moment.' },
+    { q: 'A user changes their name, reloads and still sees the old one. What\'s the likely cause?', a: ['A browser bug never sent the request', 'The database lost the user\'s last write', 'The page read a replica not yet updated'], ok: 2, why: 'That\'s replication lag. Let someone who just wrote read from the primary for a moment.' },
     { q: 'A 20-minute monthly report slows the whole site. What do you do?', a: ['Run the report on its own replica', 'Run the report often to get used to it', 'Take the site down while it runs'], ok: 0, why: 'With a separate replica for analytics, heavy queries don\'t compete with users.' },
   ],
 

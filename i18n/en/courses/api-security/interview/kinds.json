@@ -1,0 +1,32 @@
+{
+ "t": {
+  "Người dùng, app": "Users & apps",
+  "Đăng nhập (IdP)": "Login (IdP)",
+  "Kiểm quyền": "Permission check",
+  "Redis (phiên, đếm)": "Redis (sessions, counts)",
+  "Két bí mật, KMS": "Secrets vault, KMS",
+  "Nhật ký": "Audit log",
+  "Bên thứ ba": "Third party",
+  "Ghi chú": "Note",
+  "Yêu cầu chảy đúng thứ tự": "Requests flow in the right order",
+  "Lần theo mũi tên từ đầu tới cuối: có chỗ nào đứt hoặc ngược chiều không?": "Follow the arrows from start to end: is anything broken or pointing backward?",
+  "Có người gọi": "There's a caller",
+  "Yêu cầu đầu tiên đến từ đâu?": "Where does the first request come from?",
+  "Đặt khối Người dùng, app ở mép trái làm điểm bắt đầu.": "Put a Users & apps block at the left edge as the starting point.",
+  "Có cổng chung": "There's a shared front door",
+  "Kiểm vé, đếm lượt, HTTPS: mỗi service tự làm hay làm ở một chỗ?": "Checking tickets, counting calls, HTTPS: does each service do it, or one place?",
+  "API gateway đứng trước các service. Quyền trên từng món thì service vẫn phải hỏi lại.": "An API gateway sits in front of the services. Permission on each item still has to be checked by the service.",
+  "Có database": "There's a database",
+  "Tắt hết máy rồi bật lại, dữ liệu còn ở đâu?": "Turn every machine off and on again. Where is the data?",
+  "Database giữ bản gốc.": "The database keeps the original.",
+  "Kho file": "File store"
+ },
+ "same": [
+  "API gateway",
+  "Service",
+  "Database",
+  "Queue",
+  "Worker",
+  "Monitor"
+ ]
+}

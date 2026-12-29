@@ -1,0 +1,397 @@
+WEBVTT
+
+00:00:01.400 --> 00:00:03.398
+One line of code, just finished.
+
+00:00:03.048 --> 00:00:06.127
+Two hours later, thousands of customers are using it.
+
+00:00:07.127 --> 00:00:10.114
+Between those two moments stands a whole pipeline.
+
+00:00:09.764 --> 00:00:12.752
+Every block is here because once, a release broke.
+
+00:00:13.482 --> 00:00:15.230
+Let's go back to day one.
+
+00:00:16.365 --> 00:00:20.352
+You open a bakery, and you've just written an app for ordering cakes.
+
+00:00:20.002 --> 00:00:23.357
+But it lives on your laptop, and no customer can open it.
+
+00:00:24.492 --> 00:00:28.331
+A cake baked at home still has to be carried to the shop.
+
+00:00:27.981 --> 00:00:31.454
+Copy the app to a server, and customers can use it.
+
+00:00:31.104 --> 00:00:32.433
+That's a deploy.
+
+00:00:34.108 --> 00:00:37.662
+The next day you change a price, and save over the old version.
+
+00:00:37.312 --> 00:00:39.900
+Customers open the app and see a blank page.
+
+00:00:39.550 --> 00:00:42.240
+And the version that worked yesterday is gone.
+
+00:00:43.510 --> 00:00:46.287
+So you need a recipe book written in ink.
+
+00:00:45.937 --> 00:00:50.549
+Every change leaves a mark, and you can always flip back to an old page.
+
+00:00:50.199 --> 00:00:51.200
+That's Git.
+
+00:00:52.875 --> 00:00:55.880
+Every new version takes seven steps by hand.
+
+00:00:55.530 --> 00:00:58.415
+Tonight you're sleepy, and you forget one.
+
+00:00:59.685 --> 00:01:02.167
+So write all seven steps as one command.
+
+00:01:01.817 --> 00:01:03.500
+A machine doesn't forget.
+
+00:01:05.175 --> 00:01:08.169
+The shop gets busy, so An and Binh join in.
+
+00:01:07.819 --> 00:01:09.952
+They both edit the same spot.
+
+00:01:09.602 --> 00:01:12.535
+Binh saves last, and An's work disappears.
+
+00:01:13.805 --> 00:01:15.821
+So everyone gets a draft of their own.
+
+00:01:15.471 --> 00:01:18.101
+Only when it's done does it go into the shared book.
+
+00:01:19.776 --> 00:01:22.539
+Then comes the famous line: it works on my machine.
+
+00:01:22.189 --> 00:01:26.278
+That's because An's laptop already has one little tool, and the server doesn't.
+
+00:01:27.548 --> 00:01:30.053
+So don't pack the app on anyone's laptop.
+
+00:01:29.703 --> 00:01:33.575
+Use an empty kitchen, and bake from scratch, exactly by the recipe.
+
+00:01:33.225 --> 00:01:35.888
+If something's missing, it shows right away.
+
+00:01:37.563 --> 00:01:40.825
+Binh fixes the cart, and the pay button breaks too.
+
+00:01:40.475 --> 00:01:43.909
+All evening long, the shop doesn't sell a single cake.
+
+00:01:45.179 --> 00:01:47.891
+So before anything goes on the counter, taste it.
+
+00:01:47.541 --> 00:01:49.964
+A machine tries every important part again.
+
+00:01:49.614 --> 00:01:52.085
+If something's broken, it stops right there.
+
+00:01:53.760 --> 00:01:57.661
+All week everyone works alone, and only on Friday afternoon do they merge.
+
+00:01:57.311 --> 00:01:59.916
+Forty clashes, and nobody knows whose they are.
+
+00:02:01.186 --> 00:02:03.531
+It's like a week of dirty dishes.
+
+00:02:03.181 --> 00:02:05.950
+Wash up after every meal, and it's easy.
+
+00:02:05.600 --> 00:02:09.940
+So merge every day, and every time, the machine bakes, and tastes.
+
+00:02:09.590 --> 00:02:12.177
+That's continuous integration, or CI.
+
+00:02:13.987 --> 00:02:17.050
+But if you find out it's broken after merging, the whole team is already stuck.
+
+00:02:18.185 --> 00:02:19.742
+So put a gate in front.
+
+00:02:19.392 --> 00:02:23.994
+The machine tastes it, a person reads it, and only then does it go into the book.
+
+00:02:25.669 --> 00:02:27.647
+Then the pipeline slows down.
+
+00:02:27.297 --> 00:02:30.397
+Change one word, and you wait forty five minutes.
+
+00:02:31.667 --> 00:02:34.305
+So taste the batter first, then the cream.
+
+00:02:33.955 --> 00:02:36.701
+As for the whole cake, just one small slice.
+
+00:02:37.836 --> 00:02:41.207
+Jobs that don't wait for each other run at the same time.
+
+00:02:40.857 --> 00:02:43.856
+Things you downloaded yesterday stay on the shelf.
+
+00:02:43.506 --> 00:02:45.552
+Now it takes just eight minutes.
+
+00:02:47.227 --> 00:02:49.631
+The machine tastes this morning's batch.
+
+00:02:49.281 --> 00:02:51.839
+But at night, the server bakes another one.
+
+00:02:51.489 --> 00:02:54.149
+You taste one cake, and sell a different one.
+
+00:02:55.419 --> 00:02:58.030
+So sell the very batch you tasted.
+
+00:02:57.680 --> 00:03:01.421
+Box it once, put a number on it, and store it away.
+
+00:03:01.071 --> 00:03:03.416
+Everywhere uses that same box.
+
+00:03:04.686 --> 00:03:08.881
+Put the tools in the box too, and it runs the same wherever you open it.
+
+00:03:08.531 --> 00:03:09.896
+That's a container.
+
+00:03:11.571 --> 00:03:14.625
+Still, some things only break in the real shop.
+
+00:03:14.275 --> 00:03:16.006
+So open a practice shop.
+
+00:03:15.656 --> 00:03:19.170
+It's exactly like the real one, just without customers.
+
+00:03:20.980 --> 00:03:24.198
+Then someone leaves a password right there in the book.
+
+00:03:23.848 --> 00:03:26.649
+Minutes later, a stranger has read every order.
+
+00:03:27.919 --> 00:03:30.600
+Once it's out, change the lock first.
+
+00:03:30.250 --> 00:03:33.183
+From now on, the book only names the key.
+
+00:03:32.833 --> 00:03:35.010
+The real key stays in a safe.
+
+00:03:36.685 --> 00:03:38.529
+The team is now thirty people.
+
+00:03:38.179 --> 00:03:43.061
+They release once a month, with eighty changes at once, and every time it's an all-nighter.
+
+00:03:44.331 --> 00:03:48.752
+It sounds backwards, but the scarier it is, the more often you should do it.
+
+00:03:48.402 --> 00:03:49.770
+A little at a time.
+
+00:03:49.420 --> 00:03:52.287
+If something breaks, you know right away where.
+
+00:03:53.422 --> 00:03:56.961
+Every version stands ready, just waiting for someone to press the button.
+
+00:03:56.611 --> 00:03:58.447
+That's continuous delivery, or CD.
+
+00:03:58.097 --> 00:04:01.330
+And once you trust the tasting machine, you can remove the button.
+
+00:04:03.140 --> 00:04:06.406
+Then version fifty eight breaks the pay button.
+
+00:04:06.056 --> 00:04:08.702
+Two hundred orders lost every minute.
+
+00:04:08.352 --> 00:04:10.005
+What do you do first?
+
+00:04:11.950 --> 00:04:14.079
+Don't go hunting for the bug.
+
+00:04:13.729 --> 00:04:18.497
+If the new batch is too salty, put the old batch back out for customers.
+
+00:04:18.147 --> 00:04:21.135
+Then sit down and work out what went wrong.
+
+00:04:20.785 --> 00:04:22.239
+That's a rollback.
+
+00:04:23.509 --> 00:04:26.169
+The order book is harder to roll back.
+
+00:04:25.819 --> 00:04:28.722
+So to change it, add the new column first.
+
+00:04:28.372 --> 00:04:32.066
+Use both for a while, and only then delete the old one.
+
+00:04:33.741 --> 00:04:37.957
+With every release, the shop closes for two minutes, because all three machines stop at once.
+
+00:04:39.227 --> 00:04:42.440
+You change light bulbs one at a time, and the house stays lit.
+
+00:04:42.090 --> 00:04:44.749
+When this machine is healthy, move on to the next.
+
+00:04:46.424 --> 00:04:49.162
+Some bugs only show up with real customers.
+
+00:04:50.162 --> 00:04:54.247
+So out of every hundred customers, invite five to taste it first.
+
+00:04:53.897 --> 00:04:54.764
+All good?
+
+00:04:54.414 --> 00:04:55.453
+Invite more.
+
+00:04:55.103 --> 00:04:55.970
+Not good?
+
+00:04:55.620 --> 00:04:58.556
+Stop, and the other ninety five never notice.
+
+00:05:00.231 --> 00:05:03.565
+If a dish takes six weeks to finish, keep the lid on.
+
+00:05:03.214 --> 00:05:06.548
+It sits on the counter, and opens when the day comes.
+
+00:05:08.358 --> 00:05:09.995
+But serving it isn't the end.
+
+00:05:09.645 --> 00:05:15.589
+The new version makes the page four times slower, and it takes fifty minutes, and a call from a customer, for you to find out.
+
+00:05:16.859 --> 00:05:19.433
+So watch the customers' faces as they eat.
+
+00:05:19.083 --> 00:05:22.451
+Put in a gauge, and compare the new version with the old.
+
+00:05:22.101 --> 00:05:24.516
+If it's worse, it rolls back by itself.
+
+00:05:26.191 --> 00:05:29.652
+A hundred people now, and a thief is watching the back door.
+
+00:05:29.302 --> 00:05:33.229
+It hides in something you bought, or swaps the box in your storeroom.
+
+00:05:34.499 --> 00:05:36.537
+So check everything you buy.
+
+00:05:36.187 --> 00:05:39.733
+A repair worker gets a card that opens just one door.
+
+00:05:39.383 --> 00:05:41.180
+And the box gets a seal.
+
+00:05:40.830 --> 00:05:43.290
+If the seal is torn, don't sell it.
+
+00:05:45.235 --> 00:05:46.635
+Three hundred people.
+
+00:05:46.285 --> 00:05:50.036
+Two drafts, and each one tastes fine alone, but together they break.
+
+00:05:51.306 --> 00:05:55.411
+It's like an elevator that weighs again each time someone steps in.
+
+00:05:55.061 --> 00:05:58.213
+Line up to merge, and the shared book stays clean.
+
+00:05:59.888 --> 00:06:03.245
+At two in the morning, someone fixes a server by hand, and forgets about it.
+
+00:06:04.245 --> 00:06:06.088
+So let the book be the original.
+
+00:06:05.738 --> 00:06:08.560
+A robot compares the shop with the book all day long.
+
+00:06:08.210 --> 00:06:10.659
+Wherever they differ, it pulls the shop back.
+
+00:06:12.469 --> 00:06:14.981
+How do you know this pipeline is any good?
+
+00:06:14.631 --> 00:06:16.320
+Just look at four numbers.
+
+00:06:15.970 --> 00:06:20.594
+How often you release, and once it's written, how long it takes to reach customers.
+
+00:06:20.244 --> 00:06:24.558
+Out of ten releases, how many break, and when one does, how fast you recover.
+
+00:06:26.368 --> 00:06:29.984
+Look back at the whole journey, and it's one way of thinking, over and over.
+
+00:06:30.849 --> 00:06:32.409
+Take small steps.
+
+00:06:32.059 --> 00:06:33.832
+Find mistakes early.
+
+00:06:33.482 --> 00:06:35.754
+And always have a way back.
+
+00:06:36.889 --> 00:06:39.104
+But every block has a price.
+
+00:06:38.754 --> 00:06:41.235
+More tests, and you wait longer.
+
+00:06:40.885 --> 00:06:43.500
+More reviewers, and you slow down.
+
+00:06:44.635 --> 00:06:47.089
+So don't build it all at once.
+
+00:06:46.739 --> 00:06:48.702
+Start with one command.
+
+00:06:48.352 --> 00:06:52.279
+Then ask: in your last release, what hurt the most?
+
+00:06:54.224 --> 00:06:55.785
+Now it's your turn.
+
+00:06:55.435 --> 00:06:58.207
+Try explaining it to a seven year old.
+
+00:06:57.857 --> 00:07:00.311
+If you can, you've understood it.

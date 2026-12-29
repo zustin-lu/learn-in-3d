@@ -4,26 +4,26 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'A plane has two pilots. If the captain passes out, the copilot flies on. And a copy of the logbook is kept on the ground, in case someone tears the wrong page.',
   kid: ['With a copilot on board, why keep a copy on the ground?',
-    ['Because the copilot copies exactly. If the book is wiped by mistake, theirs is wiped too.', '“They copy even the mistakes!”'],
+    ['Because the copilot copies exactly. Wipe your book by mistake and theirs goes too.', '“They copy even the mistakes!”'],
     ['Because replication copies DELETE commands too, you still need backups to restore.', '“What\'s a back-up?” Correct, but Na can\'t see the danger yet. Tell about wiping the book by mistake.'],
     ['No need. With a copilot sitting ready, you\'re safe in every case.', '“What if both books get wiped?” Exactly, then the copilot can\'t save you.']],
   gaps: [
     ['How do you know the captain really passed out and didn\'t just sneeze?', 'Only several unanswered check-ins count. Rush it, and two pilots may fight over the controls.', 'Pick “With copilot”, then press “Captain faints”.'],
     ['If you copy the book nightly and lose it at noon tomorrow?', 'You lose everything from last night to noon. Copy more often, lose less.', 'Drag “Copy every”, then press “Wipe by mistake”.'],
-    ['How do you know a backup works?', 'Take it out and try reading it. If you never have, treat it as if you have none.'],
+    ['How do you know a spare copy works?', 'Take it out and try reading it. If you never have, treat it as if you have none.'],
   ],
-  when: ['Main database, load balancer: if it dies, everything stops', 'You promise 99.9% uptime or more', 'Data must never be lost'],
+  when: ['Primary database, load balancer: if one goes down, everything stops', 'You promise 99.9% uptime or more', 'Data must never be lost'],
   cost: ['Paying for a server that just waits', 'Copy lag loses the last few seconds of data', 'Both machines think they\'re primary (split-brain)'],
   numbers: [['Automatic failover', '~30–120 seconds'], ['Yearly downtime allowed at 99.9%', '~8.8 hours'], ['99.99%', '~53 minutes']],
-  say: 'The primary has a standby in another zone and fails over on lost heartbeats. The goal is an RTO of about 1–2 minutes and near-zero RPO with synchronous copying. I still back up daily and keep logs, since a replica can\'t undo a bad delete.',
+  say: 'The primary has a standby in another zone that takes over when the heartbeats stop. The goal is an RTO of about 1–2 minutes and near-zero RPO with synchronous copying. I still back up daily and keep logs, since a replica can\'t undo a bad delete.',
   deep: [
     ['How are RTO and RPO different?', 'RTO: how long until you\'re back up. RPO: how much recent data you may lose. These two numbers drive the cost.'],
-    ['With a replica, why back up?', 'A bad delete or corrupted data copies to the replica right away. Only backups plus archived logs (PITR) can go back to just before it.'],
+    ['If you have a replica, why back up?', 'A bad delete or corrupted data copies to the replica right away. Only backups plus archived logs (PITR) can go back to just before it.'],
     ['What is split-brain, and how do you avoid it?', 'A network break makes both machines act as primary. Avoid it with majority voting and fencing: block the old one before promoting the new.'],
   ],
   quiz: [
     { q: 'Someone ran a DELETE with no WHERE. What saves you?', a: ['Read replica', 'A synchronous standby', 'A point-in-time backup'], ok: 2, why: 'The other two copy the delete too. Backups with logs can go back to just before it.' },
-    { q: 'Backups run at midnight, the server dies at 6 pm, no replica. Real RPO?', a: ['About 18 hours of data', 'About 24 minutes of data', 'No data is lost at all'], ok: 0, why: 'Everything written since the last backup is gone: midnight to 6 pm.' },
+    { q: 'Backups run at midnight, the server is lost at 6 pm, and there\'s no replica. What\'s the real RPO?', a: ['About 18 hours of data', 'About 24 minutes of data', 'No data is lost at all'], ok: 0, why: 'Everything written since the last backup is gone: midnight to 6 pm.' },
     { q: 'Why is a health check that trips at 200 ms a bad idea?', a: ['It uses too much disk', 'Network blips trigger failover', 'The standby can\'t copy in time'], ok: 1, why: 'Needless failovers cause outages and invite split-brain. Usually you wait for several misses in a row.' },
   ],
 

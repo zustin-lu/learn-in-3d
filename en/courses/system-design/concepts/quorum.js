@@ -7,7 +7,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Five friends keep five price books. To change a price, wait for three to nod. To check the price, ask any three, and at least one of them knows the new one.',
   kid: ['Why does telling three and asking three always work?',
-    ['Because three plus three is six, but there are only five friends, so one overlaps.', '“I counted on my fingers, it\'s true!”'],
+    ['Three plus three is six, but there are only five friends. One overlaps.', '“I counted on my fingers, it\'s true!”'],
     ['Because W + R > N, the write quorum and read quorum always overlap.', '“What grade is W plus R?” Correct, but Na needs real numbers. Try counting: three, three, five.'],
     ['Because the book keepers tell each other right away, so everyone knows.', '“What if one of them is asleep?” News always arrives a bit late, so you can\'t rely on them telling each other.']],
   gaps: [
@@ -15,9 +15,9 @@ export default {
     ['What if two of them fall asleep?', 'Three are left, still enough to tell and ask. If three sleep, you just wait.', 'Press “Add a sleeper”.'],
     ['If you hear two prices, who do you trust?', 'The book with the higher edit number. Each price change bumps the number.'],
   ],
-  when: ['Data with many copies that must be read correctly', 'You want writes to survive a few dead machines', 'Cassandra: pick W, R per request (DynamoDB doesn\'t)'],
+  when: ['Data with many copies that must be read correctly', 'You want writes to survive a few machines going down', 'Cassandra: pick W, R per request (DynamoDB doesn\'t)'],
   cost: ['The bigger W or R, the slower', 'With too few awake, you can\'t write or read', 'You still need versions to know which is newer'],
-  numbers: [['Common setup', 'N3 W2 R2'], ['N = 3 survives', '1 dead machine'], ['N = 5 survives', '2 dead machines']],
+  numbers: [['Common setup', 'N3 W2 R2'], ['N = 3 survives', '1 machine down'], ['N = 5 survives', '2 machines down']],
   say: 'I keep 3 copies, write to 2 and read from 2. Since 2 + 2 > 3, every read hits at least one new copy, and losing one machine is fine.',
   deep: [
     ['How do strong and eventual consistency differ?', 'Strong: after a write, every read sees it. Eventual: copies match after a while, but it\'s faster. Likes are fine with eventual. DynamoDB lets you pick per read.'],
@@ -26,8 +26,8 @@ export default {
   ],
   quiz: [
     { q: 'N = 3. Which pair guarantees reads see the newest copy?', a: ['W = 1, R = 2', 'W = 2, R = 2', 'W = 1, R = 1'], ok: 1, why: '2 + 2 = 4 > 3, so the write group and read group always share at least one copy.' },
-    { q: 'A system reads a lot, rarely writes, and must read correctly. What with N = 3?', a: ['W = 1, R = 3', 'W = 3, R = 1', 'W = 1, R = 1'], ok: 1, why: 'Reading 1 copy is fastest. Writing all 3 is slower but rare. The catch: one dead machine blocks writes.' },
-    { q: 'N = 5, W = 3, R = 3. Two machines die at once. What happens?', a: ['Writes and reads stay correct', 'Writes work but reads go wrong', 'Both writes and reads stop'], ok: 0, why: '3 are alive, just enough for W = 3 and R = 3. One more death and you must stop.' },
+    { q: 'A system reads a lot, rarely writes, and must read correctly. What do you pick with N = 3?', a: ['W = 1, R = 3', 'W = 3, R = 1', 'W = 1, R = 1'], ok: 1, why: 'Reading 1 copy is fastest. Writing all 3 is slower but rare. The catch: one machine down blocks writes.' },
+    { q: 'N = 5, W = 3, R = 3. Two machines go down at once. What happens?', a: ['Writes and reads stay correct', 'Writes work but reads go wrong', 'Both writes and reads stop'], ok: 0, why: '3 are still up, just enough for W = 3 and R = 3. Lose one more and you have to stop.' },
   ],
 
   demo(k) {

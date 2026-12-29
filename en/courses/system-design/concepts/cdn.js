@@ -24,7 +24,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The toy is all the way in America, and shipping takes forever. So a store near your home keeps a few in stock. Go there and you get it right away.',
   kid: ['Why not just make the computer run faster?',
-    ['Because the delay comes from distance, not the computer. To be fast, move it closer.', '“Even if I run super fast, I can\'t get to America in time!”'],
+    ['The delay comes from distance, not the computer. So you move it closer.', '“Even if I run super fast, I can\'t get to America in time!”'],
     ['Because latency depends on physical distance, so you need edges near users.', '“What\'s latency?” Correct, but Na can\'t follow. Just say: a long road takes a long time.'],
     ['Because faster computers get too hot, so people slow them down on purpose.', '“So buy a fan for it?” No. The computer is already fast. Only the road is long.']],
   gaps: [
@@ -35,15 +35,15 @@ export default {
   when: ['Users in many countries or far from the origin', 'Images, video, CSS, JS: the same for everyone', 'Downloads spike during an event'],
   cost: ['After you edit the original, edges serve the old one for a while', 'Personal pages can hardly be cached', 'You pay for the data sent out'],
   numbers: [['Vietnam to the US and back', '~200 ms'], ['To a nearby edge', '~20–40 ms']],
-  say: 'With users in Asia and the origin in the US, each round trip takes about 200 ms. I put a CDN in front of static files, with a hash in each file name, so I can cache for a long time and still ship new versions at once.',
+  say: 'With users in Asia and the origin in the US, each round trip takes about 200 ms. I put a CDN in front of static files, with a hash in each file name, so I can cache for a long time and still ship new versions right away.',
   deep: [
-    ['Updating a file without serving the old one?', 'Put a content hash in the file name (app.3f9a.js) and cache it for a long time. New content means a new name, so no purge needed.'],
+    ['How do you update a file without serving the old one?', 'Put a content hash in the file name (app.3f9a.js) and cache it for a long time. New content means a new name, so no purge needed.'],
     ['Pull CDN vs push CDN?', 'Pull: the edge fetches from the origin the first time someone asks. Push: you upload files ahead of time. Most use pull because it\'s simple.'],
     ['How does a CDN help dynamic content?', 'Users do the TLS handshake with a nearby edge, which reaches the origin over good routes on open connections. It also absorbs DDoS.'],
   ],
   quiz: [
-    { q: 'You just changed logo.png on the origin, but users still see the old one. Most reliable fix?', a: ['Ask every user to clear their browser cache', 'Name the file by content, like logo.8c1f.png', 'Turn the CDN off for a day so it forgets'], ok: 1, why: 'A new name is a new cache key, so no edge has an old copy under it.' },
-    { q: 'Which content suits a CDN best?', a: ['Each user\'s private wallet balance', 'Each customer\'s unfinished cart', 'Product photos that look the same to all'], ok: 2, why: 'One file for everyone, read a lot, rarely changed: a very high hit rate.' },
+    { q: 'You just changed logo.png on the origin, but users still see the old one. What\'s the most reliable fix?', a: ['Ask every user to clear their browser cache', 'Name the file by content, like logo.8c1f.png', 'Turn the CDN off for a day so it forgets'], ok: 1, why: 'A new name is a new cache key, so no edge has an old copy under it.' },
+    { q: 'Which content suits a CDN best?', a: ['Each user\'s private wallet balance', 'Each customer\'s unfinished cart', 'Product photos that are the same for all'], ok: 2, why: 'One file for everyone, read a lot, rarely changed: a very high hit rate.' },
     { q: 'The first user in Sydney loads an image via a pull CDN. What happens?', a: ['The edge fetches from the origin, fast after that', 'It\'s fast, since every edge already has it', 'The user must pick the nearest server'], ok: 0, why: 'The first request is a miss and still slow. From the second one on, the edge answers right away.' },
   ],
 

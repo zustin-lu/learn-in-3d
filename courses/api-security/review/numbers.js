@@ -1,0 +1,13 @@
+import { html } from 'app/ui/bits.js';
+import { useNums } from 'app/review/numbers.js';
+
+// Thang log, đơn vị: giây.
+const LIFE = [['Mã 6 số trong app xác thực (TOTP)', 30, '30 giây'], ['Tin webhook cũ quá thì bỏ', 300, '~5 phút'], ['Mã ủy quyền OAuth, dùng một lần', 600, 'tối đa ~10 phút'], ['Vé gọi API (access token)', 900, '5 tới 15 phút'], ['Phiên trang quản trị, để yên không bấm', 900, '2 tới 15 phút'], ['Liên kết đặt lại mật khẩu, dùng một lần', 3600, '15 phút tới 1 giờ'], ['Idempotency key', 86400, '~24 giờ'], ['Phiếu đổi vé (refresh token)', 1209600, 'vài ngày tới vài tuần'], ['Chứng chỉ TLS, từ 15/3/2029', 4060800, 'tối đa 47 ngày'], ['Chứng chỉ TLS, cấp trước 15/3/2027', 17280000, 'tối đa 200 ngày'], ['Trình duyệt nhớ chỉ đi HTTPS (HSTS)', 63072000, '1 tới 2 năm']];
+const CODES = [['Tạo xong một lượt thuê', '201 + Location'], ['Việc lâu: đã nhận, sẽ làm sau', '202'], ['Bản khách đang cầm vẫn mới', '304'], ['Phiếu hỏng, không đọc nổi', '400'], ['Chưa đăng nhập, hoặc vé hết hạn', '401'], ['Biết là ai, nhưng không được làm', '403'], ['Không có, hoặc không muốn lộ là có', '404'], ['Đụng nhau: ngăn vừa có người thuê', '409'], ['Sửa trên bản cũ, If-Match không khớp', '412'], ['Đọc được, nhưng ngày trả trước ngày thuê', '422'], ['Bắt buộc có If-Match mà khách quên', '428'], ['Gọi quá số lượt', '429 + Retry-After'], ['Máy mình hỏng, không phải lỗi khách', '500'], ['Quá tải, đang bảo trì', '503 + Retry-After'], ['Cổng chờ dịch vụ phía sau quá lâu', '504']];
+const MATH = [['Mã 6 số có bao nhiêu khả năng?', '10⁶ = 1 triệu'], ['Mã đó đứng yên, bị đoán 100 lần/giây mà không đếm lượt: bao lâu thì 50% là trúng?', '~1,4 giờ'], ['Sai 5 lần thì hủy mã: cơ hội trúng?', '0,0005%'], ['Mã phiên 64 bit, 100 nghìn phiên đang mở, bị đoán 10 nghìn lần/giây: trung bình bao lâu thì trúng?', '~585 năm'], ['Chỉnh cho mỗi lần băm mật khẩu tốn 0,1 giây CPU, có 50 lượt đăng nhập/giây: mất mấy nhân?', '0,1 × 50 = 5'], ['Bị dồn 1.000 lượt/giây thì sao? Vì vậy phải đếm lượt trước khi băm.', '100 nhân'], ['Vé sống 15 phút, 100 nghìn người đang dùng: đổi vé bao nhiêu lượt?', '~110/giây']];
+export function Numbers() {
+  const { chart, list, head } = useNums();
+  return html`<section class="rv-nums">${head('Bảng cần nhớ', 'Che đáp án để đoán')}
+    <p class="hint">Mức hay dùng để chốt nhanh trên bảng trắng. Hệ thống của bạn có thể chọn khác, miễn nói được vì sao.</p>
+    <div class="rv-cols"><div><h3>Thứ gì sống bao lâu</h3><p class="hint">Thanh dài thêm một ô là lâu gấp 10 lần.</p>${chart(LIFE, 1, 1e8)}</div><div><h3>Chuyện này trả mã nào</h3>${list(CODES)}</div></div><h3>Tính nhẩm</h3>${list(MATH)}</section>`;
+}

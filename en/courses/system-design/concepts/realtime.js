@@ -13,7 +13,7 @@ export default {
     ['What if the tube breaks?', 'Reconnect, then ask “anything since it broke?” so no mail is missed.'],
     ['What if you only need to hear news, not send any?', 'Then a one-way loudspeaker is enough, simpler than a two-way tube.'],
   ],
-  when: ['Chat, games, both sides sending: WebSocket', 'Notifications, price boards, courier tracking (one-way): SSE', 'Changes every few minutes: polling is enough'],
+  when: ['Chat, games, both sides sending: WebSocket', 'Notifications, price boards, delivery tracking (one-way): SSE', 'Changes every few minutes: polling is enough'],
   cost: ['Each user holds a connection, using server RAM', 'You must know which server each user is on', 'After a drop you must reconnect and resend messages'],
   numbers: [['Connections per server', '~50–100 thousand'], ['Message delay', '~50–100 ms'], ['Keepalive ping interval', '~30 seconds']],
   say: 'Chat needs both directions, so I use WebSocket. Each gateway holds about 50,000 connections, Redis stores who\'s on which server, and messages cross servers via pub/sub.',

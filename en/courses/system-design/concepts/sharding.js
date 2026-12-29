@@ -14,28 +14,28 @@ export default {
   map: [['One drawer', 'Shard'], ['The label on each folder', 'Shard key'], ['The rule for picking a cabinet', 'Hash function'], ['Carrying files to a new cabinet', 'Rebalancing']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Too many files for one cabinet. So split them across several by the last digit of the customer ID. Need a file? The ID says which cabinet to open, no digging through all.',
-  kid: ['If you buy another cabinet, must everything be re-sorted?',
+  kid: ['If you buy another cabinet, do you have to re-sort everything?',
     ['Split it cleverly and only a few move to the new one, the rest stay put.', '“Phew! I hate cleaning my room.”'],
     ['With consistent hashing, each new node only moves a few keys.', '“What\'s hashing?” Right method, but Na can\'t tell what moves. Talk about cabinets and files.'],
     ['You always have to dump everything out and re-sort from scratch, no other way.', '“Every new cabinet means moving house?” Only if you split clumsily. There\'s a way to move just a few.']],
   gaps: [
     ['What if you want to count all the files?', 'Open every cabinet and add them up, so it\'s much slower.'],
     ['What if one person is famous and everyone looks up their file?', 'That cabinet gets crammed while others sit empty. Split it just for them.', 'Press “Celebrity”.'],
-    ['How much do you carry when adding a cabinet?', 'With remainder splitting, nearly everything. Arranged in a circle, just one slice.', 'Compare “Modulo % N” and “Hash ring”, pressing “Add cabinet”.'],
+    ['How much do you carry when adding a cabinet?', 'If you split by remainder, nearly everything. If the cabinets sit in a circle, just one slice.', 'Compare “Modulo % N” and “Hash ring”, pressing “Add cabinet”.'],
   ],
-  when: ['Data or writes exceed what one machine can handle', 'You\'ve tried indexes, cache and replicas, still jammed', 'There\'s a key that splits evenly, like user_id'],
+  when: ['Data or writes exceed what one machine can handle', 'You\'ve tried indexes, cache and replicas, and it\'s still jammed', 'There\'s a key that splits evenly, like user_id'],
   cost: ['Queries hitting many shards are slow and hard', 'JOINs and transactions across shards are painful', 'A wrong shard key is very costly to fix'],
   numbers: [['% N, adding a 5th cabinet: must move', '~80%'], ['Ring with virtual nodes, adding a 5th: must move', '~20%'], ['Virtual nodes per server', '~100–200']],
   say: 'I shard only when one machine can\'t keep up with writes. I pick user_id as the shard key since queries are almost always by user, and use consistent hashing so adding a server moves only about 1/N of the data.',
   deep: [
     ['How do you pick a shard key?', 'Many distinct values, even spread, and in most queries. Avoid dates: all of today\'s writes pile into one shard.'],
-    ['What are virtual nodes for?', 'Each server sits at hundreds of points on the ring, not one, so load is more even, and a dead server\'s share spreads across many.'],
-    ['A celebrity overheats a whole shard?', 'Cache that key, or add a suffix to split it across shards and merge on read.'],
+    ['What are virtual nodes for?', 'Each server sits at hundreds of points on the ring, not one, so load is more even, and if a server goes down its share spreads across many others.'],
+    ['What if one celebrity overheats a whole shard?', 'Cache that key, or add a suffix to split it across shards and merge on read.'],
   ],
   quiz: [
     { q: '4 servers, chosen by remainder: customer ID % 4. Add a 5th, switch to % 5. What happens?', a: ['Only about 1/5 of the data moves', 'No data needs to move', 'About 80% of the data moves'], ok: 2, why: 'Change the divisor and nearly every remainder changes. Consistent hashing puts servers on a ring, so a new one only takes part of its neighbor\'s share.' },
     { q: 'A chat app, the query is always “messages in room X”. Best shard key?', a: ['Chat room ID', 'Message date', 'Message type'], ok: 0, why: 'By room, each query touches one shard. By date, all writes pile into today\'s shard.' },
-    { q: 'A 20 GB table, slow queries from a missing index. What first?', a: ['Split into 8 shards', 'Add the index, then measure', 'Move it all to NoSQL'], ok: 1, why: 'Sharding is the last resort. 20 GB is tiny for one machine.' },
+    { q: 'A 20 GB table has slow queries from a missing index. What do you do first?', a: ['Split into 8 shards', 'Add the index, then measure', 'Move it all to NoSQL'], ok: 1, why: 'Sharding is the last resort. 20 GB is tiny for one machine.' },
   ],
 
   demo(k) {

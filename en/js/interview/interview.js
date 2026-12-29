@@ -17,9 +17,9 @@ export function Interview() {
   if (id === FREE) return html`<main class="iv"><header class="iv-top"><button class="iconbtn" aria-label="Back to the list" onClick=${() => pick(null)}><${Icon} n="back" /></button><b class="iv-name">Free whiteboard</b><${Clock} /></header><${Draw} id=${FREE} /></main>`;
   const p = PROBLEMS.find(x => x.id === id); if (p) return html`<${Session} key=${id} p=${p} r=${s.iv[id] || {}} close=${() => pick(null)} open=${pick} />`;
   const done = PROBLEMS.filter(x => (s.iv[x.id]?.best || 0) >= 70).length;
-  return html`<main class="page"><h1>Interview room</h1><p class="lead">Pick a problem and do it for real: ask, estimate, draw, defend. ${done ? `You have ${done} of ${PROBLEMS.length} problems down.` : 'Start with an easy one.'}</p>
+  return html`<main class="page"><h1>Interview room</h1><p class="lead">Pick a problem and do it for real: ask, estimate, draw, defend. ${done ? `Problems done: ${done} of ${PROBLEMS.length}.` : 'Start with an easy one.'}</p>
     <button class="iv-free" onClick=${() => pick(FREE)}><${Icon} n="board" s=${26} /><span><b>Free whiteboard</b>Draw any system you like, no scoring.</span><${Icon} n="next" /></button>
-    <ul class="iv-grid">${LIST.map(x => { const b = s.iv[x.id]?.best || 0, going = s.iv[x.id]?.step > 0; return html`<li key=${x.id}><button class="iv-card" onClick=${() => pick(x.id)}><${Pic} d=${x.ic} c=${COLOR[x.level]} s=${26} /><span class="iv-cn">${x.name}</span><span class="iv-ct">${x.tests}</span><span class="iv-cf"><em class=${'iv-l' + x.level}>${LEVEL[x.level]}</em>${b ? html`<b>${b} points</b>` : going ? html`<b>In progress</b>` : null}</span></button></li>`; })}</ul></main>`;
+    <ul class="iv-grid">${LIST.map(x => { const b = s.iv[x.id]?.best || 0, going = s.iv[x.id]?.step > 0; return html`<li key=${x.id}><button class="iv-card" onClick=${() => pick(x.id)}><${Pic} d=${x.ic} c=${COLOR[x.level]} s=${26} /><span class="iv-cn">${x.name}</span><span class="iv-ct">${x.tests}</span><span class="iv-cf"><em class=${'iv-l' + x.level}>${LEVEL[x.level]}</em>${b ? html`<b>Score: ${b}</b>` : going ? html`<b>In progress</b>` : null}</span></button></li>`; })}</ul></main>`;
 }
 function Clock({ step }) {
   const [t0, put] = useState(clock0), setT0 = v => { clock0 = v; put(v); }, [now, setNow] = useState(Date.now());
@@ -47,11 +47,11 @@ function AskStep({ p, r, next }) {
   const ask = i => { const a = [...asked, i]; sfx(p.ask[i][1] ? 'pop' : 'bad'); save(p.id, x => { x.asked = a; if (a.length === 4) x.askDone = true; }); if (a.length === 4) finish(a); };
   const good = asked.filter(i => p.ask[i][1]).length, missed = rows.filter(i => p.ask[i][1] && !asked.includes(i));
   return html`<h1>Don't draw yet, ask first</h1><div class="iv-chat"><p class="iv-them">${p.brief}</p>${asked.map(i => html`<p class="iv-me" key=${'q' + i}>${p.ask[i][0]}</p><p class=${cx('iv-them', !p.ask[i][1] && 'waste')} key=${'a' + i}>${p.ask[i][2]}${!p.ask[i][1] && html`<b>That question was wasted</b>`}</p>`)}</div>
-    ${!done ? html`<h2>${asked.length ? `${left} questions left` : 'You get 4 questions. What do you ask first?'}</h2><div class="opts">${rows.filter(i => !asked.includes(i)).map(i => html`<button class="opt" key=${i} onClick=${() => ask(i)}>${p.ask[i][0]}</button>`)}</div>
-      ${asked.length > 0 && html`<button class="btn soft" onClick=${() => { save(p.id, x => { x.askDone = true; }); finish(asked); }}>Done asking, lock the requirements</button>`}`
-      : html`<div class=${cx('why', good >= 3 ? 'good' : 'bad')}><b>${good} of 4 were the right questions.</b> ${good === 4 ? 'Exactly the ones that change the design.' : 'A question is worth asking when a different answer would change the design.'}</div>
+    ${!done ? html`<h2>${asked.length ? `Questions left: ${left}` : 'You get 4 questions. What do you ask first?'}</h2><div class="opts">${rows.filter(i => !asked.includes(i)).map(i => html`<button class="opt" key=${i} onClick=${() => ask(i)}>${p.ask[i][0]}</button>`)}</div>
+      ${asked.length > 0 && html`<button class="btn soft" onClick=${() => { save(p.id, x => { x.askDone = true; }); finish(asked); }}>Done asking, lock in the requirements</button>`}`
+      : html`<div class=${cx('why', good >= 3 ? 'good' : 'bad')}><b>Right questions: ${good} of 4.</b> ${good === 4 ? 'Exactly the ones that change the design.' : 'A question is worth asking when a different answer would change the design.'}</div>
       ${missed.length > 0 && html`<h2>Questions you missed</h2>${missed.map(i => html`<details class="deep" key=${i}><summary>${p.ask[i][0]}</summary><p>${p.ask[i][2]}</p></details>`)}`}
-      <h2>Agreed requirements</h2><div class="iv-scope"><div><b>In scope</b><ul class="yes">${p.scope.yes.map(t => html`<li key=${t}><${Icon} n="check" s=${18} />${t}</li>`)}</ul></div><div><b>Out of scope</b><ul class="iv-out">${p.scope.no.map(t => html`<li key=${t}><${Icon} n="x" s=${18} />${t}</li>`)}</ul></div><div><b>Must achieve</b><ul class="yes">${p.scope.quality.map(t => html`<li key=${t}><${Icon} n="bolt" s=${18} />${t}</li>`)}</ul></div></div><div class="iv-next">${next}</div>`}`;
+      <h2>Agreed requirements</h2><div class="iv-scope"><div><b>In scope</b><ul class="yes">${p.scope.yes.map(t => html`<li key=${t}><${Icon} n="check" s=${18} />${t}</li>`)}</ul></div><div><b>Out of scope</b><ul class="iv-out">${p.scope.no.map(t => html`<li key=${t}><${Icon} n="x" s=${18} />${t}</li>`)}</ul></div><div><b>Targets</b><ul class="yes">${p.scope.quality.map(t => html`<li key=${t}><${Icon} n="bolt" s=${18} />${t}</li>`)}</ul></div></div><div class="iv-next">${next}</div>`}`;
 }
 
 // 4. Vẽ
@@ -80,15 +80,15 @@ function Draw({ id, p, next }) {
       ${!sample && st.from ? html`<p class="iv-tip on" role="status">Tap the target block to connect. Tap an empty spot to cancel.</p>` : !sample && st.mode === 'link' ? html`<p class="iv-tip on">${LINK}</p>` : !sample && ref && html`<p class="iv-tip"><span><b>${kind.n}</b> ${ref.gist}</span><a href=${'#c-' + kind.ref}>See the model</a></p>`}
     </section>
     ${res && html`<${Result} res=${res} close=${() => setRes(null)} sample=${() => { setSample(true); if (matchMedia('(max-aspect-ratio:9/10)').matches) setRes(null); }} next=${next} />`}
-    ${wipe && html`<${Ask} text="Remove every block and line from the board? Undo still brings them back." yes="Clear the board" onYes=${() => bd.current.clear()} onNo=${() => setWipe(false)} />`}</div>`;
+    ${wipe && html`<${Ask} text="Remove every block and line from the board? Undo will still bring them back." yes="Clear the board" onYes=${() => bd.current.clear()} onNo=${() => setWipe(false)} />`}</div>`;
 }
 function Result({ res, close, sample, next }) {
   const [open, setOpen] = useState({}), miss = res.items.filter(i => !i.ok), ok = res.items.filter(i => i.ok);
   useEffect(() => setOpen({}), [res]);
   return html`<aside class="iv-res" aria-label="Result"><button class="iconbtn" aria-label="Close the result" onClick=${close}><${Icon} n="x" /></button>
-    <p class="iv-big" role="status"><b>${res.score}</b><span>${res.score >= 90 ? 'Draw it like this and you can walk up to the board with confidence.' : res.score >= 60 ? 'The frame is solid, with a few gaps left.' : 'Some main blocks are missing. Read the questions, fix the gaps, then check again.'}</span></p>
+    <p class="iv-big" role="status"><b>${res.score}</b><span>${res.score >= 90 ? 'Draw it like this and you can walk up to the board with confidence.' : res.score >= 60 ? 'The outline is solid, with a few gaps left.' : 'Some key blocks are missing. Read the questions, fix the gaps, then check again.'}</span></p>
     ${miss.length > 0 && html`<h2>The interviewer will ask</h2>${miss.map(i => html`<div class="iv-miss" key=${i.label}><p>${i.hint}</p>${open[i.label] ? html`<div class="iv-ans"><b>${i.label}.</b> ${i.ans} ${byId[i.ref] && html`<a href=${'#c-' + i.ref}>See the model: ${byId[i.ref].vi}</a>`}</div>` : html`<button class="iv-show" onClick=${() => setOpen(o => ({ ...o, [i.label]: 1 }))}>I give up, show the answer</button>`}</div>`)}`}
-    ${res.warn.length > 0 && html`<h2>To review</h2><ul class="no">${res.warn.map(w => html`<li key=${w.t}><${Icon} n="alert" s=${18} />${w.t}</li>`)}</ul>`}
+    ${res.warn.length > 0 && html`<h2>Take another look</h2><ul class="no">${res.warn.map(w => html`<li key=${w.t}><${Icon} n="alert" s=${18} />${w.t}</li>`)}</ul>`}
     ${ok.length > 0 && html`<h2>Covered</h2><ul class="yes">${ok.map(i => html`<li key=${i.label}><${Icon} n="check" s=${18} />${i.label}</li>`)}</ul>`}
     <div class="iv-rf"><button class="btn soft" onClick=${sample}>See the sample answer</button><button class="btn main" onClick=${next}>Deep dive<${Icon} n="next" s=${18} /></button></div></aside>`;
 }
@@ -106,10 +106,10 @@ function Sum({ p, r, go, open }) {
   const parts = r.parts || {}, t = total(r), pct = k => (parts[k] || 0) / MAX[k], worst = PART.map(([k, n], i) => [pct(k), n, i]).sort((a, b) => a[0] - b[0])[0], best = PART.map(([k, n]) => [pct(k), n]).sort((a, b) => b[0] - a[0])[0];
   const refs = useMemo(() => { let b = null; try { b = JSON.parse(r.board || 'null'); } catch { /* nháp hỏng thì coi như trống */ } return [...new Set(grade(p, b).items.filter(i => !i.ok).map(i => i.ref))].filter(x => byId[x]).slice(0, 4); }, [r.board]);
   const again = () => { save(p.id, x => { Object.assign(x, { parts: {}, asked: [], askDone: false, self: {}, step: 0 }); delete x.board; }); }, nx = LIST[(LIST.indexOf(p) + 1) % 12];
-  return html`<h1>${t >= 85 ? 'You\'re ready for the board' : t >= 60 ? 'Almost there' : 'This was only round one, the next will be different'}</h1>
+  return html`<h1>${t >= 85 ? 'You\'re ready for the board' : t >= 60 ? 'Almost there' : 'This was only round one. The next will go better'}</h1>
     <p class="iv-big"><b>${t}</b><span>out of 100. Best: ${r.best || 0}.</span></p>
     <div class="iv-bars">${PART.map(([k, n], i) => html`<button key=${k} onClick=${() => go(i)}><span>${n}</span><i><u style=${`transform:scaleX(${pct(k)})`}></u></i><b>${parts[k] ?? 0}/${MAX[k]}</b></button>`)}</div>
     <div class="iv-two"><section><h2>Strongest part</h2><p>${best[0] > 0 ? `${best[1]}: ${Math.round(best[0] * 100)}%.` : 'Nothing has been scored yet.'}</p></section><section><h2>Practice more</h2><p>${worst[0] < 1 ? `${worst[1]}: only ${Math.round(worst[0] * 100)}%.` : 'No gaps left. Try drawing it again from a blank board in a few days.'}</p>${refs.length > 0 && html`<ul class="iv-refs">${refs.map(x => html`<li key=${x}><a href=${'#c-' + x}>${byId[x].vi}</a></li>`)}</ul>`}</section></div>
-    <h2>Tell it back in one minute</h2><ol class="iv-walk">${p.walk.map(w => html`<li key=${w}>${w}</li>`)}</ol>
+    <h2>Retell it in one minute</h2><ol class="iv-walk">${p.walk.map(w => html`<li key=${w}>${w}</li>`)}</ol>
     <div class="iv-next"><button class="btn soft" onClick=${again}>Start over from a blank board</button><button class="btn main" onClick=${() => open(nx.id)}>Next problem: ${nx.name}<${Icon} n="next" s=${18} /></button></div>`;
 }

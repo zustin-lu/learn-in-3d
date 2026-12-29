@@ -9,7 +9,7 @@ export default {
     ['Gone, tough luck. Next time wait for the power to be back before moving money.', '“Who pays it back?” Money is lost when steps are done separately. Bundle them and not a coin goes missing.']],
   gaps: [
     ['What if the steps are done separately?', 'Taken out but never put in, the money vanishes from both safes.', 'Pick “Separate steps” and “Cut power”, then press “Move 3 coins”.'],
-    ['What if the power cuts after signing?', 'Nothing\'s lost. It\'s already in the log, so when power returns, finish from there.'],
+    ['What if the power cuts after signing?', 'Nothing\'s lost. It\'s already in the diary, so when power returns, finish from there.'],
     ['What if two people grab the last coin?', 'The first locks the safe. The second waits, counts again, then may take.'],
   ],
   when: ['Money, stock, bookings', 'Several tables that must change together', 'Half-done data is never allowed'],

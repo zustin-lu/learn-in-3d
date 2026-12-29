@@ -4,7 +4,7 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'The seller keeps orders in their head, and one nap wipes them. So they write everything in a book kept in the cabinet. Power cut or new staff, the book is still there.',
   kid: ['If they have a great memory, why write it down?',
-    ['However good their memory, they forget after sleeping. In a book, it\'s still there tomorrow.', '“Like when I write down my homework!”'],
+    ['Even a good memory forgets after a night\'s sleep. A book remembers.', '“Like when I write down my homework!”'],
     ['Because RAM is volatile, you must persist to disk to get durability.', '“What\'s vo-la-tile?” Correct, but Na only hears the words. A story about forgetting after a nap is easier.'],
     ['Because writing in a book is much faster than remembering it in your head.', '“How is writing faster than remembering?” It\'s the reverse: writing is slower, but it lasts.']],
   gaps: [
@@ -18,13 +18,13 @@ export default {
   say: 'Servers hold no data, and every order goes into PostgreSQL. So restarting or adding servers loses nothing. It\'s the single source of truth.',
   deep: [
     ['Why not just write to a file, to keep it simple?', 'Two writers overwrite each other, searching reads the whole file, and a power cut can corrupt it. A database already handles all three.'],
-    ['What if the database dies mid-write?', 'It writes a log (WAL) before changing data. On restart it reads the log to finish or discard the half-done part.'],
+    ['What if the database goes down mid-write?', 'It writes a log (WAL) before changing data. On restart it reads the log to finish or discard the half-done part.'],
     ['Can the database share a machine with the web app?', 'Early on, yes. When busy, split them: they fight over CPU and RAM, and it\'s easier to add web servers.'],
   ],
   quiz: [
     { q: 'Carts are kept in a server variable. After a deploy, users say their carts vanished. Why?', a: ['The users\' browsers are too old', 'Restarting wipes the RAM', 'The database ran out of space'], ok: 1, why: 'A deploy restarts the server, and everything in RAM is gone. Keep carts in a database or shared store.' },
     { q: 'Which data is OK to keep in server RAM?', a: ['A temporary copy of the menu', 'An order a customer just paid for', 'Users\' passwords and balances'], ok: 0, why: 'A lost copy can be reread from the database. What you can\'t rebuild must be written to the database.' },
-    { q: 'The site is slow, server CPU 20%, database CPU 95%. What first?', a: ['Add a few more web servers', 'Switch programming languages', 'Find slow queries, add indexes'], ok: 2, why: 'The bottleneck is the database. More servers only send more queries to the jammed spot.' },
+    { q: 'The site is slow, server CPU 20%, database CPU 95%. What do you do first?', a: ['Add a few more web servers', 'Switch programming languages', 'Find slow queries, add indexes'], ok: 2, why: 'The bottleneck is the database. More servers only send more queries to the jammed spot.' },
   ],
 
   demo(k) {

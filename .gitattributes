@@ -1,0 +1,6 @@
+en/** linguist-generated=true
+vi/** linguist-generated=true
+index.html linguist-generated=true
+sitemap.xml linguist-generated=true
+vendor/** linguist-vendored=true
+*.m4s binary

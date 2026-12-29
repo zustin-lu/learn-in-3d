@@ -2,9 +2,9 @@
  "t": {
   "Sổ tay": "Handbook",
   "{0} khái niệm, mỗi khái niệm một mô hình 3D để nghịch. Bạn đã xem {1}{2}.": "{0} concepts, each with a 3D model to play with. You've seen {1}{2}.",
-  ", dạy lại được {0}": ", taught back {0}",
+  ", dạy lại được {0}": ", and taught back {0}",
   "Tìm khái niệm": "Search concepts",
-  "Nhìn từ 10 sự thật gốc": "Look from the 10 root facts",
+  "Nhìn từ 10 sự thật gốc": "Browse by the 10 root facts",
   "Mọi khái niệm ở đây đều suy ra từ mười điều này. Bấm một điều để xem nó đẻ ra những gì.": "Every concept here grows out of these ten facts. Tap one to see what comes from it.",
   "Không có khái niệm nào khớp cả hai. Bỏ chọn sự thật gốc hoặc xóa chữ tìm.": "No concept matches both. Clear the root fact or the search.",
   "Không có khái niệm nào khớp “{0}”. Thử một từ ngắn hơn.": "No concept matches “{0}”. Try a shorter word.",

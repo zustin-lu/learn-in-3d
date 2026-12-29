@@ -10,7 +10,7 @@
   "Đèn pin dự phòng": "Backup flashlight",
   "Trong nhà chập điện thì cầu dao tự nhảy, tắt điện để khỏi cháy nhà. Lát sau mình gạt thử, hết chập thì bật lại như thường.": "When there's a short at home, the breaker trips and cuts the power so the house doesn't burn. Later you flip it to test, and if the short is gone, it stays on.",
   "Khác gì với cúp máy khi chờ lâu ạ?": "How is that different from hanging up after a long wait?",
-  "Cúp máy là sau khi đã chờ. Cầu dao thì biết bên kia hỏng nên khỏi gọi luôn.": "You hang up after waiting. A breaker knows the other side is broken, so it doesn't call at all.",
+  "Cúp máy là sau khi đã chờ. Cầu dao thì biết bên kia hỏng nên khỏi gọi luôn.": "You hang up after waiting. A breaker knows it's broken and doesn't even call.",
   "“Biết quán đóng cửa thì khỏi chạy ra!”": "“If I know the shop's closed, I don't walk there!”",
   "Timeout áp cho từng request, còn breaker đếm lỗi rồi fail fast cho cả cụm.": "A timeout applies per request, while a breaker counts errors and fails fast for all.",
   "“Phây-phát là gì ạ?” Đúng, nhưng Na chưa phân biệt được. Thử kể: một cái phải chờ, một cái thì không.": "“What's fail fast?” Correct, but Na can't tell them apart yet. Try: one makes you wait, one doesn't.",

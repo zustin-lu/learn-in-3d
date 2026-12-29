@@ -1,7 +1,7 @@
 // Khóa phân tán: hai quầy vé cùng bán một ghế. Chìa khóa có hạn (TTL) để quầy treo không giữ mãi.
 export default {
-  real: 'Cinema',
-  map: [['Two ticket counters', 'Hai server'], ['Seat G7', 'Shared data'], ['The key on the board', 'Lock in Redis'], ['Key return timer', 'The lock\'s TTL']],
+  real: 'Movie theater',
+  map: [['Two ticket counters', 'Two servers'], ['Seat G7', 'Shared data'], ['The key on the board', 'Lock in Redis'], ['Key return timer', 'The lock\'s TTL']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'Two sellers watch one seat. The rule: take the key from the board before selling, and there\'s only one key. If someone holds it too long, it goes back to the board on its own.',
   kid: ['Why not ask “is the seat free” and just sell it?',
@@ -20,10 +20,10 @@ export default {
   deep: [
     ['What if the lock expires before the job is done?', 'Two machines both think they hold it. Add a rising fencing token, so the database rejects old numbers. Or keep renewing the lock.'],
     ['How do you release a lock correctly?', 'Each holder writes a unique ID into the lock. Delete it only if the ID is still yours, checking and deleting in one Lua script.'],
-    ['Any way to do it without a lock?', 'Yes: UPDATE seats SET owner = A WHERE owner IS NULL, a unique constraint, or a version check (optimistic lock). With one database, prefer this.'],
+    ['Is there a way to do it without a lock?', 'Yes: UPDATE seats SET owner = A WHERE owner IS NULL, a unique constraint, or a version check (optimistic lock). With one database, prefer this.'],
   ],
   quiz: [
-    { q: 'Why must a lock have a TTL?', a: ['So it releases itself if a machine freezes', 'So Redis can read the lock faster', 'So several machines can hold the lock'], ok: 0, why: 'With no expiry, one dead machine keeps the seat locked forever.' },
+    { q: 'Why must a lock have a TTL?', a: ['So it releases itself if a machine freezes', 'So Redis can read the lock faster', 'So several machines can hold the lock'], ok: 0, why: 'With no expiry, one machine that goes down keeps the seat locked forever.' },
     { q: 'Two servers both read “seat free” and both write. What\'s this bug called?', a: ['Deadlock', 'Race condition', 'Cache miss'], ok: 1, why: 'The result depends on who runs first. Check and write must be one unbroken step.' },
     { q: 'The job takes ~8 seconds and the TTL is 3. What\'s likely to happen?', a: ['The lock expires early and another barges in', 'The job runs faster on its own', 'Redis refuses to create the lock'], ok: 0, why: 'The TTL must be longer than the job, or you must renew the lock along the way.' },
   ],
@@ -86,7 +86,7 @@ export default {
       let last = -1; await k.tween(ttl * 550, t => { const s = Math.ceil(ttl * (1 - t)); if (s !== last) { last = s; k.stat('ttl', s + ' s', 'warn'); } }, k.ease.lin);
       k.note('Expired: Redis takes the key back. B steps in.'); await k.hop(key, { x: K0[0], y: K0[1], z: K0[2] }, 1, 600); own('Nobody'); k.stat('ttl', '–');
       await k.hop(key, { x: 2.45, y: Y + .9, z: 2.2 }, 1, 600); own('Counter B'); say(sB, 'My turn', 'good'); await k.wait(400); k.move(key, { s: .001 }, 300); say(sB, ''); await sit(pB);
-      k.stat('sold', 1, 'good'); seat.text('Sold to B').cls('good'); key.position.set(...K0); key.scale.setScalar(1); own('Nobody'); k.note(ttl < 5 ? 'Short TTL: B waits less, but A loses the lock just for being a bit slow.' : 'Thanks to the TTL, one dead machine doesn\'t stall the whole system.', 'good');
+      k.stat('sold', 1, 'good'); seat.text('Sold to B').cls('good'); key.position.set(...K0); key.scale.setScalar(1); own('Nobody'); k.note(ttl < 5 ? 'Short TTL: B waits less, but A loses the lock just for being a bit slow.' : 'Thanks to the TTL, one frozen machine doesn\'t stall the whole system.', 'good');
     });
     reset();
 

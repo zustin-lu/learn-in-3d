@@ -21,7 +21,7 @@
   "Chỉ cần nghe báo tin, không cần gửi lên thì sao?": "What if you only need to hear news, not send any?",
   "Thì gắn cái loa một chiều là đủ, đơn giản hơn ống hai chiều.": "Then a one-way loudspeaker is enough, simpler than a two-way tube.",
   "Chat, game, hai bên cùng gửi: WebSocket": "Chat, games, both sides sending: WebSocket",
-  "Thông báo, bảng giá, xem vị trí shipper (một chiều): SSE": "Notifications, price boards, courier tracking (one-way): SSE",
+  "Thông báo, bảng giá, xem vị trí shipper (một chiều): SSE": "Notifications, price boards, delivery tracking (one-way): SSE",
   "Vài phút mới đổi một lần: polling là đủ": "Changes every few minutes: polling is enough",
   "Mỗi khách giữ một kết nối, tốn RAM máy chủ": "Each user holds a connection, using server RAM",
   "Phải biết khách đang nối vào máy nào": "You must know which server each user is on",

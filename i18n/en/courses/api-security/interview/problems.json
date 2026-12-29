@@ -1,0 +1,8 @@
+{
+ "t": {
+  "Người dùng đang nối thẳng vào {0}. Ai kiểm tra quyền của họ?": "Users are wired straight into {0}. Who checks their permissions?",
+  "{0} có vẻ thừa: {1}": "{0} looks unnecessary: {1}",
+  "Khối “{0}” chưa nối với gì.": "The “{0}” block isn't connected to anything.",
+  "Queue “{0}” mới có một đầu. Cần cả bên bỏ vào lẫn bên lấy ra.": "Queue “{0}” has only one end. It needs someone putting in and someone taking out."
+ }
+}

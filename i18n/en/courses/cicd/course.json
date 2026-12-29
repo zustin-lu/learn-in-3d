@@ -1,0 +1,22 @@
+{
+ "t": {
+  " phút": " min",
+  " giờ": " h",
+  " ngày": " d",
+  "/tháng": "/month",
+  "/tuần": "/week",
+  "/ngày": "/day",
+  "vì sao chọn {0}?": "why {0}?",
+  " (đã tắt)": " (off)",
+  "Đội giờ có {0}": "The team now has {0}",
+  "Bạn đã dựng xong dây chuyền cho 300 người": "You've built a pipeline for 300 people",
+  "Tìm: docker, lộ mật khẩu, chậm…": "Search: docker, leaked password, slow…",
+  "Ra bản": "Releases",
+  "Code tới khách": "Code to customers",
+  "Bản bị hỏng": "Bad releases",
+  "Khôi phục": "Recovery"
+ },
+ "same": [
+  "CI/CD"
+ ]
+}

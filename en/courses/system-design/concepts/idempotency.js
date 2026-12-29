@@ -4,12 +4,12 @@ export default {
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'You pay for candy, wait too long and hand the slip over again. The cashier checks its number, says “I already rang this up” and hands back the old receipt, without charging twice.',
   kid: ['How does she know it\'s the old slip and not another purchase?',
-    ['Because it has the same old number. Buying more would need a slip with a new number.', '“One look at the number and she knows!”'],
+    ['Because it has the same old number. Buying more needs a new number.', '“One look at the number and she knows!”'],
     ['Because the request has the same idempotency key, it returns the saved response.', '“What\'s eye-dem-what?” Correct, but too long. Just talk about the number printed on the slip.'],
     ['Because she remembers every face and spots at once who just bought something.', '“If I buy more candy, she won\'t sell it?” That\'s why you can\'t go by faces. Go by the slip\'s number.']],
   gaps: [
     ['What if the slip has no number?', 'She thinks it\'s a new purchase and takes the money twice.', 'Pick “No code”, then press “Pay” a few times in a row.'],
-    ['What if two slips with the same number arrive at once?', 'Whichever writes its number in the log first counts. The log won\'t take a number twice.', 'Pick “With code”, then press “Pay” really fast.'],
+    ['What if two slips with the same number arrive at once?', 'Whichever writes its number in the book first counts. The book won\'t take a number twice.', 'Pick “With code”, then press “Pay” really fast.'],
     ['Who writes that number?', 'Your device writes it the moment you tap buy. A resend keeps the same number.'],
   ],
   when: ['Payments, orders, money transfers', 'Clients that auto retry when the network fails', 'Reading a queue: a message can arrive twice'],
@@ -22,9 +22,9 @@ export default {
     ['What if money is taken at an outside payment gateway?', 'One transaction can\'t cover both. Save a “pending” order with the key, call the gateway with that key, then update. On timeout, ask the gateway before deciding.'],
   ],
   quiz: [
-    { q: 'Which command gives the same result run 5 times as once?', a: ['Set the balance to 100', 'Add 100 to the balance', 'Send a notification email'], ok: 0, why: 'Setting a fixed value is idempotent, like GET, PUT and DELETE. Adding up and sending email take effect again on every call.' },
+    { q: 'Which command gives the same result whether you run it once or 5 times?', a: ['Set the balance to 100', 'Add 100 to the balance', 'Send a notification email'], ok: 0, why: 'Setting a fixed value is idempotent, like GET, PUT and DELETE. Adding up and sending email take effect again on every call.' },
     { q: 'A charge request gets no reply after 10 seconds. What should the client do?', a: ['Make a new key and resend', 'Resend with the same key', 'Treat it as failed, tell the user'], ok: 1, why: 'You don\'t know if the server charged. The old key lets the server recognize it and not charge twice.' },
-    { q: 'Keys live in Redis, money is charged in Postgres. What\'s the risk?', a: ['Redis can\'t store a UUID', 'Postgres will reject odd keys', 'One succeeds, one fails'], ok: 2, why: 'The two stores don\'t share a transaction. If the key saves but the charge fails, the retry is wrongly skipped, or the reverse charges twice.' },
+    { q: 'Keys live in Redis, money is charged in Postgres. What\'s the risk?', a: ['Redis can\'t store a UUID', 'Postgres will reject odd keys', 'One succeeds, one fails'], ok: 2, why: 'The two stores don\'t share a transaction. If the key saves but the charge fails, the retry is wrongly skipped. The other way around, the customer is charged twice.' },
   ],
 
   demo(k) {

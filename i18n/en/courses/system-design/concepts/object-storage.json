@@ -9,7 +9,7 @@
   "Vé vào kho 5 phút": "5-minute warehouse pass",
   "Tủ sổ sách nhỏ mà nhét cả cái tủ lạnh vào thì hết chỗ. Nên đồ to gửi ra kho rộng ngoài kia, trong sổ chỉ dán tờ phiếu ghi ô số mấy.": "Cram a whole fridge into a small record cabinet and there's no room left. So big things go to a roomy warehouse, and the book just keeps a slip with the bay number.",
   "Sao không cất ảnh chung với sổ cho dễ tìm ạ?": "Why not keep photos with the book, so they're easy to find?",
-  "Vì ảnh nặng, nhét vào thì cuốn sổ phình to, lần nào mở ra cũng ì ạch.": "Because photos are heavy. Stuff them in and the book bloats, slow every time you open it.",
+  "Vì ảnh nặng, nhét vào thì cuốn sổ phình to, lần nào mở ra cũng ì ạch.": "Because photos are heavy. Stuff them in and the book is slow to open every time.",
   "“Cuốn sổ mập quá mang không nổi!”": "“The book gets so fat you can't carry it!”",
   "Vì lưu blob trong database thì tốn IOPS, backup với replication đều chậm.": "Because storing blobs in the database eats IOPS and makes backups and replication slow.",
   "“Bờ-lóp là con gì ạ?” Đúng, nhưng Na không thấy cái gì nặng. Nói cuốn sổ phình to đi.": "“Is a blob a monster?” Correct, but Na doesn't see what's heavy. Talk about the book getting fat.",
@@ -29,7 +29,7 @@
   "Chậm hơn đĩa gắn trong máy": "Slower than a disk inside the machine",
   "Không query được bên trong file": "You can't query inside the files",
   "Xóa dòng trong DB phải nhớ dọn file mồ côi": "Deleting a DB row means cleaning up orphan files",
-  "Kho file, 1 TB mỗi tháng": "File storage, 1 TB per month",
+  "Kho file, 1 TB mỗi tháng": "Object storage, 1 TB per month",
   "Đĩa database, 1 TB mỗi tháng": "Database disk, 1 TB per month",
   "Độ bền S3 công bố": "S3's stated durability",
   "11 số 9": "11 nines",
@@ -87,7 +87,7 @@
   "Gửi ảnh hai, ba lần xem database ra sao, rồi chuyển sang kho riêng.": "Send photos a few times and watch the database, then switch to separate storage.",
   "Ảnh vào kho, database chỉ giữ tờ phiếu.": "Photos go to storage, the database keeps just a slip.",
   "Ảnh nhét thẳng vào database.": "Photos stuffed right into the database.",
-  "Kho file": "File storage"
+  "Kho file": "Object storage"
  },
  "same": [
   "Object storage (S3)",

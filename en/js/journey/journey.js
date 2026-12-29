@@ -81,7 +81,7 @@ export function Journey() {
       ${b === 3 && html`<${Recall} step=${step} next=${next} />`}
     </div></div>
     ${(b === 1 || (b === 0 && !step.pick)) && html`<div class="pfoot"><button class="btn main pulse wide" onClick=${build}><${Icon} n="plus" />${step.cta}</button></div>`}
-    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${18} />Look at the model again</button><button class="btn main" onClick=${toRecall}>Next<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Later</button><button class="btn main" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${19} />See the real-life model</button>`}</div>`}`}
+    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${18} />Look at the model again</button><button class="btn main" onClick=${toRecall}>Next<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Later</button><button class="btn main" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${19} />See it in 3D</button>`}</div>`}`}
   </${Frame}>`;
 }
 
@@ -107,10 +107,10 @@ function Boss({ step, done, lastOne, play }) {
   useEffect(() => () => play(null), []);
   const quiz = useMemo(() => it && { q: it.s, a: it.o.map(id => byId[id].vi + ' (' + byId[id].en + ')'), ok: it.o.indexOf(it.ok), why: it.why, salt: round || '' }, [i, q]);
   const leave = () => { delete kept[step.id]; done(); if (lastOne) go('interview'); }, on = lastOne ? 'Enter the interview room' : `On to chapter ${step.ch + 1}`;
-  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `${bad.length} spots to look at again` : lastOne ? course.finish : 'A smooth shift'}</h1>
-    <p>${bad.length ? 'Redoing them right now is when they stick best. They will also come back in Review.' : 'You can tell the illness from its symptoms. That\'s what interviewers look for.'}</p>
+  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `Spots to look at again: ${bad.length}` : lastOne ? course.finish : 'A smooth shift'}</h1>
+    <p>${bad.length ? 'Now is the best time to redo them, while they\'re fresh. They\'ll also come back in Review.' : 'You can name the illness from its symptoms. That\'s what interviewers look for.'}</p>
     ${bad.length > 0 && html`<ul class="rv-weak">${bad.map(x => step.items[x].ok).map(id => html`<li key=${id}><a href=${'#c-' + id}><b>${byId[id].vi}</b><span>See the model</span></a></li>`)}</ul>`}</div></div>
-    <div class="pfoot">${bad.length > 0 && html`<button class="btn ghost" onClick=${leave}>${lastOne ? 'Later' : on}</button>`}<button class="btn main wide" onClick=${bad.length ? () => { sfx('tap'); setQ(bad); setBad([]); setI(0); setRound(round + 1); } : leave}>${bad.length ? `Redo ${bad.length} missed questions` : on}<${Icon} n=${bad.length ? 'reset' : 'next'} s=${18} /></button></div>`;
-  return html`<div class="pbody" key=${round + ':' + i} ref=${page} tabindex="-1"><div class="tab"><h1 class="ctitle">${round ? 'Redo the missed question' : step.t}</h1><p class="hint">Incident ${i + 1} of ${q.length}. Look at the model, read the symptoms, then pick a fix.</p>
+    <div class="pfoot">${bad.length > 0 && html`<button class="btn ghost" onClick=${leave}>${lastOne ? 'Later' : on}</button>`}<button class="btn main wide" onClick=${bad.length ? () => { sfx('tap'); setQ(bad); setBad([]); setI(0); setRound(round + 1); } : leave}>${bad.length ? `Redo what you missed (${bad.length})` : on}<${Icon} n=${bad.length ? 'reset' : 'next'} s=${18} /></button></div>`;
+  return html`<div class="pbody" key=${round + ':' + i} ref=${page} tabindex="-1"><div class="tab"><h1 class="ctitle">${round ? 'Redo the one you missed' : step.t}</h1><p class="hint">Incident ${i + 1} of ${q.length}. Look at the model, read the symptoms, then pick a fix.</p>
     <${Quiz} q=${quiz} onDone=${r => { if (r) { const once = `${step.id}:${q[i]}`; if (!round && !S.j.done[once]) { award(10); update(x => { x.j.done[once] = 1; }); } } else setBad(a => [...a, q[i]]); review(it.ok + ':0', r); }} foot=${html`<button class="btn main wide" onClick=${() => setI(i + 1)}>${i + 1 < q.length ? 'Next incident' : 'End the shift'}</button>`} /></div></div>`;
 }

@@ -2,7 +2,7 @@
 const NAME = ['Gateway', 'Orders', 'Payments', 'Database'];
 // span: [bắt đầu, dài] theo tỉ lệ; own: phần thời gian tự khâu đó tốn
 const CASES = [
-  { bad: 3, p95: '2,400 ms', err: '1%', heat: .72, span: [[0, 1], [.03, .94], [.07, .1], [.2, .74]], own: [.2, .74], log: 'WARN  slow 1,780 ms\nSELECT * FROM don_hang\nWHERE khach_id = 42\nscanned 9 million rows', why: 'The query lacks an index. Add one on khach_id and you\'re done.' },
+  { bad: 3, p95: '2,400 ms', err: '1%', heat: .72, span: [[0, 1], [.03, .94], [.07, .1], [.2, .74]], own: [.2, .74], log: 'WARN  slow 1,780 ms\nSELECT * FROM orders\nWHERE customer_id = 42\nscanned 9 million rows', why: 'The query lacks an index. Add one on customer_id and you\'re done.' },
   { bad: 2, p95: '5,100 ms', err: '18%', heat: .95, span: [[0, 1], [.02, .96], [.06, .84], [.92, .05]], own: [.06, .84], log: 'ERROR timeout 5,000 ms\ncalling bank card gateway\nno response\ntrace_id = a91f', why: 'The outside card gateway hangs. You need a short timeout and a circuit breaker.' },
   { bad: 1, p95: '1,900 ms', err: '42%', heat: .85, span: [[0, 1], [.03, .94], [.06, .08], [.16, .06]], own: [.24, .72], log: 'ERROR out of memory, restarting\nversion v2.3\ndeployed 6 minutes ago\ntrace_id = c07b', why: 'The just-deployed v2.3 leaks memory. Roll back to v2.2 first, fix later.' },
 ];
@@ -27,7 +27,7 @@ export default {
   say: 'I watch the four golden signals: p95 latency, traffic, error rate, saturation. Alert on SLOs, then follow the trace_id to the exact step and read its logs.',
   deep: [
     ['Why look at p95 or p99 instead of the average?', 'p95 means 95% of requests are faster. If 94 people wait 50 ms and 6 wait 5 seconds, the average is only about 350 ms and looks fine, but p95 is 5 seconds.'],
-    ['How do SLI, SLO and SLA differ?', 'SLI is the measured number. SLO is your internal target, like 99.9%. SLA is the promise to customers, with payback if broken, so set it looser than the SLO.'],
+    ['How do SLI, SLO and SLA differ?', 'SLI is the measured number. SLO is your internal target, like 99.9%. SLA is the promise to customers, and you compensate them if you break it, so set it looser than the SLO.'],
     ['What should you alert on?', 'On what users feel: errors, slowness. High CPU with happy users can wait for work hours. Don\'t wake someone at 3 a.m.'],
   ],
   quiz: [

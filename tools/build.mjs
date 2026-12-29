@@ -1,12 +1,12 @@
 // Sinh những thứ không viết tay: en/ (bản dịch) và các trang vi/*, en/*, index.html, sitemap.xml.
 //   node tools/build.mjs          sinh lại
 //   node tools/build.mjs --check  chỉ kiểm tra: thiếu bản dịch hay file sinh ra đã cũ thì báo lỗi
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'acorn';
 import { ROOT, sources, table, translate } from './i18n.mjs';
 
-const SITE = 'https://xuong-he-thong.pages.dev', check = process.argv.includes('--check'), out = new Map(), missing = [];
+const SITE = 'https://learn-in-3d.pages.dev', check = process.argv.includes('--check'), out = new Map(), missing = [];
 const files = await sources(), code = new Map();
 for (const f of files) {
   const src = await readFile(path.join(ROOT, f), 'utf8'), r = translate(src, await table(f)); code.set(f, src);
@@ -47,7 +47,7 @@ function page(lang, c) {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:url" content="${url(lang)}">
-<meta property="og:image" content="${SITE}/courses/${c ? c.id : 'home'}/img/og.jpg">
+<meta property="og:image" content="${SITE}/courses/${c ? c.id : 'home'}/img/${lang}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c6d1c4">
@@ -83,7 +83,7 @@ out.set('index.html', `<!DOCTYPE html>
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta property="og:title" content="${esc(T.en.title)}">
 <meta property="og:description" content="${esc(T.en.about)}">
-<meta property="og:image" content="${SITE}/courses/home/img/og.jpg">
+<meta property="og:image" content="${SITE}/courses/home/img/en/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="${ICON}">
@@ -105,7 +105,8 @@ if (check) {
   if (missing.length || stale.length) { console.error([...missing, ...stale.map(f => f + ': cũ, chạy lại npm run build')].join('\n')); process.exit(1); }
   console.log('ok build');
 } else {
-  for (const d of ['vi', 'en']) await rm(path.join(ROOT, d), { recursive: true, force: true });
-  await Promise.all([...out].map(async ([f, s]) => { const p = path.join(ROOT, f); await mkdir(path.dirname(p), { recursive: true }); await writeFile(p, s); }));
+  // Chỉ ghi file có đổi và xóa file thừa, để trang đang mở thử không bị mất file giữa chừng
+  for (const d of ['vi', 'en']) for (const f of await readdir(path.join(ROOT, d), { recursive: true, withFileTypes: true }).catch(() => [])) { const p = path.relative(ROOT, path.join(f.parentPath, f.name)); if (f.isFile() && !out.has(p)) await rm(path.join(ROOT, p)); }
+  await Promise.all([...out].map(async ([f, s]) => { const p = path.join(ROOT, f); if (await readFile(p, 'utf8').catch(() => null) === s) return; await mkdir(path.dirname(p), { recursive: true }); await writeFile(p, s); }));
   console.log(`${out.size} file. ${missing.length ? 'Thiếu bản dịch ở ' + missing.length + ' file (npm run missing)' : 'Đủ bản dịch.'}`);
 }

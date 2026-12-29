@@ -25,12 +25,12 @@ export default {
   gaps: [
     ['Who tells customers which kitchen to go to?', 'Someone at the door has to split them up. Without them, everyone goes to the first kitchen.', 'Press “Add kitchen” and see where customers go.'],
     ['If one kitchen catches fire, what about its customers?', 'They\'re sent to other kitchens. The rest get a bit busier.', 'Press “Kitchen fire”.'],
-    ['Still ten cooks when it\'s quiet, isn\'t that wasteful?', 'Yes, you still pay all ten. So cut back when it\'s quiet.', 'Press “Remove kitchen”.'],
+    ['If you still have ten cooks when it\'s quiet, isn\'t that wasteful?', 'Yes, you still pay all ten. So cut back when it\'s quiet.', 'Press “Remove kitchen”.'],
   ],
   when: ['Load beyond one machine, or still growing', 'You need to survive losing a machine', 'Load goes up and down, and you add or remove by the hour'],
   cost: ['You need a load balancer in front', 'Servers must be stateless, keeping no data of their own', 'More machines mean harder deploys and monitoring'],
   numbers: [['Minimum servers to run', '2–3 servers'], ['Price vs power', 'grows evenly']],
-  say: 'I scale horizontally: many identical stateless servers behind a load balancer. Capacity grows almost linearly, and losing one still leaves it running.',
+  say: 'I scale horizontally: many identical stateless servers behind a load balancer. Capacity grows almost linearly, and if one goes down, the site keeps running.',
   deep: [
     ['When does scaling out not help?', 'When the bottleneck is elsewhere, usually the database. More servers just call it more. Find the real jam first.'],
     ['How do you work out the number of servers?', '1 million users at 10 requests a day is ~120 per second, with 3–5x peaks. Divide by what each server handles at 60–70%, then add one spare (N+1).'],
@@ -38,7 +38,7 @@ export default {
   ],
   quiz: [
     { q: 'Peak is 3,000 requests per second, each server takes 500. How many should you run?', a: ['3 servers', '6 servers', '9–10 servers'], ok: 2, why: '6 means running at 100%: lose one and the other 5 are overloaded and go down too. Keep each at about 60–70% with spares.' },
-    { q: 'You added 5 servers and the site is just as slow. First suspect?', a: ['The database is the jam', 'You need 5 more servers', 'Users have weak networks'], ok: 0, why: 'More servers only help when servers are the bottleneck. Check the database\'s CPU, connections and slow queries first.' },
+    { q: 'You added 5 servers and the site is just as slow. What do you suspect first?', a: ['The database is the jam', 'You need 5 more servers', 'Users have weak networks'], ok: 0, why: 'More servers only help when servers are the bottleneck. Check the database\'s CPU, connections and slow queries first.' },
     { q: 'What lets you add servers freely?', a: ['Each server stores its own customers\' photos', 'Any server can handle any customer', 'All servers must sit in the same room'], ok: 1, why: 'That\'s stateless: sessions and files live in a shared store, so any server is as good as another.' },
   ],
 

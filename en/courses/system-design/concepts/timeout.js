@@ -1,6 +1,6 @@
 export default {
   real: 'Phone booth',
-  map: [['Someone holding the line', 'Thread, connection held up'], ['The call timer', 'Timeout'], ['The queue behind', 'Requests piling up'], ['Hang up, give another answer', 'Fail fast or fallback']],
+  map: [['Someone holding the line', 'Thread, connection held up'], ['The call timer', 'Timeout'], ['The line behind', 'Requests piling up'], ['Hang up, give another answer', 'Fail fast or fallback']],
   // Dạy lại cho bé Na: lời kể mẫu, câu bé hỏi (đúng và dễ | đúng mà toàn tên gọi | sai), ba câu hỏi vặn [hỏi, đáp, xem ở mô hình]
   plain: 'You call and nobody picks up. If you keep holding, people behind can\'t call. So count to ten, and if there\'s no answer, hang up.',
   kid: ['What if they were just about to answer when I hung up?',
@@ -17,7 +17,7 @@ export default {
   numbers: [['Connect', '~1 second'], ['Internal API wait (p99: 99% of calls are faster)', '~p99 × 2'], ['Many libraries\' default', 'no limit']],
   say: 'Every outside call needs a timeout, about twice that service\'s p99. Without one, a slow service holds every thread and drags my service down too.',
   deep: [
-    ['How do you pick the number of seconds?', 'Look at normal p99 and multiply by about 2. Inner calls must be shorter than outer ones, so the outer still has time to answer.'],
+    ['How do you pick the number of seconds?', 'Look at normal p99 and multiply by about 2. Inner calls must be shorter than outer ones, so the outer one still has time to answer.'],
     ['Connect timeout vs read timeout?', 'Connect waits for them to pick up, so keep it short, about 1 second. Read waits for them to talk, and depends on how heavy the job is.'],
     ['What is deadline propagation?', 'Pass the remaining deadline through each service. If the user has given up, later services stop too and skip wasted work.'],
   ],

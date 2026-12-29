@@ -23,10 +23,10 @@ export default {
   deep: [
     ['B-tree or hash index?', 'A B-tree also handles ranges (>, <, BETWEEN) and sorting. A hash only finds exact matches. Default to B-tree.'],
     ['How is a multi-column index ordered?', 'Exact-match columns first, range or sort columns after. An (a, b) index usually won\'t help a query on b alone, unless a has very few values (skip scan).'],
-    ['There\'s an index, so why still slow?', 'The query wraps the column in a function, uses LIKE starting with %, or returns so many rows that the database scans instead.'],
+    ['There\'s an index, so why is it still slow?', 'The query wraps the column in a function, uses LIKE starting with %, or returns so many rows that the database scans instead.'],
   ],
   quiz: [
-    { q: 'A log table gets 50,000 rows per second and is rarely read. Add 6 indexes?', a: ['No, every write gets slower', 'Yes, every write gets faster', 'Yes, the table is very big'], ok: 0, why: 'Indexes help reads but slow writes. For tables written a lot and read little, keep indexes minimal.' },
+    { q: 'A log table gets 50,000 rows per second and is rarely read. Should you add 6 indexes?', a: ['No, every write gets slower', 'Yes, every write gets faster', 'Yes, the table is very big'], ok: 0, why: 'Indexes help reads but slow writes. For tables written a lot and read little, keep indexes minimal.' },
     { q: 'Index (city, age). Which query uses it best?', a: ['WHERE age > 20 AND age < 30', "WHERE city = 'Hue' AND age > 20", 'ORDER BY age, city'], ok: 1, why: 'Multi-column indexes are used left to right, so filtering city then age fits best.' },
     { q: 'With no index, how does the database find 1 email among 1 million rows?', a: ['It guesses the row\'s position', 'It errors about a missing index', 'It reads the whole table in order'], ok: 2, why: 'That\'s a full table scan, like walking past every shelf.' },
   ],
@@ -93,7 +93,7 @@ export default {
       reset(); say.text('New book in!'); k.note('Adding a book: it goes on the shelf…');
       const p = at[target]; books.hide(target); book.visible = true; book.position.set(home[0], 1.8, home[2]);
       await k.hop(book, { x: p[0], y: p[1] + .33, z: p[2] }, 1.4, 1000); books.set(target, p[0], p[1] + .33, p[2]); book.visible = false;
-      if (mode === 'index') { k.note('…and a catalog card gets written. A write now takes two jobs.', 'bad'); await k.move(drawer, { z: 1.62 }, 300); card.visible = true; card.position.set(home[0], 1.8, home[2]); await k.hop(card, { x: 4.35, y: 1.3, z: 1.7 }, 1.6, 1100); card.visible = false; await k.move(drawer, { z: 1.24 }, 300); k.note('An index makes reads fast, but every write takes one more step.'); } else k.note('With no index, a write is one quick step.', 'good');
+      if (mode === 'index') { k.note('…and a catalog card gets written. One write is now two jobs.', 'bad'); await k.move(drawer, { z: 1.62 }, 300); card.visible = true; card.position.set(home[0], 1.8, home[2]); await k.hop(card, { x: 4.35, y: 1.3, z: 1.7 }, 1.6, 1100); card.visible = false; await k.move(drawer, { z: 1.24 }, 300); k.note('An index makes reads fast, but every write takes one more step.'); } else k.note('With no index, a write is one quick step.', 'good');
     });
     const setMode = m => { mode = m; k.state(cabinet, m === 'scan' ? 'ghost' : null); drawer.visible = m !== 'scan'; cabL.text(m === 'scan' ? 'No catalog yet' : 'Card catalog'); k.run(async () => { reset(); show(); }); };
     setMode('scan');

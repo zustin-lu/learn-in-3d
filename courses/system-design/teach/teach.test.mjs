@@ -14,7 +14,7 @@ assert.deepEqual([...used].sort(), Object.keys(FACTS).sort());
 
 const bad = [], say = (id, ...m) => bad.push(id + ': ' + m.join(' '));
 for (const { id } of CONCEPTS) {
-  const c = await load(id), src = readFileSync(new URL(`../concepts/${id}.js`, import.meta.url), 'utf8').replace(/^  plain: [\s\S]*?^  \],\n(?=  when:)/m, '');
+  const c = await load(id), src = readFileSync(new URL(import.meta.resolve(`../concepts/${id}.js`)), 'utf8').replace(/^  plain: [\s\S]*?^  \],\n(?=  when:)/m, '');
   const clean = (t, where) => { const h = hard(t); if (h.length) say(id, where, 'còn từ khó', h.map(x => x[0]).join(', ')); };
   const [q, ok, jargon, wrong] = c.kid, len = [ok, jargon, wrong].map(o => o[0].length);
   clean(c.plain, 'plain'); clean(q, 'kid'); clean(ok[0], 'kid đúng'); clean(wrong[0], 'kid sai');
@@ -25,7 +25,7 @@ for (const { id } of CONCEPTS) {
   for (const [ask, a, see] of c.gaps) {
     if (!ask.endsWith('?')) say(id, 'không phải câu hỏi:', ask); clean(ask, 'gaps'); clean(a, 'gaps');
     if (words(a) > 32) say(id, 'đáp dài', words(a), a);
-    for (const [, l] of (see || '').matchAll(/“([^”]+)”/g)) if (!src.includes(l)) say(id, 'mô hình không có nút', l);
+    for (const [, l] of (see || '').matchAll(/“([^”]+)”/g)) if (!src.replaceAll("\\'", "'").includes(l)) say(id, 'mô hình không có nút', l);
   }
 }
 assert.deepEqual(bad, []);

@@ -43,23 +43,23 @@ export function Teach({ c, done }) {
   const again = () => { sfx('tap'); put({ ...START, txt: old.txt }); };
   const body = [
     () => html`<${Says} mood="hoi">What's “${c.vi}”?</${Says}>
-      <p class="hint">Na is 7 and knows nothing about computers. Wherever your explanation trips, that's a spot you don't fully understand yet.</p>
+      <p class="hint">Na is 7 and knows nothing about computers. Wherever you stumble, that's a spot you don't fully understand yet.</p>
       <${Feel} t="Before you explain: how well do you think you understand it?" v=${d.a} on=${a => put({ a })} />
-      ${box('It\'s like…', 4)}<p class="hint">Type a few sentences, or say it out loud and press next.</p>
+      ${box('It\'s like…', 4)}<p class="hint">Type a few sentences, or say it out loud, then press the button.</p>
       <button class="btn main wide" onClick=${() => { sfx('pop'); put({ step: 1, i: 0, gaps: [] }); }}>I'm done, let Na ask<${Icon} n="next" s=${18} /></button>`,
-    () => html`${d.i === 0 && jar.length > 0 && html`<div class="hard"><${Says} mood="ngo">What's ${jar.map(([w], i) => (i ? ', ' : '') + `“${w}”`).join('')}?</${Says}><dl>${jar.map(([w, e]) => html`<div key=${w}><dt>${w}</dt><dd>${e}</dd></div>`)}</dl><button class="btn soft" onClick=${() => put({ step: 0 })}><${Icon} n="undo" s=${17} />Edit my explanation</button></div>`}
+    () => html`${d.i === 0 && jar.length > 0 && html`<div class="hard"><${Says} mood="ngo">${jar.map(([w], i) => (i ? ', ' : '') + `“${w}”`).join('')}? What does that mean?</${Says}><dl>${jar.map(([w, e]) => html`<div key=${w}><dt>${w}</dt><dd>${e}</dd></div>`)}</dl><button class="btn soft" onClick=${() => put({ step: 0 })}><${Icon} n="undo" s=${17} />Edit my explanation</button></div>`}
       <p class="hint">Na's question ${d.i + 1} of ${c.gaps.length}</p>
       <${Probe} key=${d.i} g=${c.gaps[d.i]} on=${ok => { const gaps = ok ? d.gaps : [...d.gaps, d.i], end = d.i + 1 >= c.gaps.length; put({ gaps, i: end ? 0 : d.i + 1, step: end ? 2 : 1 }); }} />`,
-    () => html`${d.gaps.length ? html`<h2>Patch ${d.gaps.length} gaps first</h2><${Gaps} c=${c} list=${d.gaps} />` : html`<${Says} mood="vui">Na gets almost all of it!</${Says}>`}
+    () => html`${d.gaps.length ? html`<h2>Gaps to patch first: ${d.gaps.length}</h2><${Gaps} c=${c} list=${d.gaps} />` : html`<${Says} mood="vui">I get almost all of it!</${Says}>`}
       <h2>Now tell it again, shorter</h2>${box('Two or three sentences, no hard words.', 4)}
-      <p class="hint">${n > 45 ? `${n} words. Try to get down to 45.` : jar.length ? `Hard words left: ${jar.map(x => x[0]).join(', ')}.` : 'If you can tell it in two or three sentences, you have the core.'}</p>
+      <p class="hint">${n > 45 ? `Words: ${n}. Try to get down to 45.` : jar.length ? `Hard words left: ${jar.map(x => x[0]).join(', ')}.` : 'If you can tell it in two or three sentences, you have the core.'}</p>
       ${d.model ? html`<p class="hint">One way to tell it</p><blockquote class="say">${c.plain}</blockquote>` : html`<button class="btn soft" onClick=${() => { sfx('pop'); put({ model: true }); }}><${Icon} n="eye" s=${18} />I'm done, show me one way</button>`}
       <${Feel} t="Now how well do you think you understand it?" v=${d.b} on=${b => put({ b })} />
       <button class="btn main wide" onClick=${save}><${Icon} n="check" s=${18} />Save my explanation</button>`,
-    () => html`<${Says} mood="vui">${old.gaps.length ? 'Na gets it! She\'ll ask about those spots again tomorrow.' : 'Na gets it! She\'s off to tell her friend.'}</${Says}>
+    () => html`<${Says} mood="vui">${old.gaps.length ? 'I get it! I\'ll ask you about those other spots again tomorrow.' : 'I get it! I\'m off to tell my friend.'}</${Says}>
       <p class="hint">${old.txt ? 'Your explanation' : 'One way to tell it'}</p><blockquote class="say">${old.txt || c.plain}</blockquote>
-      ${old.a !== null && old.b !== null && html`<p class="shift"><span>Before: <b>${FEEL[old.a]}</b></span><${Icon} n="next" s=${16} /><span>After: <b>${FEEL[old.b]}</b></span></p>${old.b < old.a && html`<p class="hint">A lower score is good news: telling it shows you what you only thought you knew.</p>`}`}
-      ${old.gaps.length > 0 && html`<h2>${old.gaps.length} gaps left</h2><${Gaps} c=${c} list=${old.gaps} />`}
+      ${old.a !== null && old.b !== null && html`<p class="shift"><span>Before: <b>${FEEL[old.a]}</b></span><${Icon} n="next" s=${16} /><span>After: <b>${FEEL[old.b]}</b></span></p>${old.b < old.a && html`<p class="hint">A lower score is good news: explaining it shows you what you only thought you knew.</p>`}`}
+      ${old.gaps.length > 0 && html`<h2>Gaps left: ${old.gaps.length}</h2><${Gaps} c=${c} list=${old.gaps} />`}
       <div class="row two"><button class="btn soft" onClick=${again}>Tell it again</button><button class="btn main" onClick=${done}>Say it like in an interview<${Icon} n="next" s=${18} /></button></div>`,
   ][d.step];
   return html`<ol ref=${top} class="fey" aria-label="Feynman's four steps">${STEPS.map((t, i) => html`<li key=${t} class=${cx(i < d.step + 1 && 'on', i === d.step + 1 && 'now')} aria-current=${i === d.step + 1 ? 'step' : null}>${t}</li>`)}</ol><div class="tab" key=${d.step + ':' + d.i}>${body()}</div>`;
