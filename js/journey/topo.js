@@ -1,6 +1,6 @@
 // Tính sẵn sơ đồ của từng bước: base (trước), top (lúc gặp sự cố), aft (sau khi lắp).
 import { patch } from '../world/patch.js';
-import { STEPS } from './steps.js';
+import { STEPS } from 'course/journey/steps.js';
 
 export const TOPO = []; let t = { nodes: {}, links: [] }, m = STEPS[0].m;
 for (const s of STEPS) {

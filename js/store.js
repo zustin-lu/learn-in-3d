@@ -1,16 +1,18 @@
-// Tiến độ học: chỉ lưu trong trình duyệt của người học.
-const KEY = 'xuong-he-thong:v1';
+// Tiến độ học: chỉ lưu trong trình duyệt của người học, mỗi khóa một ngăn.
+import { course } from 'course/course.js';
+const KEY = course.key, PREF = 'xuong:prefs'; // âm thanh, đồng hồ khung hình: chung cho mọi khóa
 const blank = () => ({ t: 0, j: { s: 0, b: 0, max: 0, done: {} }, seen: {}, srs: {}, xp: 0, days: [], iv: {}, teach: {}, sound: true, fps: false });
 const kind = v => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 const read = () => {
   const d = blank(); try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; for (const k in d) if (kind(o[k]) === kind(d[k])) d[k] = o[k]; } catch { /* dữ liệu hỏng: bắt đầu lại */ }
+  try { const p = JSON.parse(localStorage.getItem(PREF)) || {}; for (const k of ['sound', 'fps']) if (typeof p[k] === 'boolean') d[k] = p[k]; } catch { /* như trên */ }
   const { s, b, max, done } = d.j; d.j = { s: s | 0, b: b | 0, max: max | 0, done: done || Object.fromEntries(Array.from({ length: max | 0 }, (_, i) => [i, 1])) }; return d;
 };
 export let S = read();
 const subs = new Set();
 export const subscribe = f => { subs.add(f); return () => subs.delete(f); };
 globalThis.addEventListener?.('storage', e => { if (e.key === KEY) { S = read(); subs.forEach(f => f()); } });
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* chế độ riêng tư: chỉ giữ trong phiên */ } };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(PREF, JSON.stringify({ sound: S.sound, fps: S.fps })); } catch { /* chế độ riêng tư: chỉ giữ trong phiên */ } };
 export function update(fn) {
   const n = structuredClone(S); fn(n); n.t = Date.now(); S = n; persist(); subs.forEach(f => f());
 }

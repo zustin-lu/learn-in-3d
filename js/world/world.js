@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { G } from '../three/kit.js';
 import { PAL as C, ease, reduce } from '../three/stage.js';
-import { KINDS, makeNode } from './models.js';
+import { KINDS, makeNode } from 'course/world/models.js';
+import { course } from 'course/course.js';
 
 const MAX = 48, dummy = new THREE.Object3D(), col = new THREE.Color();
 export class World {
@@ -58,11 +59,12 @@ export class World {
   flow(l, A, B) {
     const o = l.o, dead = A.st === 'dead' || B.st === 'dead' || A.st === 'ghost' || B.st === 'ghost' || o.off, r = dead ? 0 : (o.rate ?? 2);
     const [f, b] = l.streams;
-    f.rate = Math.min(r, 14); f.speed = o.jam ? 1.5 : o.slow ? 1.1 : 4.4; f.color = o.jam ? C.red : o.color || C.yellow; f.size = o.size || .13;
-    b.rate = o.oneway ? 0 : o.jam ? r * .12 : Math.min(r, 14); b.speed = o.slow ? 1.1 : 4.4; b.color = o.back || '#ffffff'; b.size = (o.size || .13) * .85;
-    l.c = dead ? '#aab8a8' : o.jam ? '#ffb3a3' : '#f6f2e6';
+    f.rate = Math.min(r, 14); f.speed = o.jam ? 1.5 : o.slow ? 1.1 : 4.4; f.color = o.jam || o.bad || o.stop ? C.red : o.color || C.yellow; f.size = o.size || .13;
+    b.rate = o.oneway || o.stop ? 0 : o.jam ? r * .12 : Math.min(r, 14); b.speed = o.slow ? 1.1 : 4.4; b.color = o.back || '#ffffff'; b.size = (o.size || .13) * .85;
+    l.c = dead ? '#aab8a8' : o.jam || o.bad ? '#ffb3a3' : '#f6f2e6';
   }
-  arrive(l) { if (l.o.jam && Math.random() < .55) this.k.puff(l.p1, { n: 2, color: C.red, up: 1.6, spread: 1.3, size: .11, life: 1.1, g: 5 }); }
+  // jam: kẹt · bad: gói của kẻ xấu lọt qua · stop: gói đỏ tới nơi thì vỡ, không có trả lời
+  arrive(l) { if (l.o.stop || l.o.jam && Math.random() < .55) this.k.puff(l.p1, { n: 2, color: C.red, up: 1.6, spread: 1.3, size: .11, life: 1.1, g: 5 }); }
   lanes() {
     let i = 0;
     for (const l of this.links.values()) {
@@ -76,7 +78,7 @@ export class World {
     n.label.w = 0;
     const d = n.d, el = n.label.el, ghost = d.st === 'ghost', load = d.load;
     if (d.cta) { el.textContent = '+ ' + d.cta; n.label.cls('build'); n.label.show(true); return; }
-    el.textContent = ghost ? '+ ' + (d.name || n.K.name) : (d.name || n.K.name) + (load != null ? (load >= 9.99 ? ' >999%' : ` ${Math.round(load * 100)}%`) : '') + (d.st === 'dead' ? ' (chết)' : '');
+    el.textContent = ghost ? '+ ' + (d.name || n.K.name) : (d.name || n.K.name) + (load != null ? (load >= 9.99 ? ' >999%' : ` ${Math.round(load * 100)}%`) : '') + (d.st === 'dead' ? course.dead?.(d) || '' : '');
     if (load != null && !ghost && d.st !== 'dead') { n.bar.style.cssText = `width:${Math.min(100, load * 100)}%;background:${load >= .9 ? '#fff' : load >= .7 ? '#dc9d3c' : '#3a765c'}`; const w = document.createElement('span'); w.className = 'load'; w.append(n.bar); el.append(w); }
     n.label.cls(ghost ? 'build' : d.st === 'hot' ? 'hot' : d.st === 'dead' ? 'off' : d.st === 'good' ? 'good' : '');
     n.label.show(d.label !== false);

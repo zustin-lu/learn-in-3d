@@ -1,31 +1,28 @@
 import { html, useEffect, useMemo, useRef, useState, Icon, Quiz, reveal, cx, go, sfx, useStore, order } from '../ui/bits.js';
 import { Frame, newKit, useStats } from '../ui/scene.js';
-import { CHAPTERS, byId, load } from '../concepts/index.js';
+import { CHAPTERS, byId, load } from 'course/concepts/index.js';
 import { award, review, update, S } from '../store.js';
 import { World } from '../world/world.js';
-import { KINDS } from '../world/models.js';
-import { STEPS } from './steps.js';
+import { KINDS } from 'course/world/models.js';
+import { STEPS } from 'course/journey/steps.js';
 import { TOPO, ghost } from './topo.js';
 import { patch } from '../world/patch.js';
-import { SCENES } from './scenes.js';
+import { course } from 'course/course.js';
+import { SCENES } from 'course/journey/scenes.js';
 import { KidQuiz, Why } from '../teach/teach.js';
 
-const STATS = [['kh', 'Khách'], ['ms', 'Độ trễ'], ['er', 'Lỗi'], ['cp', 'Chi phí/tháng']];
-const fmtMs = v => v <= 0 ? '–' : v < 1000 ? Math.round(v) + ' ms' : (v / 1000).toLocaleString('vi', { maximumFractionDigits: 1 }) + ' giây';
-const fmtN = v => v >= 1e6 ? (v / 1e6).toLocaleString('vi', { maximumFractionDigits: v < 1e7 ? 1 : 0 }) + ' triệu' : Math.round(v).toLocaleString('vi');
-const num = s => +String(s).replace(/\./g, '');
 const last = STEPS.length - 1;
 
 export function Journey() {
   const st = useStore(), [s, setS] = useState(() => Math.min(S.j.s, last)), [b, setB] = useState(() => (S.j.b === 1 && !STEPS[Math.min(S.j.s, last)].pick ? 0 : S.j.b)), step = STEPS[s];
   const [wrong, setWrong] = useState([]), [hit, setHit] = useState(null), [tryI, setTry] = useState(-1), [ins, setIns] = useState(null), [ban, setBan] = useState(null);
-  const [stats, setStat] = useStats(STATS), w = useRef(null), k = useRef(null), mNow = useRef([0, 0, 0, 0]), timers = useRef([]), fresh = useRef(true), act = useRef({}), scene = useRef(null), box = useRef();
+  const [stats, setStat] = useStats(course.stats), w = useRef(null), k = useRef(null), mNow = useRef([0, 0, 0, 0]), timers = useRef([]), fresh = useRef(true), act = useRef({}), scene = useRef(null), box = useRef();
   const topo = TOPO[s], jump = (ns, nb) => { setS(ns); setB(nb); setWrong([]); setHit(null); setTry(-1); setIns(null); };
 
   // Số liệu chạy mượt tới giá trị mới
   const meter = m => {
-    const a = [...mNow.current], z = [num(m[0]), m[1], m[2], m[3]]; mNow.current = z;
-    const put = t => { const v = z.map((x, i) => a[i] + (x - a[i]) * t); setStat('kh', fmtN(v[0])); setStat('ms', fmtMs(z[1] <= 0 ? 0 : v[1]), z[1] > 1000 ? 'bad' : z[1] > 400 ? 'warn' : ''); setStat('er', Math.round(v[2]) + '%', z[2] > 5 ? 'bad' : z[2] >= 1 ? 'warn' : ''); setStat('cp', '$' + Math.round(v[3]).toLocaleString('vi')); };
+    const a = [...mNow.current], z = course.read(m); mNow.current = z;
+    const put = t => course.show(setStat, z.map((x, i) => a[i] + (x - a[i]) * t), z);
     if (k.current && !fresh.current) k.current.tween(800, put, k.current.ease.out); else put(1);
   };
   const later = (ms, f) => timers.current.push(setTimeout(f, ms));
@@ -47,7 +44,7 @@ export function Journey() {
     if (step.boss) { W.set(patch(topo.base, scene.current), { instant }); meter(topo.m); alarm('Ca trực của bạn bắt đầu'); later(3500, () => setBan(null)); return; }
     if (b === 0) {
       if (instant) { W.set(topo.top, { instant }); meter(step.m); if (step.alarm) alarm(step.alarm); } else {
-        const newCh = s > 0 && STEPS[s - 1].ch !== step.ch; if (newCh) alarm(`Chương ${step.ch}: ${CHAPTERS[step.ch - 1].name}. ${CHAPTERS[step.ch - 1].users} khách`, 'chap');
+        const newCh = s > 0 && STEPS[s - 1].ch !== step.ch; if (newCh) alarm(`Chương ${step.ch}: ${CHAPTERS[step.ch - 1].name}. ${course.chapter(CHAPTERS[step.ch - 1])}`, 'chap');
         const d = newCh ? 1900 : 250; W.set(topo.base); later(d, () => { W.set(topo.top); meter(step.m); }); if (step.alarm) later(d + 700, () => alarm(step.alarm));
       }
       if (!step.pick) later(instant ? 0 : 900, () => W.set(ghost(s)));
@@ -71,7 +68,7 @@ export function Journey() {
   const tip = s < 4 ? 'Bấm vào khối bất kỳ để xem nó làm gì. Kéo để xoay.' : b === 0 && step.tip;
   const play = useMemo(() => v => { scene.current = v; w.current?.set(patch(topo.base, v)); }, [s]);
   const chSteps = STEPS.filter(x => x.ch === step.ch), pos = chSteps.indexOf(step);
-  const bottom = ins ? html`<div class="ins" role="status"><div><b>${ins.name}</b><p>${ins.what}</p></div>${ins.c && html`<button class="btn soft" onClick=${() => go('kn-' + ins.c)}>Xem mô hình</button>`}<button class="iconbtn" aria-label="Đóng" onClick=${() => setIns(null)}><${Icon} n="x" /></button></div>` : tip && html`<p class="note">${tip}</p>`;
+  const bottom = ins ? html`<div class="ins" role="status"><div><b>${ins.name}</b><p>${ins.what}</p></div>${ins.c && html`<button class="btn soft" onClick=${() => go('c-' + ins.c)}>Xem mô hình</button>`}<button class="iconbtn" aria-label="Đóng" onClick=${() => setIns(null)}><${Icon} n="x" /></button></div>` : tip && html`<p class="note">${tip}</p>`;
   return html`<${Frame} top=${html`${!step.boss && stats}${ban && html`<div class=${cx('ban', ban.tone)} key=${ban.n} role="alert"><${Icon} n=${ban.tone === 'chap' ? 'map' : 'alert'} />${ban.text}</div>`}`} bottom=${bottom} cls="jr">
     <div class="phead"><button class="iconbtn" disabled=${!s && !b} aria-label="Lùi lại" onClick=${() => { sfx('tap'); step.boss || b === 0 ? s && jump(s - 1, STEPS[s - 1].boss ? 0 : 2) : jump(s, 0); }}><${Icon} n="back" /></button><span class="chn">Chương ${step.ch}: ${CHAPTERS[step.ch - 1].name}</span>
       <span class="prog" role="img" aria-label=${`Bước ${pos + 1} trên ${chSteps.length}`}>${chSteps.map((x, i) => html`<i key=${x.id} class=${cx(i < pos && 'on', i === pos && 'now')}></i>`)}</span></div>
@@ -84,7 +81,7 @@ export function Journey() {
       ${b === 3 && html`<${Recall} step=${step} next=${next} />`}
     </div></div>
     ${(b === 1 || (b === 0 && !step.pick)) && html`<div class="pfoot"><button class="btn main pulse wide" onClick=${build}><${Icon} n="plus" />${step.cta}</button></div>`}
-    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('kn-' + step.c)}><${Icon} n="eye" s=${18} />Xem lại mô hình</button><button class="btn main" onClick=${toRecall}>Tiếp<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Để sau</button><button class="btn main" onClick=${() => go('kn-' + step.c)}><${Icon} n="eye" s=${19} />Xem mô hình đời thực</button>`}</div>`}`}
+    ${b === 2 && html`<div class="pfoot">${st.seen[step.c] ? html`<button class="btn ghost" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${18} />Xem lại mô hình</button><button class="btn main" onClick=${toRecall}>Tiếp<${Icon} n="next" s=${18} /></button>` : html`<button class="btn ghost" onClick=${toRecall}>Để sau</button><button class="btn main" onClick=${() => go('c-' + step.c)}><${Icon} n="eye" s=${19} />Xem mô hình đời thực</button>`}</div>`}`}
   </${Frame}>`;
 }
 
@@ -109,10 +106,10 @@ function Boss({ step, done, lastOne, play }) {
   const page = useRef(); useEffect(() => { if (i) page.current?.focus({ preventScroll: true }); }, [i]);
   useEffect(() => () => play(null), []);
   const quiz = useMemo(() => it && { q: it.s, a: it.o.map(id => byId[id].vi + ' (' + byId[id].en + ')'), ok: it.o.indexOf(it.ok), why: it.why, salt: round || '' }, [i, q]);
-  const leave = () => { delete kept[step.id]; done(); if (lastOne) go('phong-van'); }, on = lastOne ? 'Vào phòng phỏng vấn' : `Sang chương ${step.ch + 1}`;
-  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `Còn ${bad.length} chỗ cần xem lại` : lastOne ? 'Bạn đã dựng xong hệ thống cho 100 triệu khách' : 'Ca trực êm ru'}</h1>
+  const leave = () => { delete kept[step.id]; done(); if (lastOne) go('interview'); }, on = lastOne ? 'Vào phòng phỏng vấn' : `Sang chương ${step.ch + 1}`;
+  if (!it) return html`<div class="pbody"><div class="tab done"><b>${n}/${all}</b><h1 class="ctitle">${bad.length ? `Còn ${bad.length} chỗ cần xem lại` : lastOne ? course.finish : 'Ca trực êm ru'}</h1>
     <p>${bad.length ? 'Làm lại ngay bây giờ là lúc dễ nhớ nhất. Chúng cũng sẽ quay lại trong mục Ôn tập.' : 'Bạn nhận ra bệnh qua triệu chứng, đó là thứ người phỏng vấn tìm.'}</p>
-    ${bad.length > 0 && html`<ul class="rv-weak">${bad.map(x => step.items[x].ok).map(id => html`<li key=${id}><a href=${'#kn-' + id}><b>${byId[id].vi}</b><span>Xem mô hình</span></a></li>`)}</ul>`}</div></div>
+    ${bad.length > 0 && html`<ul class="rv-weak">${bad.map(x => step.items[x].ok).map(id => html`<li key=${id}><a href=${'#c-' + id}><b>${byId[id].vi}</b><span>Xem mô hình</span></a></li>`)}</ul>`}</div></div>
     <div class="pfoot">${bad.length > 0 && html`<button class="btn ghost" onClick=${leave}>${lastOne ? 'Để sau' : on}</button>`}<button class="btn main wide" onClick=${bad.length ? () => { sfx('tap'); setQ(bad); setBad([]); setI(0); setRound(round + 1); } : leave}>${bad.length ? `Làm lại ${bad.length} câu sai` : on}<${Icon} n=${bad.length ? 'reset' : 'next'} s=${18} /></button></div>`;
   return html`<div class="pbody" key=${round + ':' + i} ref=${page} tabindex="-1"><div class="tab"><h1 class="ctitle">${round ? 'Làm lại câu sai' : step.t}</h1><p class="hint">Sự cố ${i + 1} trên ${q.length}. Nhìn mô hình, đọc triệu chứng rồi chọn cách xử.</p>
     <${Quiz} q=${quiz} onDone=${r => { if (r) { const once = `${step.id}:${q[i]}`; if (!round && !S.j.done[once]) { award(10); update(x => { x.j.done[once] = 1; }); } } else setBad(a => [...a, q[i]]); review(it.ok + ':0', r); }} foot=${html`<button class="btn main wide" onClick=${() => setI(i + 1)}>${i + 1 < q.length ? 'Sự cố tiếp theo' : 'Kết thúc ca trực'}</button>`} /></div></div>`;

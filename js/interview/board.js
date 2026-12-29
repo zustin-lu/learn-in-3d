@@ -1,5 +1,5 @@
 // Bảng trắng: DOM thuần, kéo khối chỉ đổi transform nên mượt cả trên điện thoại.
-import { KINDS } from './problems.js';
+import { KINDS } from 'course/interview/problems.js';
 
 export const W = 148, H = 56;
 const NS = 'http://www.w3.org/2000/svg';

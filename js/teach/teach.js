@@ -1,7 +1,8 @@
 // Dạy lại (kỹ thuật Feynman): kể cho bé Na 7 tuổi, bé hỏi vặn để lộ chỗ hổng, vá, rồi kể gọn.
 import { html, useEffect, useRef, useState, Icon, Quiz, cx, sfx } from '../ui/bits.js';
 import { S, review, update } from '../store.js';
-import { FACTS, ROOT, hard, words } from './roots.js';
+import { FACTS, ROOT } from 'course/teach/roots.js';
+import { hard, words } from './words.js';
 
 const FACE = { hoi: 'M18.500 30.500q3.500 2.500 7 0', ngo: 'M19 31.500h6', vui: 'M17 29q5 6.500 10 0z' };
 /** mood: hoi | ngo | vui */

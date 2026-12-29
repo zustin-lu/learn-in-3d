@@ -1,7 +1,7 @@
 // Bộ đồ nghề 3D: mô hình, chuyển động, nhãn, gói tin. Mỗi cảnh dùng một Kit, dispose() dọn sạch mọi thứ.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from '../../vendor/RoundedBoxGeometry.js';
-import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'vendor/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'vendor/BufferGeometryUtils.js';
 import { PAL, ease, reduce } from './stage.js';
 
 const cache = new Map();

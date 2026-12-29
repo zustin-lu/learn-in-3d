@@ -1,6 +1,6 @@
 // Sân khấu 3D dùng chung: một renderer, một camera, một vòng lặp cho cả app.
 import * as THREE from 'three';
-import { RoomEnvironment } from '../../vendor/RoomEnvironment.js';
+import { RoomEnvironment } from 'vendor/RoomEnvironment.js';
 
 export const PAL = {
   bg: '#c6d1c4', glowbg: '#d7dfd2', white: '#f3efe4', gray: '#cdd1c9', steel: '#93a099', dark: '#36423f',
