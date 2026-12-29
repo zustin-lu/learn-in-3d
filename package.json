@@ -7,7 +7,8 @@
     "build": "node tools/build.mjs",
     "missing": "node tools/i18n.mjs todo",
     "test": "node tools/test.mjs",
-    "start": "python3 -m http.server 8080"
+    "start": "python3 -m http.server 8080",
+    "site": "rm -rf _site && mkdir _site && cp -R index.html sitemap.xml css js en vi courses vendor _site"
   },
   "devDependencies": {
     "acorn": "^8.0.0"

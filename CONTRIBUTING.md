@@ -72,4 +72,4 @@ Each film follows the journey and is drawn by the same 3D code as the app. The s
 
 ## Deploy
 
-The site is a folder of static files, so any static host works. The live one is on Cloudflare Pages, uploaded by hand: everything except `tools/`, `docs/`, `i18n/`, `node_modules/` and the Markdown files. Cloudflare's upload page takes at most 1,000 files of 25 MiB each.
+The site is a folder of static files, so any static host works. The live one is on Cloudflare Pages, connected to this repository: every push to `main` runs `npm run site`, which copies the files visitors need to `_site/`, and publishes that folder. The generated files are committed, so run `npm run build` before you push. No file may be larger than 25 MiB.
