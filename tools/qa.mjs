@@ -27,7 +27,7 @@ const look = async (p, at) => { p.at = at; for (const x of await p.evaluate(() =
 const go = (p, h) => p.evaluate(x => { location.hash = x; }, h);
 const step = (p, s, ph) => p.evaluate(async ([f, s, ph]) => { const m = await import(new URL(f, location.href.split('#')[0]).href); location.hash = 'map'; m.update(x => { x.j.s = s; x.j.b = ph; x.j.max = 99; }); await new Promise(r => setTimeout(r, 120)); location.hash = 'journey'; }, [store, s, ph]);
 const split = (n, f) => Promise.all(Array.from({ length: n }, (_, z) => open().then(p => f(p, x => x.filter((_, i) => i % n === z)))));
-const ids = readdirSync(new URL(`../courses/${course}/concepts/`, import.meta.url)).filter(f => f.endsWith('.js') && !/^(index|kitchen)\.|test/.test(f)).map(f => f.slice(0, -3)); let n = ids.length;
+const ids = readdirSync(new URL(`../courses/${course}/concepts/`, import.meta.url)).filter(f => f.endsWith('.js') && !/^(index|kitchen)\.|\.test\./.test(f)).map(f => f.slice(0, -3)); let n = ids.length;
 
 if (what === 'concepts') await split(3, async (p, mine) => { for (const id of mine(ids)) {
   await go(p, 'c-' + id); await p.waitForTimeout(650); await look(p, id); const k = p.locator('.ctrls button'), m = await k.count(); if (!m) bad.add(id + ': không có nút nào');
