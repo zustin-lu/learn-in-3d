@@ -57,6 +57,7 @@ Then:
 3. Reuse what is there. Models come from `js/three/kit.js` and `world/models.js`; every screen (journey, handbook, lab, interview, review, video) is shared. Add to the engine only what a second course could use too.
 4. Translate, build and test as above.
 5. With `npm start` running, `node tools/shots.mjs <id> <vi|en>` takes the thumbnails and the link preview. It needs Playwright, Google Chrome and cwebp.
+6. `node tools/qa.mjs <concepts|journey|pages|perf> <id> <vi|en> <phone|desktop>` opens the real app, presses every control and reports script errors, missing files, cut text and slow frames. Run all four in both languages and both sizes, then look at the pictures it can save.
 
 What makes a step good: a problem the learner can see on the model, a guess before any explanation, a consequence for each wrong guess, and one everyday comparison. New words come after the idea, never before.
 
