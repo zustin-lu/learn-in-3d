@@ -88,6 +88,7 @@
   "dùng lại, không dọn": "reused, not cleaned",
   "Chạy trên máy mới": "On a new machine",
   "đỏ": "red",
+  "xanh": "green",
   "Mỗi việc nên có một máy sạch. Máy dùng lại mang theo đồ của lượt trước.": "Every job should get a clean machine. A reused one carries the last run's stuff with it.",
   "Test ở bản build buổi sáng, ra bản lại build lần nữa buổi chiều. Bản buổi chiều có lỗi mà test không thấy.": "Tests ran on the morning build, and the release was built again that afternoon. It has a bug the tests never saw.",
   "Số lần build": "Builds",
@@ -209,13 +210,16 @@
   "Tốc độ phải đọc chung với độ ổn định. Nhìn đủ các con số mới thấy nên chậm lại để thêm test.": "Read speed together with stability. Only all the numbers show you should slow down and add tests.",
   "Code xong": "Code done",
   "Kho": "Registry",
-  "Trong Git": "In Git"
+  "Trong Git": "In Git",
+  "final_v3_that.zip": "final_v3_real.zip"
  },
  "same": [
   "Test",
   "Tag",
   "Node 22",
   "Server",
-  "Node 18"
+  "Node 18",
+  "latest",
+  "laptop"
  ]
 }

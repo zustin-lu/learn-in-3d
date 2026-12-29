@@ -10,7 +10,7 @@ const SITE = 'https://learn-in-3d.pages.dev', check = process.argv.includes('--c
 const files = await sources(), code = new Map();
 for (const f of files) {
   const src = await readFile(path.join(ROOT, f), 'utf8'), r = translate(src, await table(f)); code.set(f, src);
-  if (r.need.length || r.bad.length) missing.push(`${f}: ${r.need.length} chưa dịch, ${r.bad.length} sai chỗ chèn`);
+  if (r.need.length || r.maybe.length || r.bad.length) missing.push(`${f}: ${r.need.length} chưa dịch, ${r.maybe.length} chưa quyết giữ hay dịch, ${r.bad.length} sai chỗ chèn`);
   out.set('en/' + f, r.code);
 }
 

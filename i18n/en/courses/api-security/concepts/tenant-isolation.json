@@ -113,6 +113,7 @@
   "Row-level security trong database": "Row-level security in the database"
  },
  "same": [
-  "Sen"
+  "Sen",
+  "tenant_id"
  ]
 }

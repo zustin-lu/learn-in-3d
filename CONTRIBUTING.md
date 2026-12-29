@@ -24,7 +24,7 @@ Run `npm run build` after any change to a source file or a translation, and comm
 ## Change or translate a text
 
 1. Edit the Vietnamese in `js/` or `courses/`.
-2. `npm run missing` writes the new sentences to `i18n/todo/<file>.txt`, one per line: number, tab, sentence.
+2. `npm run missing` writes the new sentences to `i18n/todo/<file>.txt`, one per line: number, tab, sentence. A `?` after the number marks a word that may only be a name.
 3. Write `i18n/todo/<file>.en.txt` next to it: the same number, tab, the English. `=` keeps a line as it is (names, code).
 4. `node tools/i18n.mjs take` checks the lines and puts them in `i18n/en/`.
 5. `npm run build && npm test`.

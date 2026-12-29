@@ -91,6 +91,7 @@
   "SQL",
   "PostgreSQL",
   "MongoDB",
-  "NoSQL"
+  "NoSQL",
+  "size"
  ]
 }

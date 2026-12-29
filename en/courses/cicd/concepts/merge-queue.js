@@ -46,7 +46,7 @@ export default {
     const light = (m, c) => { m.material.color.set(c || C.gray); m.material.emissive.set(c || '#000'); m.material.emissiveIntensity = .55; };
     const team = c => { for (let i = 0; i < 12; i++) { crew.set(i, 2.55 + (i % 6) * .5, -1.45 - (i / 6 | 0) * .5, 0, .62, Y); crew.color(i, c || [C.mint, C.pink, C.sky][i % 3]); } };
     const reset = () => {
-      for (let i = 0; i < 14; i++) gone(i); WHO.forEach((w, i) => { put(at(i, i), XS[i], BASE, 0, pal(i)); benchL[i].text(w).cls(''); light(lamps[i], null); }); light(mainLamp, OK); team(); badL.show(false); mainL.text('Main branch: green').cls('good'); k.state(main, null); main.position.x = MX; bench.forEach((o, i) => { o.position.x = XS[i]; }); k.stat('main', 'xanh', 'good'); k.stat('in', '0/4'); k.stat('stuck', '0 people');
+      for (let i = 0; i < 14; i++) gone(i); WHO.forEach((w, i) => { put(at(i, i), XS[i], BASE, 0, pal(i)); benchL[i].text(w).cls(''); light(lamps[i], null); }); light(mainLamp, OK); team(); badL.show(false); mainL.text('Main branch: green').cls('good'); k.state(main, null); main.position.x = MX; bench.forEach((o, i) => { o.position.x = XS[i]; }); k.stat('main', 'green', 'good'); k.stat('in', '0/4'); k.stat('stuck', '0 people');
     };
     const spin = async (list, ms) => k.tween(ms, t => list.forEach(i => light(lamps[i], Math.sin(t * 26) > 0 ? C.yellow : null)));
     // Khối bay từ bàn sang đỉnh tháp của nhánh chính

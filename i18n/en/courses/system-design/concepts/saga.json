@@ -102,6 +102,7 @@
  "same": [
   "Orchestrator",
   "Local transaction",
-  "Compensating action"
+  "Compensating action",
+  "idempotent"
  ]
 }

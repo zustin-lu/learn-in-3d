@@ -66,7 +66,7 @@ export default {
     const ll = k.explain(lift, 'Elevator', 'routing: reads the counter name on the slip and takes it there.', { y: Y + 3 * FH + .3, z: -.7 });
     const sl = k.explain(stairs, 'Six entrances', 'the app must remember six addresses, each checking tickets its own way.', { y: 1.7, x: -5.2, z: -.4 });
     k.tap(desks.mesh, () => k.note('Each counter is a service, with its own database and permission book.')); signs.forEach((s, i) => k.tap(s, () => k.note(`${NAME[i]}: its own service, and must still ask “may you do this?”.`)));
-    const floor = s => ['GF', 'hai', 'ba'][s >> 1];
+    const floor = s => ['1', '2', '3'][s >> 1];
     // Đi cửa riêng: s là cửa khách nhớ, có thể đã cũ
     const byDoor = async (i, s, delay) => {
       await k.wait(delay); await walk(i, foot(s) + side(s) * .15, Y, -.42); await walk(i, side(s) * (W + .15), FY(s), -.42);

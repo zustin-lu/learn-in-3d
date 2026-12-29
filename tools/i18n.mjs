@@ -18,7 +18,9 @@ const walk = (n, f, up) => { if (!n || typeof n.type !== 'string') return; if (f
 
 /** Mọi chỗ có chữ trong một file: { s, e: vị trí, key, make(bản dịch) } */
 export function spots(src) {
-  const ast = parse(src, { ecmaVersion: 'latest', sourceType: 'module' }), out = [];
+  const ast = parse(src, { ecmaVersion: 'latest', sourceType: 'module' }), out = [], shown = new Set();
+  // Chữ thường không dấu ("xanh") nhìn như tên biến; chỉ chỗ đứng cho biết nó hiện cho người đọc: k.stat(tên, chữ), .text(chữ), ['Nhãn', 'chữ']
+  const show = n => { if (n?.type === 'Literal' && !/^(good|bad|hot|warn|#[\da-f]{3,8})$/i.test(n.value)) shown.add(n); if (n?.type === 'ConditionalExpression') { show(n.consequent); show(n.alternate); } };
   const holes = (t, q0, q1, from, to) => { // chuỗi thô từ `from` tới `to` của template, biểu thức thành {n}
     let key = '', at = from; const ex = [];
     t.expressions.forEach((x, i) => { const a = t.quasis[i].end, b = t.quasis[i + 1].start; if (a >= from && b <= to) { key += src.slice(at, a) + `{${ex.length}}`; ex.push([a, b]); at = b; } });
@@ -27,8 +29,10 @@ export function spots(src) {
   walk(ast, (n, up) => {
     if (n.type === 'ImportDeclaration' || n.type === 'ImportExpression' || n.type === 'ExportAllDeclaration' || n.type === 'ExportNamedDeclaration' && n.source) return n.type === 'ExportNamedDeclaration' && n.declaration ? undefined : false;
     if (n.type === 'CallExpression' && n.callee.name === 'cx') return false;
+    const call = n.type === 'CallExpression' && n.callee.property?.name; if (call === 'stat') show(n.arguments[1]); if (call === 'text') show(n.arguments[0]);
+    if (n.type === 'ArrayExpression' && n.elements.length > 1 && typeof n.elements[0]?.value === 'string' && (VI.test(n.elements[0].value) || MAYBE(n.elements[0].value))) n.elements.slice(1).forEach(show);
     if (n.regex && VI.test(n.raw)) return void out.push({ s: n.start, e: n.end, key: n.raw });
-    if (n.type === 'Literal' && typeof n.value === 'string') { const q = src[n.start]; out.push({ s: n.start, e: n.end, key: n.value, make: t => q + t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').split(q).join('\\' + q) + q, prop: up?.type === 'Property' && up.key === n }); }
+    if (n.type === 'Literal' && typeof n.value === 'string') { const q = src[n.start]; out.push({ s: n.start, e: n.end, key: n.value, make: t => q + t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').split(q).join('\\' + q) + q, prop: up?.type === 'Property' && up.key === n, shown: shown.has(n) }); }
     if (n.type === 'TemplateLiteral' && up?.type !== 'TaggedTemplateExpression') { const h = holes(n, 0, 0, n.start + 1, n.end - 1); out.push({ s: n.start + 1, e: n.end - 1, key: h.key, ex: h.ex }); }
     if (n.type === 'TaggedTemplateExpression') {
       const t = n.quasi, from = t.start + 1, to = t.end - 1, skip = []; t.expressions.forEach((x, i) => skip.push([t.quasis[i].end, t.quasis[i + 1].start]));
@@ -58,7 +62,7 @@ export function translate(src, cat) {
     for (const x of list) {
       if (x.s < at || x.s < from || x.e > to || x.done) continue;
       const t = Object.hasOwn(T, x.key) ? T[x.key] : auto(x.key);
-      if (t == null) { if (!same.has(x.key)) (VI.test(x.key) ? need : MAYBE(x.key) || PRICE.test(x.key) ? maybe : []).push(x.key); if (!x.ex?.length) continue; }
+      if (t == null) { if (!same.has(x.key)) (VI.test(x.key) ? need : MAYBE(x.key) || PRICE.test(x.key) || x.shown ? maybe : []).push(x.key); if (!x.ex?.length) continue; }
       if (t != null && ids(t) !== ids(x.key)) { bad.push(x.key); continue; }
       if (t == null) continue; // chưa dịch: giữ nguyên, phần lồng bên trong vẫn được xét ở vòng sau
       out += src.slice(at, x.s) + (x.make ? x.make(t) : x.ex ? t.replace(/`/g, '\\`').replace(/\{(\d+)\}/g, (_, i) => render(...x.ex[i])) : t); at = x.e; x.done = 1;

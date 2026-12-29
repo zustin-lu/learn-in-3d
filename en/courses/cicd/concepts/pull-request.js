@@ -59,7 +59,7 @@ export default {
     const reset = () => {
       spin = 0; box.forEach((b, i) => { b.position.set(HOME[0], Y, PZ); b.scale.setScalar(1e-4); k.state(b, null); }); light(0); light(1); lamps[1].visible = mode === 2; lamps[0].visible = mode > 0; bar.visible = mode > 0; bar.rotation.x = 0; crew(); tag.show(false);
       k.state(gate, mode ? null : 'ghost'); gateL.text(mode ? 'Merge gate' : 'No gate yet').cls(mode ? '' : 'off'); k.state(ci, null); ciL.text('CI machine').cls(''); reader.visible = mode === 2; anL.show(mode === 2).text('An reads').cls(''); k.state(repo, null); repoL.text('Main branch').cls('');
-      reader.position.y = Y; k.stat('leak', '–'); k.stat('wait', '–'); k.stat('main', 'xanh');
+      reader.position.y = Y; k.stat('leak', '–'); k.stat('wait', '–'); k.stat('main', 'green');
     };
     const go = (b, [x, z], ms = 520, y = Y) => k.hop(b, { x, y, z }, .45, ms);
     const back = async (b, note) => { k.state(b, 'hot'); k.note(note, 'bad'); await k.wait(650); await go(b, HOME, 450); k.shake(me, 350); await k.wait(400); k.state(b, null); await go(b, STOP, 480); };
@@ -83,7 +83,7 @@ export default {
       k.stat('wait', !mode ? 'none' : mode === 1 ? '~5 minutes' : big ? '~4 days' : '~hours', mode === 2 && big ? 'bad' : ''); await k.wait(350);
       if (!mode) { await ask(0, ciL, 'CI trying', false); k.state(ci, 'hot'); k.state(repo, 'hot'); repoL.text('Red, team stuck').cls('hot'); crew(C.red); k.stat('main', 'red', 'bad'); k.note('CI does go red, but 5 minutes later. The whole team has already pulled the broken copy.', 'bad'); return; }
       if (leak) { repoL.text('Silent money loss').cls('hot'); k.stat('main', 'fake green', 'bad'); k.note(mode === 1 ? 'The machine stopped the bracket but let the double discount through: it has no test for it.' : 'Someone approved and the bug still got in. A change that big can\'t really be read.', 'bad'); return; }
-      k.stat('leak', 0, 'good'); k.stat('main', 'xanh', 'good'); repoL.text('Main: green').cls('good'); k.puff([3.8, 1.5, PZ], { n: 20, color: [C.mint, C.yellow] }); k.note('Machines catch crashes, people catch wrong intent. A bit more waiting, and nobody gets stuck.', 'good');
+      k.stat('leak', 0, 'good'); k.stat('main', 'green', 'good'); repoL.text('Main: green').cls('good'); k.puff([3.8, 1.5, PZ], { n: 20, color: [C.mint, C.yellow] }); k.note('Machines catch crashes, people catch wrong intent. A bit more waiting, and nobody gets stuck.', 'good');
     });
     reset();
 

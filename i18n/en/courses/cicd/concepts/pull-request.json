@@ -93,6 +93,7 @@
   "~vài giờ": "~hours",
   "Đỏ, cả nhóm kẹt": "Red, team stuck",
   "đỏ": "red",
+  "xanh": "green",
   "CI có báo đỏ, nhưng 5 phút sau. Cả nhóm đã lấy bản hỏng về máy rồi.": "CI does go red, but 5 minutes later. The whole team has already pulled the broken copy.",
   "Bán lỗ, không ai hay": "Silent money loss",
   "xanh giả": "fake green",

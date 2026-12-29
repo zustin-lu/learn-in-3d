@@ -90,6 +90,7 @@
   "Server",
   "Response",
   "~5 ms",
-  "~200 ms"
+  "~200 ms",
+  "timeout"
  ]
 }

@@ -10,7 +10,7 @@ const run = (file, env, name) => new Promise(done => { let out = ''; const p = s
   for (const s of [p.stdout, p.stderr]) s.on('data', d => out += d); p.on('close', code => { if (code) bad++; console.log(code ? '✗' : '✓', name, code ? '\n' + out.trimEnd() : ''); done(); }); });
 const jobs = (only ? [only] : ['vi', 'en']).flatMap(lang => { const TREE = lang === 'en' ? 'en' : ''; return [
   ...ids.map(COURSE => ['tools/standard.mjs', { TREE, COURSE }, `${lang} ${COURSE}: chuẩn chung`]),
-  ...course ? [] : globSync(['js/**/*.test.mjs', 'courses/*.test.mjs'], { cwd: root }).map(f => [f, { TREE }, `${lang} ${f}`]),
+  ...course ? [] : globSync(['js/**/*.test.mjs', 'courses/*.test.mjs', 'tools/*.test.mjs'], { cwd: root }).map(f => [f, { TREE }, `${lang} ${f}`]),
   ...globSync(`courses/${course || '*'}/**/*.test.mjs`, { cwd: root }).map(f => [f, { TREE, COURSE: f.split(path.sep)[1] }, `${lang} ${f}`])]; });
 await Promise.all(Array.from({ length: 4 }, async () => { for (let j; j = jobs.shift();) await run(...j); }));
 process.exit(bad ? 1 : 0);

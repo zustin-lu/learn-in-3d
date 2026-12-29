@@ -81,7 +81,7 @@
   "app phải nhớ sáu địa chỉ, mỗi cửa một kiểu soát vé.": "the app must remember six addresses, each checking tickets its own way.",
   "Mỗi quầy là một dịch vụ, có kho riêng và tự giữ sổ quyền của mình.": "Each counter is a service, with its own database and permission book.",
   "{0}: một dịch vụ riêng, vẫn phải tự hỏi “việc này bạn được làm không?”.": "{0}: its own service, and must still ask “may you do this?”.",
-  "trệt": "GF",
+  "trệt": "1",
   "Lọt vào rồi": "Slipped in",
   "Bác bảo vệ ngủ quên, người không vé vào thẳng.": "The guard dozes off and someone with no ticket walks in.",
   "Mời về": "Turned away",
@@ -116,7 +116,9 @@
   "Bấm “Đón khách” và để ý người không có vé.": "Press “Let them in” and watch the one with no ticket.",
   "Xây kín sáu cửa, mở một sảnh. Đón khách lại xem.": "Brick up six doors, open one lobby. Let them in again.",
   "Quầy nào cũng có cửa riêng. Đón khách thử xem.": "Each counter has its own door. Try letting people in.",
-  "≥ 2, hai zone": "≥ 2, two zones"
+  "≥ 2, hai zone": "≥ 2, two zones",
+  "hai": "2",
+  "ba": "3"
  },
  "same": [
   "API gateway"
